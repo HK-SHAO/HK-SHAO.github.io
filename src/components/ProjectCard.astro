@@ -27,7 +27,7 @@ const date = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "2-digit
   </a>
   <div class="project-meta">
     <span class="project-detail">
-      {displayDate && <time datetime={displayDate.toISOString()}>{date.format(displayDate)} 更新</time>}
+      {displayDate && <time datetime={displayDate.toISOString()}>{date.format(displayDate)}{updatedAt ? " 更新" : ""}</time>}
       {visibleTags.length > 0 && <ChipList items={visibleTags} label="技术标签" />}
     </span>
     <span class="project-actions">

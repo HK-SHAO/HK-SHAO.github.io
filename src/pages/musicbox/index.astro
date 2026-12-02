@@ -3,103 +3,132 @@ import { Image } from "astro:assets";
 import audition from "../../assets/musicbox/audition.mp3?url";
 import closed from "../../assets/musicbox/closed.webp";
 import hero from "../../assets/musicbox/hero.webp";
+import mechanism from "../../assets/musicbox/mechanism.webp";
 import MusicBoxLayout from "../../layouts/MusicBoxLayout.astro";
 import { musicboxLinks as links } from "../../utils/musicbox-links";
 
 const controls = [
-  { name: "开盒", touch: "点盒盖，听滚筒开始演奏。", key: "L" },
-  { name: "上弦", touch: "顺着棘轮转动右侧钥匙。", key: "W" },
-  { name: "曲目卡", touch: "点抽屉拉手或盒盖内侧的纸卡。", key: "T" },
+  { name: "上弦", instruction: "按住盒身右侧钥匙的一端，拖动钥匙上弦。拨杆在「开始」位置时，发条就会带动滚筒。", key: "W" },
+  { name: "开盒", instruction: "轻点木盖就能看见机芯。点玻璃罩可以将它抬起，露出控制演奏的拨杆。", key: "L" },
+  { name: "选曲", instruction: "点抽屉拉手或盒盖内侧的曲目卡。选定曲目后，机芯就会换上对应的滚筒。", key: "T" },
+];
+
+const selections = [
+  { title: "友谊地久天长", composer: "苏格兰传统曲调" },
+  { title: "月光", composer: "克洛德·德彪西" },
+  { title: "梦幻曲", composer: "罗伯特·舒曼" },
+  { title: "纸船", composer: "VOXPOOL" },
 ];
 ---
 
 <MusicBoxLayout
-  title="音乐盒 · 烧风 HK-SHAO"
-  description="在浏览器里给木制音乐盒上弦。黄铜滚筒拨动 77 齿音梳，发条快用尽时，旋律慢下来，尾音自然散去。"
+  title="音乐盒 Music Box · 烧风 HK-SHAO"
+  description="一只可以在浏览器里上弦的音乐盒。转动钥匙，听黄铜滚筒拨响钢制音梳，也可以从曲目卡选一首，看机芯换上另一只滚筒。"
 >
   <main id="main" tabindex="-1">
     <section class="mb-shell mb-hero" aria-labelledby="musicbox-title">
       <div class="mb-hero-copy">
+        <p class="mb-wordmark" lang="en">Music Box</p>
         <h1 id="musicbox-title">音乐盒</h1>
-        <p class="mb-lead">给发条上弦，听一首曲子。</p>
-        <p class="mb-summary">
-          黄铜滚筒拨动 77 齿音梳。发条快用尽时，旋律一点点慢下来，直到最后一声余响散去。
+        <p class="mb-lead">转动钥匙，听第一声响起。</p>
+        <p class="mb-copy">
+          在浏览器里为发条上弦后，掀开木盖就能看见黄铜滚筒上的细针拨响钢制梳齿。选一首曲子，机芯会换上对应的滚筒。
         </p>
         <div class="mb-actions">
           {
             links.web && (
-              <a class="mb-button mb-button-primary" href={links.web} target="_blank" rel="noopener" data-preview-start>
-                打开网页版
+              <a class="mb-button" href={links.web} target="_blank" rel="noopener" data-preview-start>
+                打开音乐盒
               </a>
             )
           }
-          <a class:list={["mb-button", { "mb-button-primary": !links.web }]} href={links.toy}>在 B 站打开</a>
+          <a class={links.web ? "mb-link" : "mb-button"} href={links.toy}>在 B 站打开</a>
         </div>
         {links.web && <p class="mb-preview-status" role="status" data-preview-status></p>}
       </div>
       <div class="mb-stage" data-musicbox-preview>
         <Image
-          class="mb-hero-image"
           src={hero}
-          alt="打开的音乐盒放在木桌上，盒盖内印着曲目卡，盒身露出黄铜滚筒和音梳。"
-          widths={[420, 720, 1050, 1440]}
-          sizes="(min-width: 66rem) 46rem, (min-width: 54rem) 61vw, 94vw"
+          alt="深红木盒的盒盖已经打开，盖内是曲目卡，黄铜滚筒在玻璃罩下。"
+          widths={[480, 720, 960, 1320, 1600]}
+          sizes="(min-width: 82rem) 50rem, (min-width: 56rem) 62vw, 94vw"
           format="webp"
           priority
         />
       </div>
     </section>
 
-    <section class="mb-listen" aria-labelledby="listen-title">
+    <section class="mb-listen" id="listen" aria-labelledby="listen-title">
       <div class="mb-shell mb-listen-inner">
         <div>
-          <h2 id="listen-title">先听一段</h2>
-          <p>莫扎特《小星星变奏曲》 · 16 秒</p>
+          <h2 id="listen-title">友谊地久天长</h2>
+          <p>17 秒试听 <span aria-hidden="true">·</span> 苏格兰传统曲调</p>
         </div>
-        <audio controls preload="none" src={audition} aria-label="小星星变奏曲，16 秒试听">
-          <a href={audition}>下载 16 秒试听</a>
+        <audio controls preload="metadata" src={audition} aria-label="《友谊地久天长》试听">
+          <a href={audition}>打开试听音频</a>
         </audio>
       </div>
     </section>
 
-    <section class="mb-shell mb-controls" id="controls" aria-labelledby="controls-title">
+    <div class="mb-paper">
+      <section class="mb-shell mb-controls" id="controls" aria-labelledby="controls-title">
+        <div class="mb-controls-copy">
+          <h2 id="controls-title">上弦与选曲</h2>
+          <dl class="mb-controls-list">
+            {
+              controls.map(({ name, instruction, key }) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{instruction}</dd>
+                  <dd class="mb-key"><kbd>{key}</kbd></dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mb-view-tip">拖动桌面可以换个角度观察。滚动滚轮或用双指捏合就能拉近看机芯。</p>
+        </div>
+        <Image
+          class="mb-object-photo"
+          src={closed}
+          alt="合上的盒盖饰有黄铜里拉琴，盒身右侧露出上弦钥匙。"
+          widths={[480, 720, 1000, 1200]}
+          sizes="(min-width: 82rem) 45rem, (min-width: 56rem) 55vw, 94vw"
+          format="webp"
+        />
+      </section>
+
+      <section class="mb-shell mb-repertoire" aria-labelledby="repertoire-title">
+        <div>
+          <h2 id="repertoire-title">曲目</h2>
+          <p>网页版收录 30 首曲子。曲目卡上既有熟悉的古典乐，也有 VOXPOOL 的原创曲目。</p>
+        </div>
+        <ul class="mb-tunes">
+          {
+            selections.map(({ title, composer }) => (
+              <li>
+                <span>{title}</span>
+                <span>{composer}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <section class="mb-shell mb-movement" aria-labelledby="movement-title">
       <Image
-        src={closed}
-        alt="合上盒盖的音乐盒，盖面饰有黄铜里拉琴浮雕，右侧露出上弦钥匙。"
-        widths={[380, 620, 900, 1200]}
-        sizes="(min-width: 54rem) 50vw, 94vw"
+        class="mb-object-photo"
+        src={mechanism}
+        alt="掀开玻璃罩后，钢制音梳与横置的黄铜滚筒相对，滚筒右侧是发条盒。"
+        widths={[480, 720, 1000, 1320]}
+        sizes="(min-width: 82rem) 47rem, (min-width: 56rem) 60vw, 94vw"
         format="webp"
       />
       <div>
-        <h2 id="controls-title">把它拿在手里</h2>
-        <dl class="mb-controls-list">
-          {
-            controls.map(({ name, touch, key }) => (
-              <div>
-                <dt>{name}</dt>
-                <dd>{touch}</dd>
-                <dd class="mb-key"><kbd>{key}</kbd></dd>
-              </div>
-            ))
-          }
-        </dl>
-        <p class="mb-control-extra">拖动桌面可环绕观察，滚轮或双指捏合可缩放。合上盒盖后，音乐会变闷，已装入的滚筒会继续循环。</p>
+        <h2 id="movement-title">机芯与声音</h2>
+        <p class="mb-copy">每只滚筒转一圈就能奏完一首曲子。发条快用尽时，滚筒会慢下来。等机芯停稳，已经拨响的梳齿还会振动片刻。</p>
+        <a class="mb-link" href={links.notes}>细看机芯 <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
-
-    <section class="mb-shell mb-editions" aria-labelledby="edition-title">
-      <h2 id="edition-title">曲目与聆听记录</h2>
-      <div class="mb-edition-grid">
-        <div>
-          <h3>网页版 · 30 首</h3>
-          <p>完整曲库包含《月光》《梦幻曲》和《纸船》。曲目、播放位置及发条余量保存在当前浏览器。</p>
-        </div>
-        <div>
-          <h3>B 站 Toy · 聆听簿</h3>
-          <p>27 首曲目可以直接听。关注、点赞和投币可解锁备用音筒或长发条。打开聆听簿，可把本次完整曲数与播放时长记入榜单。</p>
-        </div>
-      </div>
-      <a class="mb-text-link" href={links.notes}>阅读制作笔记</a>
     </section>
   </main>
 </MusicBoxLayout>
@@ -115,7 +144,7 @@ const controls = [
     const previewStage = stage;
     const startLink = start;
     const previewStatus = status;
-    startLink.textContent = "在这里试玩";
+    startLink.textContent = "在此体验";
     startLink.addEventListener("click", openPreview);
 
     function openPreview(event: MouseEvent) {
@@ -123,12 +152,12 @@ const controls = [
       event.preventDefault();
       startLink.removeEventListener("click", openPreview);
       startLink.textContent = "在新页打开";
-      previewStatus.textContent = "正在载入音乐盒…";
+      previewStatus.textContent = "正在打开音乐盒…";
       previewStage.setAttribute("aria-busy", "true");
 
       const frame = document.createElement("iframe");
       frame.className = "mb-preview-frame";
-      frame.title = "音乐盒 · 页内试玩";
+      frame.title = "音乐盒 · 互动体验";
       frame.tabIndex = -1;
       frame.setAttribute("aria-hidden", "true");
       frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
@@ -143,10 +172,13 @@ const controls = [
           frame.removeAttribute("aria-hidden");
           frame.tabIndex = 0;
           previewStatus.textContent = "";
-          if (document.activeElement === startLink) frame.focus({ preventScroll: true });
+          if (document.activeElement === startLink) {
+            frame.focus({ preventScroll: true });
+            frame.scrollIntoView({ block: "nearest" });
+          }
         } else {
           frame.remove();
-          previewStatus.textContent = "页内试玩暂不可用，可在新页或 B 站打开。";
+          previewStatus.textContent = "此处暂时无法载入。可以在新页或 B 站打开。";
         }
       }
 

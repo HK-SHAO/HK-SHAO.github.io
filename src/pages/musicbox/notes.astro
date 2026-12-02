@@ -1,76 +1,120 @@
 ---
 import { Image } from "astro:assets";
-import mechanism from "../../assets/musicbox/mechanism.webp";
+import comb from "../../assets/musicbox/comb.webp";
 import MusicBoxLayout from "../../layouts/MusicBoxLayout.astro";
 import { musicboxLinks as links } from "../../utils/musicbox-links";
 
-const title = "制作笔记 · 音乐盒";
-const description = "一首曲子，滚筒转一圈。音乐盒如何用同一份乐谱驱动凸针、梳齿与声音。";
-
 const shortcuts = [
-  { keys: ["L"], action: "开合盒盖" },
-  { keys: ["W"], action: "逐齿上弦" },
+  { keys: ["W"], action: "上弦一齿" },
+  { keys: ["L"], action: "开合木盖" },
+  { keys: ["G"], action: "升降玻璃罩" },
   { keys: ["T"], action: "开合曲目卡" },
-  { keys: ["G"], action: "开合玻璃罩" },
-  { keys: ["空格"], action: "启停" },
+  { keys: ["空格"], action: "启动或停止" },
   { keys: ["R"], action: "切换循环" },
-  { keys: ["←", "→"], action: "换曲" },
-  { keys: ["Home"], action: "复位视角" },
+  { keys: ["←", "→"], action: "选择前一首或下一首" },
+  { keys: ["Home"], action: "回到初始视角" },
 ];
+const sources = {
+  museum: "https://collections.culture.tw/chimei_collectionsweb/EN/Collection?GID=MEM60EMB",
+  reuge: "https://www.reuge.com/en/factory/nos-savoirs-faire/mouvements-a-musique-mecanique",
+  audio: "https://www.w3.org/TR/2021/REC-webaudio-20210617/#AudioWorklet",
+  score: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1121",
+};
 ---
 
-<MusicBoxLayout {title} {description}>
-  <main id="main" class="mb-notes mb-shell" tabindex="-1">
-    <header class="mb-notes-header">
-      <h1>音乐盒制作笔记</h1>
-      <p>一首曲子，滚筒转一圈。77 根梳齿按半音排列。</p>
-    </header>
-
-    <section aria-labelledby="score">
-      <h2 id="score">把乐谱装进滚筒</h2>
-      <p>
-        MIDI 音高决定凸针对准哪根梳齿，音符的起点决定凸针绕轴的角度。AudioWorklet 合成每一次拨击，并把播放进度送回画面，带动滚筒转动。
-      </p>
+<MusicBoxLayout
+  title="机芯与声音 · 音乐盒"
+  description="从发条上弦到钢制梳齿振动，细看一首曲子怎样装进滚筒，再由浏览器奏响。"
+>
+  <main id="main" tabindex="-1">
+    <header class="mb-shell mb-notes-hero">
+      <div>
+        <p class="mb-wordmark" lang="en">Music Box</p>
+        <h1>机芯与声音</h1>
+        <p class="mb-copy">滚筒上的细针每拨过一根梳齿，浏览器就会合成那根梳齿的声音。</p>
+      </div>
       <figure>
         <Image
-          src={mechanism}
-          alt="玻璃罩掀起，黄铜滚筒上的凸针对着一排钢制梳齿。"
-          widths={[420, 720, 960]}
-          sizes="(min-width: 48rem) 43rem, 92vw"
+          class="mb-object-photo"
+          src={comb}
+          alt="黄铜滚筒上的细针掠过钢梳齿的尖端。"
+          widths={[480, 720, 1000, 1320]}
+          sizes="(min-width: 82rem) 49rem, (min-width: 56rem) 60vw, 94vw"
           format="webp"
+          priority
         />
+        <figcaption>黄铜滚筒与钢制音梳</figcaption>
       </figure>
-    </section>
+    </header>
 
-    <section aria-labelledby="mechanism">
-      <h2 id="mechanism">发条与换筒</h2>
-      <p>发条上满约能放七分钟。快用尽时，滚筒越转越慢，梳齿的音高照旧。机芯停下后，最后几声余响自然散去。</p>
-      <p>换曲时，滚筒先停转，传动套退开，抽屉把新筒推入。等传动套重新咬合，机芯再接着转。</p>
-    </section>
+    <div class="mb-paper">
+      <article class="mb-shell mb-notes" aria-label="音乐盒设计">
+        <section id="score" aria-labelledby="score-title">
+          <h2 id="score-title">滚筒与音梳</h2>
+          <p>
+            传统滚筒音乐盒靠一排调过音的钢制梳齿发声。滚筒转动时，表面的细针会依次拨响梳齿。奇美博物馆收藏的一只约
+            1890 年制的音乐盒就配有可更换的滚筒。
+          </p>
+          <p class="mb-reference"><a href={sources.museum}>奇美博物馆馆藏滚筒音乐盒</a></p>
+          <p>
+            这只浏览器音乐盒有 77 根梳齿，相邻两根相差一个半音。每首曲子都装在一只滚筒上。同一个音反复出现时，对应的细针会排在同一根梳齿的路径上。细针在滚筒圆周上的位置对应音符开始的时刻。
+          </p>
+        </section>
 
-    <section aria-labelledby="controls">
-      <h2 id="controls">快捷键</h2>
-      <dl class="mb-shortcuts">
-        {shortcuts.map(({ keys, action }) => (
-          <div>
-            <dt>{action}</dt>
-            <dd>{keys.map((key) => <kbd>{key}</kbd>)}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+        <section id="mechanism" aria-labelledby="mechanism-title">
+          <h2 id="mechanism-title">发条与换筒</h2>
+          <p>
+            上紧的发条通过齿轮带动滚筒。传统机芯的调速器会限制发条松开的速度，让滚筒转得平稳。音乐盒模拟了双叶调速器转动时的风声。
+          </p>
+          <p class="mb-reference"><a href={sources.reuge}>Reuge 的机械音乐机芯工艺</a></p>
+          <p>
+            网页版的发条上满后能演奏约七分钟。接近末尾时，滚筒会慢下来，两次拨击之间的间隔也会拉长。梳齿的振动频率保持不变，所以音高也不变。
+          </p>
+          <p>
+            选定另一首曲子后，滚筒会停转，玻璃罩会抬起。传动套退出后，抽屉就会送来新筒。传动套重新咬合后，如果发条有余量且拨杆在「开始」位置，机芯就会继续演奏。玻璃罩下的拨杆切到「换曲」时，机芯会在曲终自动换筒。
+          </p>
+        </section>
 
-    <section aria-labelledby="editions">
-      <h2 id="editions">B 站聆听簿</h2>
-      <p>榜单分别计完整曲数和实际播放时长。点「记入聆听簿」提交，B 站保留每项的单次最佳成绩。</p>
-    </section>
+        <section aria-labelledby="sound-title">
+          <h2 id="sound-title">声音与听音位置</h2>
+          <p>
+            浏览器按照乐谱逐个合成梳齿的拨击和余振，再把演奏进度交给画面。滚筒和梳齿因此能跟随听见的节拍运动。在支持 AudioWorklet 音频接口的浏览器里，合成会在专门处理音频的线程上运行。
+          </p>
+          <p class="mb-reference"><a href={sources.audio}>W3C 的 Web Audio 标准</a></p>
+          <p>
+            转到盒身侧面时，近侧耳朵会更早听到声音。音乐盒用左右声道之间的细微时差和音量变化模拟这个位置听见的声音。木盖和玻璃罩合上时会分别滤去一部分高频，因此梳齿听起来会更闷。
+          </p>
+        </section>
 
-    <footer class="mb-notes-sources">
-      <p>音色源自 VOXPOOL。盒盖的黄铜里拉琴浮雕沿用图标的图稿。</p>
-      <div>
-        <a href={links.scoreCredits}>曲谱与许可</a>
-        <a href={links.home}>返回音乐盒</a>
-      </div>
-    </footer>
+        <section id="controls" aria-labelledby="shortcuts-title">
+          <h2 id="shortcuts-title">键盘快捷键</h2>
+          <dl class="mb-shortcuts">
+            {shortcuts.map(({ keys, action }) => (
+              <div>
+                <dt>{action}</dt>
+                <dd>{keys.map((key) => <kbd>{key}</kbd>)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="editions" aria-labelledby="editions-title">
+          <h2 id="editions-title">浏览器与 B 站</h2>
+          <p>
+            网页版会记住曲目和播放位置。每次打开页面时，发条都要重新上弦。
+          </p>
+          <p>
+            B 站 Toy 的曲目卡可以打开榜单。点「计入聆听簿」就能提交本次的完整曲数和实际播放时长。只有从头播到尾的曲子才计入完整曲数，榜单会分别保留两项的单次最佳成绩。
+          </p>
+        </section>
+
+        <footer class="mb-notes-sources">
+          <h2>试听与曲谱</h2>
+          <p>《友谊地久天长》取自项目同名短片的配乐，改编自 F. Horetzky 的公版乐谱。</p>
+          <p class="mb-reference"><a href={sources.score}>Mutopia Project 乐谱</a></p>
+          <a class="mb-link" href={links.scoreCredits}>完整曲谱来源与许可 <span aria-hidden="true">↗</span></a>
+        </footer>
+      </article>
+    </div>
   </main>
 </MusicBoxLayout>

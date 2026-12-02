@@ -22,7 +22,7 @@ Astro 将站点构建到 `dist/`。GitHub Actions 在 `main` 上检查、构建�
 
 ## 音乐盒入口
 
-音乐盒的落地页是 `/musicbox/`，制作笔记是 `/musicbox/notes/`。访客点击试玩后，页面才从 `https://musicbox.shao.fun/` 加载 3D 场景。B 站入口始终保留。独立站维护期间，可在 GitHub Actions 仓库变量或 Cloudflare Pages 构建环境中将 `PUBLIC_MUSICBOX_WEB_READY` 设为 `false`，暂时只显示 B 站入口。
+音乐盒的落地页是 `/musicbox/`，「机芯与声音」位于 `/musicbox/notes/`。访客点击试玩后，页面才从 `https://musicbox.shao.fun/` 加载 3D 场景。B 站入口始终保留。独立站维护期间，可在 GitHub Actions 仓库变量或 Cloudflare Pages 构建环境中将 `PUBLIC_MUSICBOX_WEB_READY` 设为 `false`，暂时只显示 B 站入口。
 
 ## 内容
 
