@@ -1,0 +1,66 @@
+---
+import { getImage } from "astro:assets";
+import hero from "../assets/musicbox/hero.webp";
+import mark from "../assets/musicbox/mark.svg?url";
+import { site } from "../site.config";
+import { musicboxLinks as links } from "../utils/musicbox-links";
+import "../styles/musicbox.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url);
+const notes = canonical.pathname === links.notes;
+const social = await getImage({ src: hero, width: 1200, height: 630, fit: "cover", format: "jpeg" });
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <meta name="theme-color" content="#17100e" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={mark} />
+    <meta property="og:type" content={notes ? "article" : "website"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={new URL(social.src, site.url)} />
+    <meta property="og:image:width" content={social.attributes.width} />
+    <meta property="og:image:height" content={social.attributes.height} />
+    <meta property="og:image:alt" content="音乐盒实景，掀开的木盖下露出黄铜滚筒和音梳。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+  </head>
+  <body class="mb">
+    <a class="mb-skip" href="#main">跳到正文</a>
+    <header class="mb-header">
+      <div class="mb-shell mb-nav">
+        <a class="mb-brand" href={links.home}>
+          <img src={mark} width="32" height="32" alt="" />
+          <span>音乐盒</span>
+        </a>
+        <nav aria-label="音乐盒">
+          <a href={`${links.home}#controls`}>操作</a>
+          <a href={links.notes} aria-current={notes ? "page" : undefined}>制作笔记</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="mb-footer">
+      <div class="mb-shell mb-footer-inner">
+        <a href="/">烧风 HK-SHAO</a>
+        <nav aria-label="相关资料">
+          <a href={links.voxpool}>体素池核 VOXPOOL</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

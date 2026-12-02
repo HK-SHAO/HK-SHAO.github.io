@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import mechanism from "../../assets/musicbox/mechanism.webp";
+import MusicBoxLayout from "../../layouts/MusicBoxLayout.astro";
+import { musicboxLinks as links } from "../../utils/musicbox-links";
+
+const title = "制作笔记 · 音乐盒";
+const description = "一首曲子，滚筒转一圈。音乐盒如何用同一份乐谱驱动凸针、梳齿与声音。";
+
+const shortcuts = [
+  { keys: ["L"], action: "开合盒盖" },
+  { keys: ["W"], action: "逐齿上弦" },
+  { keys: ["T"], action: "开合曲目卡" },
+  { keys: ["G"], action: "开合玻璃罩" },
+  { keys: ["空格"], action: "启停" },
+  { keys: ["R"], action: "切换循环" },
+  { keys: ["←", "→"], action: "换曲" },
+  { keys: ["Home"], action: "复位视角" },
+];
+---
+
+<MusicBoxLayout {title} {description}>
+  <main id="main" class="mb-notes mb-shell" tabindex="-1">
+    <header class="mb-notes-header">
+      <h1>音乐盒制作笔记</h1>
+      <p>一首曲子，滚筒转一圈。77 根梳齿按半音排列。</p>
+    </header>
+
+    <section aria-labelledby="score">
+      <h2 id="score">把乐谱装进滚筒</h2>
+      <p>
+        MIDI 音高决定凸针对准哪根梳齿，音符的起点决定凸针绕轴的角度。AudioWorklet 合成每一次拨击，并把播放进度送回画面，带动滚筒转动。
+      </p>
+      <figure>
+        <Image
+          src={mechanism}
+          alt="玻璃罩掀起，黄铜滚筒上的凸针对着一排钢制梳齿。"
+          widths={[420, 720, 960]}
+          sizes="(min-width: 48rem) 43rem, 92vw"
+          format="webp"
+        />
+      </figure>
+    </section>
+
+    <section aria-labelledby="mechanism">
+      <h2 id="mechanism">发条与换筒</h2>
+      <p>发条上满约能放七分钟。快用尽时，滚筒越转越慢，梳齿的音高照旧。机芯停下后，最后几声余响自然散去。</p>
+      <p>换曲时，滚筒先停转，传动套退开，抽屉把新筒推入。等传动套重新咬合，机芯再接着转。</p>
+    </section>
+
+    <section aria-labelledby="controls">
+      <h2 id="controls">快捷键</h2>
+      <dl class="mb-shortcuts">
+        {shortcuts.map(({ keys, action }) => (
+          <div>
+            <dt>{action}</dt>
+            <dd>{keys.map((key) => <kbd>{key}</kbd>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="editions">
+      <h2 id="editions">B 站聆听簿</h2>
+      <p>榜单分别计完整曲数和实际播放时长。点「记入聆听簿」提交，B 站保留每项的单次最佳成绩。</p>
+    </section>
+
+    <footer class="mb-notes-sources">
+      <p>音色源自 VOXPOOL。盒盖的黄铜里拉琴浮雕沿用图标的图稿。</p>
+      <div>
+        <a href={links.scoreCredits}>曲谱与许可</a>
+        <a href={links.home}>返回音乐盒</a>
+      </div>
+    </footer>
+  </main>
+</MusicBoxLayout>

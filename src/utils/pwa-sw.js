@@ -44,6 +44,7 @@ const asset = async (request) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== "GET" || request.headers.has("range") || new URL(request.url).origin !== self.location.origin)
+    return;
   event.respondWith(request.mode === "navigate" ? navigation(request) : asset(request));
 });

@@ -1,0 +1,38 @@
+# MIT components
+
+- [three.js](https://threejs.org/) Copyright © 2010–2026 three.js authors
+
+# Musical Scores
+
+**Canon in D**: Excerpted and rearranged for music box from [Kazue Rockzaemon Isida’s score](https://s9.imslp.org/files/imglnks/usimg/a/a9/IMSLP689294-PMLP4611-PachelbelCanon_Troi2Oc_210406.pdf), Rockza Music Edition (2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Public-domain editions**
+
+- **Mutopia**: [Gymnopédie No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37),
+  [Träumerei](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504),
+  [Prelude BWV 846](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5),
+  [Wiegenlied](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1037),
+  [Clair de lune](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778),
+  [Prelude Op. 28 No. 4](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468),
+  [Old French Song](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080),
+  [Für Elise](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931),
+  [Ode to Joy](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528),
+  [Turkish March](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108),
+  [Eine kleine Nachtmusik](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=900),
+  [Silent Night](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1295),
+  [Greensleeves](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1247),
+  [Amazing Grace](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1283),
+  [Auld Lang Syne](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1121)
+- **IMSLP**: [A Maiden’s Prayer](https://s9.imslp.org/files/imglnks/usimg/7/78/IMSLP954027-PMLP29277-Badarzewska_-_La_Pri%C3%A8re_d%27une_vierge.pdf),
+  [Twinkle Variations](https://s9.imslp.org/files/imglnks/usimg/b/b3/IMSLP56885-PMLP55775-Mozart_Werke_Breitkopf_Serie_21_KV265.pdf),
+  [Dance of the Sugar Plum Fairy](https://s9.imslp.org/files/imglnks/usimg/f/f1/IMSLP57454-PMLP03607-Tchaikovsky_op71_Nutcracker_%28pf%29.pdf),
+  [Minuet in G](https://s9.imslp.org/files/imglnks/usimg/4/43/IMSLP532968-PMLP357193-Pezold-BWV114a.pdf),
+  [Spring Song](https://s9.imslp.org/files/imglnks/usimg/7/7f/IMSLP468732-PMLP02675-Hasselman-_Men-Chanson_de_printemps.pdf),
+  [Moonlight Sonata](https://s9.imslp.org/files/imglnks/usimg/8/8c/IMSLP419635-PMLP01458-Beethoven%2C_Ludwig_van-Werke_Breitkopf_Kalmus_Band_21_B137_Op_27_No_2_scan.pdf),
+  [Swan Lake](https://s9.imslp.org/files/imglnks/usimg/f/f7/IMSLP1054921-PMLP9904-Tchaikovsky_Swan_lake_piano_score.pdf),
+  [The Blue Danube](https://s9.imslp.org/files/imglnks/usimg/0/09/IMSLP311227-PMLP06843-Strauss%2C_Johann_Sohn-Op_314_Spina_19216.pdf),
+  [Wedding March](https://s9.imslp.org/files/imglnks/usimg/1/15/IMSLP928764-PMLP18079-Mendelssohn_Midsummer_Night%27s_Dream_complete_piano_score_Kleinmichel_Peters.pdf),
+  [Jingle Bells](https://s9.imslp.org/files/imglnks/usimg/9/9d/IMSLP166827-PMLP297209-JPierpont_One_Horse_Open_Sleigh.pdf),
+  [Happy Birthday](https://s9.imslp.org/files/imglnks/usimg/9/95/IMSLP82732-PMLP98489-song-stories-for-the-kindergarten.pdf)
+
+Paper Boats, Window Lights and Bicycle Bells are original compositions from voxpool.
