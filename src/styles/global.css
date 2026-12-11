@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./viewport.css";
 
 *,
 *::before,
@@ -13,7 +14,6 @@ html {
 body {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
   margin: 0;
   background:
     radial-gradient(circle at 18% 12%, var(--glow), transparent 44rem),
@@ -71,7 +71,7 @@ h3 {
 .page-shell {
   width: min(100%, var(--page));
   margin-inline: auto;
-  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0)) max(var(--gutter), env(safe-area-inset-right, 0));
+  padding-inline: max(var(--gutter), var(--safe-inline));
 }
 .section {
   padding-block: var(--space-section);

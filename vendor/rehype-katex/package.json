@@ -1,7 +1,7 @@
 {
   "name": "rehype-katex",
   "version": "7.0.1",
-  "description": "rehype-katex, wired to the site KaTeX instead of ^0.16",
+  "description": "rehype-katex with support for the site's KaTeX version and HAST class names",
   "license": "MIT",
   "type": "module",
   "exports": "./index.js",
@@ -9,7 +9,7 @@
     "@types/hast": "^3.0.0",
     "hast-util-from-html-isomorphic": "^2.0.0",
     "hast-util-to-text": "^4.0.0",
-    "katex": "^0.18.7",
+    "katex": "^0.19.1",
     "unist-util-visit-parents": "^6.0.0",
     "vfile": "^6.0.0"
   }

@@ -1,12 +1,8 @@
-# 美丽岛™ Meri Isle™ 海报
+# 美丽岛 Meri Isle 海报
 
 [HTML 源稿](index.html) · [送印 PDF](meri-isle-poster.pdf)
 
 成品为 **A4（210 × 297 mm）**，四边各留 **3 mm 出血**。PDF 使用 CMYK，嵌入 PSO Coated v3（FOGRA51）。1199 × 1312 的[原生插画](scene.png)以 188 mm 宽置入，有效密度约 162 ppi。
-
-海报取的是初到小岛的第一场对话。旅客举起一张灯塔明信片，岛民朝沿港的台阶指路。暖纸、海蓝字和砖红灯塔沿用作品的港口视觉。
-
-双语字标靠左，灯塔、「上岛，用英语开启崭新的生活」和网址沿插画右缘对齐。网址用约 19 pt 的深海蓝半粗体独占一行。字标、™ 标记与灯塔均为可编辑矢量，HTML 与 PDF 的链接均指向介绍页 [shao.fun/isle](https://shao.fun/isle)。
 
 - [中文字标](title-zh.svg)的三个字分别绘制，可逐字调整。
 - [英文字标](title-en.svg)用 Fraunces 轮廓重排，轴值为 `wght 630 / opsz 48 / SOFT 30 / WONK 0`。[字体许可](fonts/Fraunces-OFL.txt)
@@ -15,18 +11,18 @@
 
 ## 重建送印 PDF
 
-从仓库根目录执行。导出复用名片工程锁定的 Playwright、Python 依赖与 ICC 校验，以及体素池核海报的 CMYK 图像编码。
+从仓库根目录执行。导出复用名片工程锁定的依赖。
 
 ```sh
 (cd design/business-card && vp install --frozen-lockfile && vp run --no-cache browser:install)
 node design/meri-isle-poster/export.mjs
 ```
 
-首次安装需要 Vite+、pnpm 和 uv。导出默认读取同仓[名片成品](../business-card/business-card.pdf)内嵌的 ICC，并核对其 SHA-256。也可通过 `MERI_ISLE_POSTER_ICC` 指定从 [ECI 官方配置包](https://eci.org/lib/exe/pso-coated_v3.zip)取得的 `PSOcoated_v3.icc`。裁切、出血、分色、字体、矢量与链接预检通过后才替换 PDF。
+导出默认读取名片 PDF 中的 ICC 并校验，也可用 `MERI_ISLE_POSTER_ICC` 指定原版 `PSOcoated_v3.icc`。[名片 PDF](../business-card/business-card.pdf) · [ICC 配置包](https://eci.org/lib/exe/pso-coated_v3.zip)
 
 ## 插画来源
 
-使用内置 ImageGen，以明信片草稿作为人物互动参考，以游戏港景原画作为地标和色彩参考。每次重建都以仓库中的 `scene.png` 为插画母版。生成提示如下。
+ImageGen 以明信片草稿和游戏港景原画为参考。重建使用 `scene.png`。
 
 <details>
 <summary>插画生成提示</summary>

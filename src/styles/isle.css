@@ -1,3 +1,5 @@
+@import "./viewport.css";
+
 :root {
   color-scheme: light;
   --isle-paper: #fbf4e6;
@@ -47,21 +49,20 @@
 }
 
 .isle-shell {
-  width: min(83rem, 100% - 2 * var(--isle-gutter));
+  width: min(83rem, 100% - 2 * max(var(--isle-gutter), var(--safe-inline)));
   margin-inline: auto;
 }
 
-.isle-skip {
-  position: absolute;
-  z-index: 2;
-  inset: 0 auto auto 1rem;
-  padding: 0.65rem 1rem;
+.isle .skip-link {
   background: var(--isle-light);
-  transform: translateY(-140%);
 }
 
-.isle-skip:focus {
-  transform: none;
+.isle-header {
+  padding-block-start: var(--safe-top);
+}
+
+.isle-footer {
+  padding-block-end: var(--safe-bottom);
 }
 
 .isle-header-inner,
@@ -136,16 +137,10 @@
   }
 }
 
-@media (max-width: 24rem) {
-  .isle-header .isle-nav-arrival {
-    display: none;
-  }
-}
-
 @media print {
   .isle-header,
   .isle-footer,
-  .isle-skip {
+  .skip-link {
     display: none;
   }
 }

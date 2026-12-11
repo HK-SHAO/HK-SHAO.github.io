@@ -2,7 +2,7 @@
   width: min(100%, calc(var(--reading) + 2 * var(--gutter)));
   margin-inline: auto;
   padding-block: var(--space-section);
-  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0)) max(var(--gutter), env(safe-area-inset-right, 0));
+  padding-inline: max(var(--gutter), var(--safe-inline));
 }
 
 .article-header {

@@ -3,29 +3,23 @@ import IsleLayout from "../../layouts/IsleLayout.astro";
 import { isleBrand, isleName } from "../../utils/isle-brand";
 
 const title = isleName + " · 技术白皮书";
-const description = isleBrand.zh + "的浏览器端多智能体模拟、对话与行动、学习者建模、存档、语音和工程验证。";
+const description = isleBrand.zh + "的体素渲染、多智能体模拟、行动校验、英语练习和本地存档。";
 
 const sections = [
-  { id: "architecture", title: "架构与状态" },
-  { id: "world", title: "岛上的时间与生活" },
+  { id: "architecture", title: "架构与渲染" },
+  { id: "world", title: "岛上模拟" },
   { id: "dialogue", title: "对话与行动" },
-  { id: "learning", title: "学习信号" },
-  { id: "storage", title: "存档与语音" },
-  { id: "network", title: "外部服务与边界" },
-  { id: "verification", title: "验证与复核" },
+  { id: "learning", title: "学习日志" },
+  { id: "storage", title: "存档与恢复" },
+  { id: "network", title: "联网与语音" },
+  { id: "verification", title: "工程验证" },
 ];
 
 const flow = [
-  { title: "玩家表达", detail: "选择回复、自由输入，或确认语音转写。" },
-  { title: "理解意图", detail: "脚本或模型给出回复、语言反馈与可选的结构化行动。" },
-  { title: "规则核验", detail: "检查所处场景、居民、货物或账户。涉及代价的条款等待明确确认。" },
-  { title: "结算与记录", detail: "重新核验当前条款，再更新世界。回复记录与学习快照一并存档。" },
-];
-
-const audits = [
-  { seed: 7, steps: "172,800", arrivals: "6,219", violations: "0", cash: "0" },
-  { seed: 19, steps: "172,800", arrivals: "6,210", violations: "0", cash: "0" },
-  { seed: 42, steps: "172,800", arrivals: "6,283", violations: "0", cash: "0" },
+  { title: "表达", detail: "玩家选择回复、输入文本，或核对语音转写后发送。" },
+  { title: "理解", detail: "预设脚本或语言模型给出回复，模型也可提出结构化行动。" },
+  { title: "核验", detail: "引擎检查当前位置、营业状态、库存与账户，向玩家列出交易条款。" },
+  { title: "结算", detail: "确认后重新核验条款，更新世界并保存对话与学习记录。" },
 ];
 ---
 
@@ -33,163 +27,77 @@ const audits = [
   <main id="main" class="paper" tabindex="-1">
     <header class="masthead">
       <p class="edition">{isleBrand.zh} <span lang="en">{isleBrand.en}</span> <span aria-hidden="true">/</span> 技术白皮书</p>
-      <h1>一座用英语生活的岛</h1>
-      <p class="lead">
-        {isleBrand.zh}是一个在浏览器里推进的单人英语生活模拟。岛上的商店、居民、约定和账本由规则引擎管理。语言模型参与对话和反馈。一次咖啡订单能否成交，由当时的库存、价格和玩家确认共同决定。
-      </p>
-      <p class="revision"><time datetime="2026-11-26">2026 年 11 月 26 日</time><span>实现版本 0.1.1</span></p>
+      <h1>美丽岛的模拟、对话与学习</h1>
+      <p class="lead">美丽岛是浏览器里的单人体素生活模拟。规则引擎管理居民、时间与交易，预设脚本和可选的语言模型提供英语对话与练习反馈。</p>
+      <p class="revision"><time datetime="2026-12-11">2026 年 12 月 11 日</time></p>
     </header>
 
     <div class="paper-grid">
       <nav class="contents" aria-label="白皮书目录">
         <ol>
-          {
-            sections.map(({ id, title }) => (
-              <li><a href={`#${id}`}>{title}</a></li>
-            ))
-          }
+          {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
         </ol>
       </nav>
 
       <article class="body" aria-label="白皮书正文">
         <section id="architecture">
-          <h2>架构与状态</h2>
-          <p>
-            React 界面接收键盘和触屏输入，Canvas 2D 绘制地图、房间与人物。会话层协调视图、对话、时钟和保存。引擎模块掌管地图、人物、关系、经济和学习状态，独立于 DOM 与模型服务。地图生成有 Worker 路径，宿主无法使用 Worker 时在本地回退生成。
-          </p>
-          <p>
-            世界保存地图种子、岛内时钟和伪随机数状态。给定相同的初始状态、时间步与已落地行动，规则演进可以复算。交互帧间隔以及联网时取得的模型输出和新闻属于输入条件，同一种子只锁定规则生成的部分。
-          </p>
-          <figure class="flow">
-            <ol aria-label="从英语表达到账本和存档">
-              {
-                flow.map(({ title, detail }) => (
-                  <li><strong>{title}</strong><span>{detail}</span></li>
-                ))
-              }
-            </ol>
-            <figcaption>模型参与理解和表达。库存、余额与行动状态由引擎结算。</figcaption>
-          </figure>
+          <h2>架构与渲染</h2>
+          <p>网页和哔哩哔哩互动玩具构建共用模拟引擎、Three.js 渲染器与 React 界面。入口按宿主设置存档范围、密钥保存方式与麦克风权限。引擎负责地图、居民、经济、进度和学习状态。浏览器会话层协调输入、渲染、对话和存档。</p>
+          <p>体素世界使用 WebGL 2 正交投影，二维画布叠加标记与文字。场景、标记与点击检测共用坐标投影。户外几何按块载入，换房间时释放旧场景资源。图形上下文丢失后可恢复当前会话，初始化失败时可从存档重试。</p>
+          <p>地图和岛内时钟由种子和模拟输入驱动。给定相同初始状态、时间步和已执行的行动，规则演进可复算。设备输入与联网模型输出作为外部输入进入会话。</p>
         </section>
 
         <section id="world">
-          <h2>岛上的时间与生活</h2>
-          <p>
-            常速下每一秒对应岛内一分钟。交谈时世界以 0.15 倍速推进，并为对话对象保留位置。页面隐藏时停止帧循环。等待与睡眠使用同一套规则按小步快进，并分批把控制权还给界面，玩家可中止等待并保留已经过去的岛内时间。
-          </p>
-          <p>
-            班次、营业时段和约定约束居民的去向。空闲时，居民在吃饭、休息、办事、社交和消遣之间按需求和性格加权选择。天气按种子和岛内日期生成。跨日推进会补货、经营公司并结算到期事项。住房租期和选举也以岛内时钟为准。
-          </p>
-          <p>
-            每位居民的记忆最多保留 48 条。参与者和附近居民可感知局部事件，全岛事件另行广播。传闻随闲聊中的具体话语传递。商铺与个人拥有各自的账户与物品，库存影响售价，到货改变可售数量。港口、面包房与零售店之间的供货通过明确的库存及现金流转表达。
-          </p>
-          <p>
-            多智能体由各居民的状态与行动规则构成。接入模型后，居民可以生成开场白、改写尚未说出的闲聊，或从已有记忆整理反思。每条反思须能引用该居民保留的记忆，规则状态继续由本地引擎驱动。
-          </p>
-          <p>
-            邀请好友角色时，玩家提交姓名、外形、性格与可选兴趣。引擎按档案选择作息，创建当地居民，将其安排到码头，并写入玩家关系和抵达事件。该居民随单人档案保存，访客、工作许可持有者与居民分别有一、二、三个名额。
-          </p>
+          <h2>岛上模拟</h2>
+          <p>店铺按营业时间开门，居民按班次、需求、天气、住处和人际关系安排活动。他们只能从参与的事件、现场见闻和交谈获得线索。接入语言模型后，居民可以从这些记忆生成开场白或整理反思。</p>
+          <p>库存影响价格，跨日结算补货、经营和到期事项。租住、入住和选举使用同一座岛的时钟。玩家可通过工作与居住推进身份，升职、经营公司或参选，也可为好友创建角色。访客、工作许可持有者、居民与公民分别有 1、2、3、3 个邀请名额，受邀角色保存在本机单人存档。</p>
         </section>
 
         <section id="dialogue">
           <h2>对话与行动</h2>
-          <p>
-            脚本提供预设情景和兜底话术。联网时，模型依据场景、发言居民可见的记忆和近期对话生成回复，也可以评估玩家的自由表达或提出行动。固定规则和目录放在提示前段。近期对话最多十行、3,200 个 UTF-8 字节，尽量保留成对问答。更早的关键内容以带发言人标签的短摘录补充。
-          </p>
-          <p>
-            以买面包为例，模型可以提议品项和数量，但须引用玩家实际说过的话。动作解析只接受目录内的品项、地点及合法整数。引擎结合距离、营业状态、库存与余额生成报价，同意后再核验一次。若在等待确认时价格或库存改变，柜台会重新报价或拒绝。收据来自结算结果，语言模型可转述条款，转述缺漏事实时使用引擎原文。
-          </p>
-          <p>
-            居民也能发出见面、帮忙或交易提议。导览、移动和预设练习可在缺少模型连接时继续。需要模型理解的自由请求会提示连接要求，无法评分的自由回复可保留为练习记录。
-          </p>
+          <p>玩家可直接用预设对话学习与推进。连接 DeepSeek 后，场景、近期对话与角色能取得的记忆会进入模型上下文。模型可评估自由表达，并引用玩家的话提出购买、赴约等行动。</p>
+          <figure class="flow">
+            <ol aria-label="从玩家表达到账本结算">
+              {flow.map(({ title, detail }) => <li><strong>{title}</strong><span>{detail}</span></li>)}
+            </ol>
+            <figcaption>如果库存、价格或其他条款在确认前变动，引擎会重新报价或拒绝执行。收据以实际结算结果为准。</figcaption>
+          </figure>
         </section>
 
         <section id="learning">
-          <h2>学习信号</h2>
-          <p>
-            练习围绕实际任务展开，例如问路、点单和约时间。记录区分看见一句话、听读、查词、请求提示、选择答案与独立表达，也区分打字和口语转写。模型提取词汇、词组、语法及习语时，标注必须能在对应话语中找到证据。
-          </p>
-          <p>
-            这里把学习者视为半黑盒。内部掌握程度是一种估计，系统以看得到的行为为输入，持续更新难度和熟悉度。设计借鉴记忆心理学中的间隔复习和衰减的思路，以及机器学习中的在线估计和损失度量。语言模型参与评分，可记录的估计由明确的规则更新。
-          </p>
-          <p>
-            已评分的回答得到自然度与情境契合度的质量值 <var>q</var>，夹在 0.03 到 1 之间。系统按 <code>−ln(q)</code> 计算单次损失并平滑累计。内部难度用类似 Elo 的分数调节，其中选择题计入猜测基线，提示会降低更新权重。高质量且未求助的输出能增加词项的复习间隔，熟悉度随时间及证据变化。日志将选答、独立表达和有辅助的表达分别汇总。
-          </p>
-          <p>
-            即时反馈可给出简短纠正、沟通提示和替代表达，完成对话后可收到面向下一次练习的回顾。评分请求失败或回复被标为未评分时，练习仍可记录，能力估计保持原值。口语信号来自玩家可修改的转写文本，覆盖措辞和语境。A1–C2 标签供系统内调节练习难度。发音、长期保持及现实对话中的迁移仍有待独立评估。
-          </p>
+          <h2>学习日志</h2>
+          <p><span lang="en">Journal</span> 记录查词、提示、纠错和实际表达，分开统计选答、有辅助的表达与独立表达。词汇、词组、语法和习语关联到具体话语，便于回看自己曾在哪种情境用过它们。</p>
+          <p>有评分的回答以自然度和情境契合度给出质量值 <var>q</var>，按 <code>−ln(q)</code> 计算损失并追踪变化。提示会影响权重，选答会计入猜测基线，连续独立用对的词项会延长复习间隔。评分无法取得时仍可保存练习记录。日志中的分数用于游戏内练习，现实对话能力需要独立评估。</p>
         </section>
 
         <section id="storage">
-          <h2>存档与语音</h2>
+          <h2>存档与恢复</h2>
           <dl class="facts">
             <div>
               <dt>本机档案</dt>
-              <dd>世界、学习状态、设置和对话历史存于 IndexedDB。回复和对应快照在同一写入事务中保存，迟到的旧快照不能覆盖较新的记录。</dd>
+              <dd>世界、设置、对话历史与学习记录保存在 IndexedDB。会话关闭时取消未完成请求并释放渲染与存档资源。</dd>
             </div>
             <div>
               <dt>多标签页</dt>
-              <dd>支持 Web Locks 时优先使用原生独占锁，持久所有者记录仍在事务内核对。不支持原生锁时，IndexedDB 租约处理互斥、续期和重新加载交接。</dd>
+              <dd>IndexedDB 租约保护单写入者。浏览器提供 Web Locks 时，还会协同标签页之间的写入权交接。</dd>
             </div>
             <div>
-              <dt>备份与恢复</dt>
-              <dd>备份为按行组织的 JSON 明文，导入先验证、迁移和暂存，完整通过后才切换档案。损坏资料可从恢复界面下载。备份可含对话和个人线索，网页端密钥只在用户明确选择时随档导出。</dd>
-            </div>
-            <div>
-              <dt>说与听</dt>
-              <dd>语音录入由用户触发，可使用联网转写或浏览器的识别能力。自动录音路径有 30 秒上限，发送前可核对并修改转写。角色语音可走联网合成或浏览器语音，文字始终可读。</dd>
+              <dt>导出与恢复</dt>
+              <dd>备份按行保存为 JSON。导入通过完整校验后才替换本机档案。恢复界面可下载原始资料。网页端 API 密钥需明确选择才会随备份导出。</dd>
             </div>
           </dl>
-          <p>
-            浏览器与宿主决定麦克风许可和语音能力。浏览器语音模式的数据处理取决于系统或浏览器服务。档案随当前浏览器的存储空间保留，清理站点数据、换设备和共享备份都需要用户自行管理。
-          </p>
         </section>
 
         <section id="network">
-          <h2>外部服务与边界</h2>
-          <p>
-            启用联网功能后，对话服务接收所需的场景、话语和经过筛选的记忆摘录，云语音按所选方式发送录音或待合成文本。文本模型请求经过统一的超时、取消、响应大小限制与 JSON 校验。网页中个人密钥可保存在本机浏览器，普通世界存档独立管理。发生超时或取消前，请求可能已到达服务端。
-          </p>
-          <p>
-            岛上的网吧可发起真实网页搜索并列出来源，新闻入口同样会访问外部搜索。应用只接收符合约束的 HTTPS 来源链接，将搜索摘录和记忆当作外部数据交给模型。来源索引能帮助读者查证，但搜索结果、摘要和对话都可能失准。
-          </p>
-          <p>
-            可改变世界的结果须通过行动目录和引擎校验。提示词还限制模型使用当前居民可见的线索，并要求谨慎引用。设置页基于服务返回记录显示请求、用量和费用估算，缺失用量会单独记录。计费以服务商账单为准。
-          </p>
+          <h2>联网与语音</h2>
+          <p>联网对话会向 DeepSeek 发送相关场景、话语与经筛选的记忆。查词、语音和搜索使用各自所需的数据，应用统一管理请求取消、超时和响应校验。网页端密钥保存在当前设备，互动玩具构建的密钥在重载时清除。</p>
+          <p>语音录入由玩家触发，得到的转写可编辑后发送。设备语音取决于浏览器与系统能力，联网语音会发送音频或待合成文本。网吧与新闻功能可使用真实网页搜索，并附上来源供玩家核对。</p>
         </section>
 
         <section id="verification">
-          <h2>验证与复核</h2>
-          <p>
-            引擎测试覆盖最后一份库存、重复还款、约定确认与随机行动。应用测试覆盖断线重试、过期回复、交易重报价、档案导入回滚和写入权移交。当前版本通过 141 项单元与集成测试，以及 11 项桌面浏览器测试。浏览器用例覆盖上岛、等待恢复和多标签页保存，模型用例使用替身服务。
-          </p>
-          <figure class="audit">
-            <figcaption>三个固定种子的 30 日模拟审计</figcaption>
-            <table>
-              <thead><tr><th scope="col">种子</th><th scope="col">步数</th><th scope="col">抵达</th><th scope="col">空间违规</th><th scope="col">现金差额</th></tr></thead>
-              <tbody>
-                {
-                  audits.map(({ seed, steps, arrivals, violations, cash }) => (
-                    <tr><th scope="row">{seed}</th><td>{steps}</td><td>{arrivals}</td><td>{violations}</td><td>{cash}</td></tr>
-                  ))
-                }
-              </tbody>
-            </table>
-            <p>每组含 30 位居民与一位玩家，按 250 毫秒的模拟输入步长推进。空间违规包括重叠及无效室内落点。现金差额已扣除脚本设定的每日资金注入。三组末尾存档均通过格式校验。</p>
-          </figure>
-          <p>
-            可运行 <code>vp test</code>、<code>vp run audit:simulation</code> 和 <code>vp run test:browser</code> 复核。
-            审阅可从 <code>packages/engine/src/sim/tick.ts</code>、<code>packages/engine/src/actions.ts</code>、
-            <code>apps/island/src/game/conversation.ts</code>、<code>packages/engine/src/learner/telemetry.ts</code>
-            与 <code>apps/island/src/data/repository.ts</code> 开始。
-          </p>
-          <p>
-            这些结果覆盖所列种子、场景和故障路径。模型表现、在线延迟、实际费用和不同设备的语音可用性会随服务及设备变化。学习成效需要用独立评测和跨情境样本另行验证。
-          </p>
-          <h3>如何评估实际体验</h3>
-          <p>
-            试玩评估可以记录从登岛到办成第一件事的时间，以及玩家主动回来继续生活的比例。独立表达另用未练过的情境测试，例如将面包店点单换成在陌生餐馆询问食材。复测时分开记录选答、提示后作答和自主表达，再由人工核对任务是否办成。游戏内分数可用于调整下一次练习，独立评测用来检验迁移。
-          </p>
+          <h2>工程验证</h2>
+          <p><code>vp run ready</code> 执行静态检查、单元测试、模拟审计、网页构建和互动玩具类型检查。对种子 7、19、42 各运行 30 个岛内日，均未出现角色重叠、无效室内位置或现金差额，最终存档通过校验。</p>
+          <p><code>vp run test:browser</code> 在桌面 Chrome、手机尺寸 Chrome 和 WebKit 环境覆盖登岛、对话、WebGL 恢复以及存档导入与跨标签页交接。<code>vp run test:toy</code> 在模拟平台子路径下启动构建出的互动玩具 ZIP。</p>
         </section>
       </article>
     </div>
@@ -204,7 +112,7 @@ const audits = [
     --paper-accent: oklch(38% 0.07 223);
     --paper-rule: oklch(84% 0.02 87);
     --paper-tint: oklch(94% 0.025 86);
-    width: min(100% - 2rem, 71rem);
+    width: min(100% - 2 * max(1rem, var(--safe-inline)), 71rem);
     margin-inline: auto;
     container-type: inline-size;
     color: var(--paper-ink);
@@ -304,8 +212,7 @@ const audits = [
     overflow-wrap: anywhere;
   }
 
-  .flow,
-  .audit {
+  .flow {
     margin: 1.1rem 0 1rem;
     font-size: 0.9em;
   }
@@ -328,8 +235,7 @@ const audits = [
     display: block;
   }
 
-  figcaption,
-  .audit p {
+  figcaption {
     margin: 0.5rem 0 0;
     color: var(--paper-muted);
     font-size: 0.9em;
@@ -352,25 +258,6 @@ const audits = [
 
   .facts dd {
     margin: 0.12rem 0 0;
-  }
-
-  .audit table {
-    width: 100%;
-    margin-top: 0.3rem;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-    text-align: start;
-  }
-
-  .audit tbody th,
-  .audit td {
-    font-weight: 400;
-  }
-
-  .audit th,
-  .audit td {
-    padding: 0.35rem 0.22rem;
-    border-bottom: 1px solid var(--paper-rule);
   }
 
   .paper-footer {
@@ -466,7 +353,6 @@ const audits = [
     }
 
     .flow,
-    .audit,
     .facts div {
       break-inside: avoid;
     }

@@ -1,0 +1,42 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <slot />
+  <a href="/" aria-label="shao.fun 首页">shao.fun</a>
+</nav>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.7rem;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  @media (max-width: 28rem) {
+    nav {
+      flex-grow: 1;
+      flex-wrap: wrap;
+    }
+
+    a {
+      margin-inline-start: auto;
+    }
+  }
+</style>

@@ -4,24 +4,36 @@ import { site } from "../site.config";
 const { light, dark } = site.themeColor;
 ---
 
-<meta name="theme-color" content={light} data-light={light} data-dark={dark} />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={light} />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={dark} />
 
 <script is:inline>
   {
     const root = document.documentElement;
     const media = matchMedia("(prefers-color-scheme: dark)");
-    const color = document.querySelector("meta[name='theme-color']");
+    const colors = Array.from(document.querySelectorAll("meta[name='theme-color']"));
+    const systemColors = colors.map((color) => color.content);
     const apply = () => {
-      const pref = localStorage.getItem("theme") ?? "system";
-      const resolved = pref === "system" ? (media.matches ? "dark" : "light") : pref;
-      root.dataset.theme = pref;
-      root.dataset.themeResolved = resolved;
-      if (color instanceof HTMLMetaElement) {
-        color.content = (resolved === "dark" ? color.dataset.dark : color.dataset.light) ?? color.content;
-      }
+      const pref = root.dataset.theme;
+      const systemTheme = media.matches ? "dark" : "light";
+      root.dataset.themeResolved = pref === "system" ? systemTheme : pref;
+      colors.forEach((color, index) => {
+        color.content = pref === "system" ? systemColors[index] : systemColors[pref === "dark" ? 1 : 0];
+      });
+    };
+    const sync = () => {
+      try {
+        const stored = localStorage.getItem("theme");
+        root.dataset.theme = stored === "light" || stored === "dark" ? stored : "system";
+      } catch {}
+      apply();
     };
     addEventListener("themechange", apply);
+    addEventListener("storage", ({ key }) => {
+      if (key === "theme" || key === null) sync();
+    });
     media.addEventListener("change", apply);
-    apply();
+    sync();
   }
 </script>

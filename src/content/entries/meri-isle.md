@@ -1,8 +1,8 @@
 ---
-title: 美丽岛™ Meri Isle™
-description: 登陆美丽岛™，在这个鲜活运转的社会开启崭新生活，成为大总统。
-updatedAt: 2026-11-28
+title: 美丽岛 Meri Isle
+description: 坐渡轮登上体素小岛。用英语交朋友、找工作，从汐港访客到岛上公民。
+updatedAt: 2026-12-11
 tags: [Work, Game, Language Learning]
 ---
 
-从一句问路开始，看看你在岛上的一天怎么过。[体验美丽岛™](/isle/)
+在小镇用英语问路、点单和生活。可以选答、打字或开口说，学习日志会记下查词、纠错和你自己用过的表达。[了解美丽岛](/isle/)

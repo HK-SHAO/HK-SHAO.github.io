@@ -42,19 +42,31 @@ const selections = [
               </a>
             )
           }
-          <a class={links.web ? "mb-link" : "mb-button"} href={links.toy}>在 B 站打开</a>
+          <a class:list={["mb-button", { "mb-button-outline": links.web }]} href={links.toy}>
+            在 B 站打开
+          </a>
         </div>
         {links.web && <p class="mb-preview-status" role="status" data-preview-status></p>}
       </div>
-      <div class="mb-stage" data-musicbox-preview>
-        <Image
-          src={hero}
-          alt="深红木盒的盒盖已经打开，盖内是曲目卡，黄铜滚筒在玻璃罩下。"
-          widths={[480, 720, 960, 1320, 1600]}
-          sizes="(min-width: 82rem) 50rem, (min-width: 56rem) 62vw, 94vw"
-          format="webp"
-          priority
-        />
+      <div class="mb-demo">
+        <div class="mb-stage" data-musicbox-preview>
+          <Image
+            src={hero}
+            alt="深红木盒的盒盖已经打开，盖内是曲目卡，黄铜滚筒在玻璃罩下。"
+            widths={[480, 720, 960, 1320, 1600]}
+            sizes="(min-width: 82rem) 50rem, (min-width: 56rem) 62vw, 94vw"
+            format="webp"
+            priority
+          />
+        </div>
+        {
+          links.web && (
+            <div class="mb-preview-footer">
+              <p>B 站版可以把完整曲数和播放时长记入聆听榜单。</p>
+              <a class="mb-link" href={links.toy}>去 B 站继续玩 <span aria-hidden="true">↗</span></a>
+            </div>
+          )
+        }
       </div>
     </section>
 
@@ -144,7 +156,7 @@ const selections = [
     const previewStage = stage;
     const startLink = start;
     const previewStatus = status;
-    startLink.textContent = "在此体验";
+    startLink.textContent = "在此试玩";
     startLink.addEventListener("click", openPreview);
 
     function openPreview(event: MouseEvent) {

@@ -4,7 +4,6 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
-import { pwa } from "./src/utils/pwa";
 import { theme } from "./src/utils/theme";
 import { metaLineHighlight } from "./src/utils/meta-line-highlight";
 import { lastmodFor, unlistedPaths } from "./src/utils/entries-meta";
@@ -18,12 +17,11 @@ export default defineConfig({
   redirects: workRedirects,
   integrations: [
     mdx(),
-    pwa(),
     theme(),
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        return path !== "/offline/" && !unlisted.has(path) && !Object.hasOwn(workRedirects, path);
+        return !unlisted.has(path) && !Object.hasOwn(workRedirects, path);
       },
       namespaces: { news: false, xhtml: false, image: false, video: false },
       serialize: (item) => {

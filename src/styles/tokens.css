@@ -35,7 +35,7 @@
   --text-article: clamp(2.25rem, 10vw, 3.5rem);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-ui: 160ms;
-  --tap: 2.75rem;
+  --tap: 44px;
   --press: 0.97;
   --radius: calc(0.75 * var(--u));
   --radius-large: calc(1 * var(--u));
@@ -43,7 +43,8 @@
   --page: 70rem;
   --reading: 44rem;
   --gutter: clamp(1rem, 4vw, 4rem);
-  --header-h: calc(4.25rem + env(safe-area-inset-top, 0));
+  --header-row-h: 4.25rem;
+  --header-h: calc(var(--header-row-h) + var(--safe-top));
   --space-tight: calc(0.75 * var(--u));
   --space-inset: calc(1 * var(--u));
   --space-row: calc(1.5 * var(--u));
@@ -70,7 +71,7 @@
 
 @media (min-width: 40.0625rem) {
   :root {
-    --header-h: calc(4.75rem + env(safe-area-inset-top, 0));
+    --header-row-h: 4.75rem;
     --text-page: clamp(2.8rem, 5vw, 4rem);
     --text-display: clamp(3.2rem, 6vw, 4.25rem);
   }

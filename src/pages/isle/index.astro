@@ -1,220 +1,98 @@
 ---
 import { Image } from "astro:assets";
-import harbor from "../../../design/meri-isle-poster/scene.png";
-import gameMap from "../../assets/isle/game-map.webp";
-import gameTown from "../../assets/isle/game-town.webp";
-import gameDialogue from "../../assets/isle/game-dialogue.webp";
-import gameInvitation from "../../assets/isle/game-invitation.webp";
-import gameJournal from "../../assets/isle/game-journal.webp";
-import ArrivalPreview from "../../components/isle/ArrivalPreview.astro";
+import arrival from "../../assets/isle/arrival.webp";
+import gameHarbor from "../../assets/isle/harbor.webp";
+import gameInterior from "../../assets/isle/interior.webp";
+import gameDialogue from "../../assets/isle/dialogue.webp";
+import gameJournal from "../../assets/isle/journal.webp";
 import GameShot from "../../components/isle/GameShot.astro";
-import Islanders from "../../components/isle/Islanders.astro";
 import IsleLayout from "../../layouts/IsleLayout.astro";
-import { isleBrand, isleName } from "../../utils/isle-brand";
+import { isleName, islePlayUrl } from "../../utils/isle-brand";
 
-const stories = [
-  {
-    place: "面包房",
-    title: "烤箱坏了，面包涨价",
-    text: "货架空了，价格就会变。",
-  },
-  {
-    place: "街上",
-    title: "街坊也会来找你",
-    text: "有人来聊新消息，有人约你晚点见。",
-  },
-  {
-    place: "网吧",
-    title: "岛上的网吧连着外面的世界",
-    text: "联网后，用英语查新闻并看来源。",
-  },
+const life = [
+  { title: "在镇上过日子", text: "去面包房买早餐，按晚订旅舍，或租下一间公寓。商店先报价，确认后才付款，售价随库存变化。" },
+  { title: "认识你的邻居", text: "街坊有自己的班表、住处和朋友。聊天、帮忙和守约会改变关系。你也可以为好友创建角色，让他们住进你的岛。" },
+  { title: "从访客到公民", text: "去移民局办工作许可，争取定居和入籍。你可以在工作中升职、经营公司，也可以竞选市长、议员或总统。" },
 ];
-
-const paths = [
-  { title: "找一份工作", text: "从分析师做起，用英语开会和写邮件。" },
-  { title: "开一家公司", text: "向投资人路演，招同事，争取店铺客户。" },
-  { title: "竞选总统", text: "赢得居民支持，从地方选举走向总统竞选。" },
-];
-
-const invitationStages = [
-  { label: "访客", capacity: 1 },
-  { label: "工作许可", capacity: 2 },
-  { label: "居民", capacity: 3 },
-];
-
-const learningSteps = [
-  { title: "观察", detail: "选答、查词、求助和独立表达" },
-  { title: "估计", detail: "用在线估计和 Loss 追踪变化" },
-  { title: "练习", detail: "调节难度，安排间隔复习" },
-];
-
-const contact = "mailto:m@shao.fun?subject=" + encodeURIComponent(isleBrand.zh + " · 试玩与合作");
 ---
 
 <IsleLayout
-  title={isleName + " · 上岛，用英语开启崭新的生活"}
-  description={"坐渡轮登上" + isleBrand.zh + "。用英语买早餐、认识街坊、邀请好友的角色定居，还可以工作、创业，甚至竞选总统。"}
+  title={isleName + " · 在岛上用英语生活"}
+  description="坐渡轮登上美丽岛。在体素小镇用英语问路、点单、交朋友，从访客到定居、工作、创业或参选。"
 >
   <main id="main" tabindex="-1">
     <section class="hero isle-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="label">持续降低你与英语母语者的 LOSS</p>
-        <h1 id="hero-title">上岛，用英语<span>开启崭新的生活</span></h1>
-        <p class="hero-summary">
-          登陆美丽岛™，在这个鲜活运转的社会开启崭新生活，成为大总统。
-        </p>
-        <a class="button" href="#arrival">试一句英语</a>
+        <h1 id="hero-title">在岛上用英语生活</h1>
+        <p>坐渡轮到汐港。跟 Mei 打个招呼，买份早餐，慢慢在这座体素小镇安顿下来。</p>
+        <div class="actions">
+          <a class="button" href={islePlayUrl}>开始试玩</a>
+          <a class="text-link" href="#life">看看岛上生活</a>
+        </div>
       </div>
-      <figure class="hero-art">
-        <Image
-          src={harbor}
-          alt="港口插画：初到岛上的旅客举起灯塔明信片，岛民指向码头边的街道"
-          widths={[400, 640, 900, 1199]}
-          sizes="(min-width: 56rem) 55vw, 94vw"
-          format="webp"
-          priority
-        />
-      </figure>
+      <Image
+        class="hero-art"
+        src={arrival}
+        alt="美丽岛游戏封面，渡轮驶入港湾，彩色房屋沿岸排开，远处立着灯塔"
+        widths={[480, 760, 1060, 1536]}
+        sizes="(min-width: 56rem) min(52vw, 47rem), 92vw"
+        format="webp"
+        priority
+      />
     </section>
 
-    <section id="arrival" class="arrival" aria-labelledby="arrival-title">
-      <div class="isle-shell arrival-grid">
-        <div class="arrival-copy">
-          <p class="label">港口 · 早班渡轮</p>
-          <h2 id="arrival-title">先问个路。</h2>
-          <p>跟码头上的 Mei 打声招呼，问问面包店怎么走。</p>
-        </div>
-        <ArrivalPreview />
+    <section id="life" class="section isle-shell" aria-labelledby="life-title">
+      <header class="intro">
+        <h2 id="life-title">从汐港开始</h2>
+        <p>点地面走路，点居民、门和家具互动。拖动查看街区，双指或滚轮缩放。也能用方向键或 WASD 移动，按 E 互动。</p>
+      </header>
+      <div class="gallery">
+        <GameShot image={gameHarbor} alt="美丽岛的体素街区与码头一角" sizes="(min-width: 46rem) min(45vw, 40rem), 92vw">
+          汐港街区
+        </GameShot>
+        <GameShot image={gameInterior} alt="Sunrise Café 的体素室内，有柜台、餐桌和正在活动的居民" sizes="(min-width: 46rem) min(45vw, 40rem), 92vw">
+          <span lang="en">Sunrise Café</span> 室内
+        </GameShot>
       </div>
-    </section>
-
-    <div id="life" class="isle-shell life">
-      <section class="island-overview" aria-labelledby="map-title">
-        <header class="section-intro">
-          <h2 id="map-title">从码头看全岛</h2>
-          <p>南边是汐港，东边是旧灯塔。</p>
-        </header>
-        <figure class="island-map">
-          <a href={gameMap.src} aria-labelledby="map-open">
-            <Image
-              src={gameMap}
-              alt="美丽岛全景，市镇位于岛中央，汐港的码头向南伸入海湾"
-              widths={[460, 768, 1200, 1600].filter((width) => width < gameMap.width)}
-              sizes="(min-width: 91rem) 64rem, (min-width: 64rem) 72vw, 92vw"
-              format="webp"
-            />
-            <span class="map-caption">
-              <span>游戏实景 · 全岛俯瞰</span>
-              <span id="map-open">查看全岛大图</span>
-            </span>
-          </a>
-        </figure>
-      </section>
-      <Islanders />
-      <section class="daily-life" aria-labelledby="life-title">
-        <header class="section-intro">
-          <h2 id="life-title">岛上的一天</h2>
-        </header>
-        <div class="life-grid">
-          <GameShot
-            image={gameTown}
-            alt="游戏里的港口步道、移民局和咖啡馆，居民沿街活动"
-            sizes="(min-width: 54rem) 54vw, 94vw"
-          >
-            游戏实景 · 码头、咖啡馆与移民局
-          </GameShot>
-          <ol class="itinerary">
-            {
-              stories.map(({ place, title, text }) => (
-                <li>
-                  <span class="label">{place}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-        <aside class="agents" aria-labelledby="agents-title">
-          <h3 id="agents-title"><span lang="en">AI Agents</span> 多智能体</h3>
-          <p>规则引擎推动日常。接入语言服务后，居民会接着聊往事。</p>
-        </aside>
-      </section>
-    </div>
-
-    <section class="futures" aria-labelledby="futures-title">
-      <div class="isle-shell">
-        <div class="invitation">
-          <div class="invitation-copy">
-            <h2 id="futures-title">邀请好友来做邻居。</h2>
-            <p>为好友创建一位岛民。爱烘焙的角色会去面包房上班，也会在午后逛市场。</p>
-            <dl class="invitation-stages" aria-label="各身份的好友角色邀请名额">
-              {invitationStages.map(({ label, capacity }) => (
-                <div>
-                  <dt>{label}</dt>
-                  <dd>{capacity} 位</dd>
-                </div>
-              ))}
-            </dl>
-            <p class="invite-limit">好友角色住在你的单人存档里。</p>
-          </div>
-          <GameShot image={gameInvitation} alt="游戏里的好友角色邀请界面，可以选择角色的外形、性格和兴趣" sizes="(min-width: 54rem) 49vw, 88vw">
-            游戏实景 · 为好友创建居民角色
-          </GameShot>
-        </div>
-        <div class="paths" aria-labelledby="paths-title">
-          <h3 id="paths-title">三种岛上人生</h3>
-          <ul>
-            {paths.map(({ title, text }) => (
-              <li>
-                <h4>{title}</h4>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <ul class="life-list" role="list">
+        {life.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
     </section>
 
     <section class="practice" aria-labelledby="practice-title">
-      <div class="isle-shell">
-        <header class="section-intro">
-          <h2 id="practice-title">从选一句，到自己说。</h2>
-          <p>先选一句回答，再试着用自己的话说。生词点一下就能查。</p>
+      <div class="section isle-shell">
+        <header class="intro">
+          <h2 id="practice-title">从选一句，到自己开口</h2>
+          <p>你可以选一句回复，也可以打字或用麦克风说。点词查看英文释义、中文提示和读音。日志会留下查过的词、收到的纠错，以及你独立用过的表达。</p>
         </header>
-        <div class="practice-grid">
-          <GameShot image={gameDialogue} alt="游戏中的 Mei 给出更自然的英文自我介绍" sizes="(min-width: 54rem) 46vw, 94vw">
-            游戏实景 · 更自然的说法 <span lang="en">“My name is Mina.”</span>
+        <div class="gallery">
+          <GameShot image={gameDialogue} alt="Mei 在纸页式对话框里给出更自然的英文自我介绍" sizes="(min-width: 46rem) min(45vw, 40rem), 92vw">
+            与 Mei 对话 · 纠错示例
           </GameShot>
-          <GameShot image={gameJournal} alt="游戏学习日志，区分玩家看过、选过和独立表达过的英语" sizes="(min-width: 54rem) 46vw, 94vw">
-            游戏实景 · 选答和独立表达分别记录
+          <GameShot image={gameJournal} alt="游戏学习日志里的复习词汇、表达质量和练习记录" sizes="(min-width: 46rem) min(45vw, 40rem), 92vw">
+            学习日志
           </GameShot>
-        </div>
-        <div class="learning-note">
-          <div class="learning-header">
-            <h3>半黑盒学习模型</h3>
-            <a class="text-link" href="/isle/whitepaper/#learning">了解学习模型</a>
-          </div>
-          <p>借鉴记忆心理学与机器学习。</p>
-          <dl class="learning-steps">
-            {learningSteps.map(({ title, detail }) => (
-              <div>
-                <dt>{title}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
     </section>
 
-    <section class="isle-shell closing" aria-labelledby="closing-title">
-      <div>
-        <h2 id="closing-title">从第一次开口，到愿意回来。</h2>
-        <p>欢迎来信了解完整试玩与合作。</p>
-      </div>
-      <div class="partner-actions">
-        <a class="button" href={contact}>咨询完整试玩与合作</a>
+    <section class="section isle-shell" aria-labelledby="play-title">
+      <header class="intro">
+        <h2 id="play-title">准备上岛</h2>
+        <p>用支持 WebGL 2 和 IndexedDB 的浏览器打开游戏，就能用预设对话练习。</p>
+      </header>
+      <dl class="play-details">
+        <div>
+          <dt>开放对话</dt>
+          <dd>在 <span lang="en">Planner → Settings → AI conversations</span> 填入 DeepSeek API 密钥，即可自由和居民交谈，也能在 Byte Harbor 网吧用英语搜索并查看来源。</dd>
+        </div>
+        <div>
+          <dt>进度与备份</dt>
+          <dd>游戏进度和学习日志保存在当前浏览器。换设备时，在 <span lang="en">Settings</span> 导出备份，再到新设备恢复。</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="button" href={islePlayUrl}>开始试玩</a>
         <a class="text-link" href="/isle/whitepaper/">读技术白皮书</a>
       </div>
     </section>
@@ -225,467 +103,152 @@ const contact = "mailto:m@shao.fun?subject=" + encodeURIComponent(isleBrand.zh +
   h1,
   h2,
   h3,
-  h4,
   p,
-  figure {
+  dl,
+  dd {
     margin: 0;
   }
 
   h1,
   h2 {
     font-family: var(--isle-serif);
-    font-weight: 800;
-    line-height: 1.16;
+    font-weight: 750;
+    line-height: 1.17;
     text-wrap: balance;
   }
 
-  h2 {
-    font-size: clamp(1.95rem, 4vw, 3.65rem);
-    letter-spacing: -0.015em;
+  h1 {
+    max-width: 9em;
+    font-size: clamp(2.65rem, 8vw, 5.2rem);
+    letter-spacing: -0.025em;
   }
 
-  p {
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 3.3rem);
+  }
+
+  h3,
+  dt {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 700;
+  }
+
+  p,
+  dd {
     color: var(--isle-muted);
     text-wrap: pretty;
-  }
-
-  .label {
-    color: var(--isle-brick);
-    font-size: 0.875rem;
-    font-weight: 720;
-    letter-spacing: 0.05em;
   }
 
   .hero {
     display: grid;
     align-items: center;
-    gap: 1.55rem;
-    padding-block: 0.75rem clamp(3.3rem, 7vw, 6.4rem);
+    gap: 1.6rem;
+    padding-block: clamp(1.5rem, 3vw, 3rem) clamp(2.4rem, 6vw, 5rem);
   }
 
-  .hero-copy {
+  .hero-copy,
+  .intro {
     display: grid;
-    justify-items: start;
-    align-content: center;
-    gap: 1.15rem;
-    padding-block: 1.1rem 0.25rem;
+    gap: 1rem;
   }
 
-  h1 {
-    font-size: clamp(2.3rem, 8.9vw, 4rem);
-    letter-spacing: -0.03em;
-  }
-
-  h1 span {
-    display: block;
-  }
-
-  .hero-summary {
-    max-width: 23rem;
-    font-size: clamp(1rem, 1.6vw, 1.18rem);
-    line-height: 1.8;
-    text-wrap: balance;
-  }
-
-  a.button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-block-size: 48px;
-    padding: 0.7rem 1.25rem;
-    background: var(--isle-brick);
-    color: var(--isle-light);
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 0.25rem;
-  }
-
-  a.button:hover {
-    background: #823025;
+  .hero-copy p {
+    max-width: 23em;
+    font-size: clamp(1.05rem, 2vw, 1.23rem);
   }
 
   .hero-art {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 1.1;
-    background-color: #356777;
-  }
-
-  .hero-art img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 38%;
+    height: auto;
+    border-radius: 0.45rem;
   }
 
-  .arrival {
-    padding-block: clamp(3rem, 7vw, 6.2rem);
-    background: var(--isle-teal);
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.15rem;
+    margin-block-start: 0.25rem;
   }
 
-  .arrival-grid {
-    display: grid;
-    align-items: start;
-    gap: 1.6rem;
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 48px;
+    font-weight: 675;
   }
 
-  .arrival-copy {
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
-    max-width: 26rem;
-  }
-
-  .life {
-    display: grid;
-    gap: clamp(2.8rem, 6vw, 5.8rem);
-    padding-block: clamp(3.75rem, 8vw, 7rem);
-  }
-
-  .island-map a {
-    display: block;
-    overflow: hidden;
-    border: 1px solid var(--isle-border);
-    border-radius: 0.35rem;
-    background: var(--isle-light);
+  .actions .button {
+    padding-inline: 1.2rem;
+    border-radius: 0.3rem;
+    background: var(--isle-brick);
+    color: var(--isle-light);
     text-decoration: none;
   }
 
-  .island-map img {
-    width: 100%;
-    height: auto;
+  .button:hover {
+    background: oklch(46% 0.121 33);
   }
 
-  .map-caption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    min-block-size: 48px;
-    padding: 0.45rem clamp(0.7rem, 2.2vw, 1.3rem);
-    border-block-start: 1px solid var(--isle-border);
-    color: var(--isle-muted);
-    font-size: 0.875rem;
-  }
-
-  #map-open {
-    color: var(--isle-brick);
-    font-weight: 720;
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
-  }
-
-  .section-intro {
+  .section {
     display: grid;
-    gap: 0.85rem;
-    margin-block-end: clamp(1.4rem, 3.7vw, 2.65rem);
+    gap: clamp(1.25rem, 3vw, 2.2rem);
+    padding-block: clamp(2.6rem, 6vw, 5rem);
   }
 
-  .section-intro p {
-    max-width: 36rem;
+  #life {
+    border-block-start: 1px solid var(--isle-border);
   }
 
-  .section-intro p,
-  .arrival-copy p,
-  .paths p,
-  .invitation-copy p,
-  .agents p,
-  .closing p {
-    text-wrap: balance;
+  .intro p {
+    max-width: 44rem;
   }
 
-  .life-grid,
-  .practice-grid {
+  .gallery,
+  .life-list,
+  .play-details {
     display: grid;
     gap: 1.2rem;
   }
 
-  .itinerary {
-    display: grid;
-    gap: 1rem;
+  .life-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .itinerary li {
-    padding-block-start: 0.9rem;
-    border-block-start: 1px solid var(--isle-border);
-  }
-
-  .itinerary h3 {
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    line-height: 1.35;
-    margin-block: 0.2rem 0.35rem;
-    text-wrap: balance;
-  }
-
-  .agents {
+  .life-list li,
+  .play-details > div {
     display: grid;
-    gap: 0.4rem 2rem;
-    margin-block-start: clamp(1.65rem, 4vw, 3rem);
-    padding-block: 1.15rem;
-    border-block: 1px solid var(--isle-border);
-  }
-
-  .agents h3 {
-    align-self: start;
-    font-size: 1rem;
-  }
-
-  .agents p {
-    max-width: 52rem;
-  }
-
-  .futures {
-    padding-block: clamp(3.4rem, 7vw, 6rem);
-    background: #efe6d4;
-  }
-
-  .invitation {
-    display: grid;
-    align-items: center;
-    gap: 1.3rem;
-    padding: clamp(1.05rem, 3.7vw, 2.7rem);
-    border: 1px solid var(--isle-border);
-    border-block-start: 2px solid var(--isle-brick);
-    background: var(--isle-light);
-  }
-
-  .invitation-copy {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .invite-limit {
-    font-size: 0.9rem;
-  }
-
-  .invitation-stages {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
-    margin: 0;
-  }
-
-  .invitation-stages > div {
-    padding-block: 0.55rem;
-    border-block: 1px solid var(--isle-border);
-  }
-
-  .invitation-stages dt {
-    color: var(--isle-muted);
-    font-size: 0.875rem;
-  }
-
-  .invitation-stages dd {
-    margin: 0;
-    font-size: 1.22rem;
-    font-weight: 700;
-  }
-
-  .paths {
-    margin-block-start: clamp(2rem, 4vw, 3.2rem);
-  }
-
-  .paths h3 {
-    margin-block-end: 1rem;
-    font-size: clamp(1.25rem, 2.7vw, 1.8rem);
-  }
-
-  .paths ul {
-    display: grid;
-    gap: 1rem 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .paths li {
+    align-content: start;
+    gap: 0.35rem;
     padding-block-start: 0.8rem;
     border-block-start: 1px solid var(--isle-border);
   }
 
-  .paths h4 {
-    margin-block-end: 0.35rem;
-    font-size: 1.125rem;
-  }
-
   .practice {
-    --isle-shot-border: #739294;
-    --isle-shot-caption: #d6e4e3;
-    padding-block: clamp(2.9rem, 6vw, 5.2rem);
-    background: var(--isle-sea);
-    color: var(--isle-light);
+    background: var(--isle-teal);
   }
 
-  .practice p {
-    color: #d6e4e3;
+  .play-details {
+    max-width: 63rem;
   }
 
-  .practice-grid {
-    align-items: start;
-    gap: 1.5rem;
-  }
-
-  .learning-note {
-    margin-block-start: 1.55rem;
-    padding-block-start: 0.85rem;
-    border-block-start: 1px solid #739294;
-  }
-
-  .learning-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 0.8rem;
-  }
-
-  .learning-steps {
-    display: grid;
-    gap: 0.4rem 1rem;
-    margin: 0.45rem 0 0;
-  }
-
-  .learning-steps > div {
-    display: grid;
-    grid-template-columns: 3.2rem minmax(0, 1fr);
-    align-items: baseline;
-    border-block-start: 1px solid #53777d;
-    padding-block: 0.55rem;
-  }
-
-  .learning-steps dt {
-    font-weight: 700;
-  }
-
-  .learning-steps dd {
-    margin: 0;
-    color: #d6e4e3;
-    text-wrap: pretty;
-  }
-
-  .closing h2 {
-    margin-block-end: 0.4rem;
-  }
-
-  .closing {
-    display: grid;
-    align-items: end;
-    gap: 1rem 2rem;
-    padding-block: clamp(3.4rem, 8vw, 6rem);
-  }
-
-  .closing h2 {
-    font-size: clamp(1.65rem, 2.85vw, 2.45rem);
-  }
-
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 675;
-  }
-
-  .partner-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem 1rem;
-  }
-
-  @media (min-width: 42rem) {
-    .agents {
-      grid-template-columns: max-content minmax(0, 1fr);
+  @media (min-width: 46rem) {
+    .gallery,
+    .play-details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .paths ul {
+    .life-list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .learning-steps {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .learning-steps > div {
-      display: block;
-    }
-  }
-
-  @media (min-width: 54rem) {
-    .arrival-grid {
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-      gap: clamp(2rem, 6vw, 6rem);
-    }
-
-    .life-grid {
-      grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 4rem);
-    }
-
-    .practice-grid {
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      gap: clamp(1.35rem, 3vw, 3.4rem);
-    }
-
-    .closing {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .invitation {
-      grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
-    }
-
-    .closing .partner-actions {
-      justify-content: end;
     }
   }
 
   @media (min-width: 56rem) {
     .hero {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: clamp(1.5rem, 4.5vw, 5rem);
-      padding-block-start: 0.6rem;
-    }
-
-    .hero-copy {
-      gap: 1.4rem;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 4.75vw, 4.95rem);
-    }
-
-    .hero-art {
-      aspect-ratio: 0.99;
-    }
-
-    .hero-art img {
-      object-position: 50% 51%;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .island-overview {
-      display: grid;
-      grid-template-columns: minmax(10.5rem, 1fr) minmax(0, 4fr);
-      align-items: start;
-      gap: clamp(1.5rem, 3vw, 3rem);
-    }
-
-    .island-overview .section-intro {
-      position: sticky;
-      inset-block-start: 2rem;
-      margin-block-end: 0;
-      padding-block: clamp(0.6rem, 3vw, 2.35rem);
-    }
-
-    .island-overview h2 {
-      max-inline-size: 4.1em;
-      text-wrap: balance;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(2rem, 5vw, 5rem);
     }
   }
 </style>

@@ -14,14 +14,21 @@ widths.push(Math.min(image.width, 1440));
 ---
 
 <figure class="game-shot">
-  <Image src={image} {alt} {widths} {sizes} format="webp" />
-  <figcaption><a href={image.src} aria-label={"查看原图，" + alt}><slot /></a></figcaption>
+  <a href={image.src} aria-label={"查看原图，" + alt}>
+    <Image src={image} {alt} {widths} {sizes} format="webp" />
+  </a>
+  <figcaption><slot /></figcaption>
 </figure>
 
 <style>
   .game-shot {
     min-width: 0;
     margin: 0;
+  }
+
+  a {
+    display: block;
+    border-radius: 0.35rem;
   }
 
   img {

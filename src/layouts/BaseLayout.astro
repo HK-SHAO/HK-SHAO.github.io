@@ -3,6 +3,7 @@ import Analytics from "../components/Analytics.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ThemeHead from "../components/ThemeHead.astro";
+import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
 import "../styles/global.css";
 
@@ -34,7 +35,7 @@ const socialImage = image ?? AVATAR;
 <html lang={site.language} data-theme="system">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <WebAppHead />
     <ThemeHead />
     <Analytics />
     <meta name="generator" content={Astro.generator} />
@@ -47,8 +48,6 @@ const socialImage = image ?? AVATAR;
     <link rel="alternate" hreflang="x-default" href={canonical} />
     <link rel="me" href={site.profiles.github} />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="alternate" href="/rss.xml" type="application/rss+xml" title={site.title} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
@@ -70,18 +69,6 @@ const socialImage = image ?? AVATAR;
     <meta name="twitter:image" content={new URL(socialImage.src, site.url)} />
     <meta name="twitter:image:alt" content={image ? `${title}封面` : "烧风（HK-SHAO）"} />
     <title>{pageTitle}</title>
-    {
-      import.meta.env.PROD && (
-        <script is:inline>
-          addEventListener("load", () => {
-            if (!navigator.serviceWorker) return;
-            const controlled = Boolean(navigator.serviceWorker.controller);
-            navigator.serviceWorker.addEventListener("controllerchange", () => controlled && location.reload());
-            navigator.serviceWorker.register("/sw.js");
-          });
-        </script>
-      )
-    }
     <slot name="head" />
   </head>
   <body>
@@ -93,6 +80,5 @@ const socialImage = image ?? AVATAR;
 </html>
 
 <style>
-  .skip-link { position: fixed; top: max(0.75rem, env(safe-area-inset-top, 0)); left: max(0.75rem, env(safe-area-inset-left, 0)); z-index: 20; padding: 0.6rem 0.9rem; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); transform: translateY(-180%); }
-  .skip-link:focus { transform: translateY(0); }
+  .skip-link { border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); }
 </style>

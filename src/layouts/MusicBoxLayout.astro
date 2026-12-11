@@ -2,6 +2,8 @@
 import { getImage } from "astro:assets";
 import hero from "../assets/musicbox/hero.webp";
 import mark from "../assets/musicbox/mark.svg?url";
+import LandingNav from "../components/LandingNav.astro";
+import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
 import { musicboxLinks as links } from "../utils/musicbox-links";
 import "../styles/musicbox.css";
@@ -21,9 +23,10 @@ const social = await getImage({ src: hero, width: 1200, height: 630, fit: "cover
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <WebAppHead />
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#190f0e" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={mark} />
@@ -40,18 +43,18 @@ const social = await getImage({ src: hero, width: 1200, height: 630, fit: "cover
     <title>{title}</title>
   </head>
   <body class="mb">
-    <a class="mb-skip" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main">跳到正文</a>
     <header class="mb-header">
       <div class="mb-shell mb-nav">
         <a class="mb-brand" href={links.home} aria-current={notes ? undefined : "page"}>
           <img src={mark} width="36" height="36" alt="" />
           <span>音乐盒</span>
         </a>
-        <nav aria-label="音乐盒">
+        <LandingNav label="音乐盒">
           <a href={`${links.home}#listen`}>试听</a>
           <a href={`${links.home}#controls`}>操作</a>
           <a href={links.notes} aria-current={notes ? "page" : undefined}>机芯与声音</a>
-        </nav>
+        </LandingNav>
       </div>
     </header>
     <slot />

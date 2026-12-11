@@ -1,7 +1,9 @@
 ---
 import { getImage } from "astro:assets";
-import harbor from "../../design/meri-isle-poster/scene.png";
-import lighthouse from "../../design/meri-isle-poster/lighthouse.svg?url";
+import harbor from "../assets/isle/arrival.webp";
+import favicon from "../assets/isle/favicon.png";
+import LandingNav from "../components/LandingNav.astro";
+import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
 import { isleBrand, isleName } from "../utils/isle-brand";
 import "../styles/isle.css";
@@ -14,7 +16,7 @@ interface Props {
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/", site.url);
 const paper = canonical.pathname === "/isle/whitepaper/";
-const social = await getImage({ src: harbor, width: 1200, height: 630, fit: "cover", format: "webp" });
+const social = await getImage({ src: harbor, width: 1200, height: 630, fit: "cover", position: "north", format: "webp" });
 const socialUrl = new URL(social.src, site.url);
 ---
 
@@ -22,12 +24,12 @@ const socialUrl = new URL(social.src, site.url);
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <WebAppHead />
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <meta name="theme-color" content="#fbf4e6" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={lighthouse} type="image/svg+xml" />
+    <link rel="icon" href={favicon.src} type="image/png" />
     <meta property="og:type" content={paper ? "article" : "website"} />
     <meta property="og:site_name" content={isleName} />
     <meta property="og:title" content={title} />
@@ -37,30 +39,29 @@ const socialUrl = new URL(social.src, site.url);
     <meta property="og:image" content={socialUrl} />
     <meta property="og:image:width" content={social.attributes.width} />
     <meta property="og:image:height" content={social.attributes.height} />
-    <meta property="og:image:alt" content="港口插画：初到岛上的旅客举起一张灯塔明信片向岛民问路" />
+    <meta property="og:image:alt" content="美丽岛的港口、街坊和灯塔" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
   <body class="isle">
-    <a class="isle-skip" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main">跳到正文</a>
     <header class="isle-header">
       <div class="isle-shell isle-header-inner">
         <a class="isle-brand" href="/isle/" aria-label={isleName + " 首页"}>
-          <img src={lighthouse} alt="" width="27" height="32" />
+          <img src={favicon.src} alt="" width="32" height="32" />
           <span>{isleBrand.zh} <span lang="en">{isleBrand.en}</span></span>
         </a>
-        <nav aria-label={isleName}>
-          <a class="isle-nav-arrival" href="/isle/#arrival">试一句英语</a>
-          <a class="isle-nav-life" href="/isle/#life">地图与岛民</a>
+        <LandingNav label={isleName}>
+          <a class="isle-nav-life" href="/isle/#life">岛上生活</a>
           <a href="/isle/whitepaper/" aria-current={paper ? "page" : undefined}>技术白皮书</a>
-        </nav>
+        </LandingNav>
       </div>
     </header>
     <slot />
     <footer class="isle-footer">
       <div class="isle-shell isle-footer-inner">
         <a class="isle-brand" href="/isle/">
-          <img src={lighthouse} alt="" width="23" height="28" />
+          <img src={favicon.src} alt="" width="28" height="28" />
           <span>{isleBrand.zh} <span lang="en">{isleBrand.en}</span></span>
         </a>
         <a href="/">烧风的个人站</a>

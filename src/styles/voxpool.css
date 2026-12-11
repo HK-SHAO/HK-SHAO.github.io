@@ -1,3 +1,5 @@
+@import "./viewport.css";
+
 :root {
   color-scheme: light;
   --vp-paper: #f3f2eb;
@@ -9,6 +11,7 @@
   --vp-serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
   --vp-gutter: clamp(1rem, 4.5vw, 4rem);
   --vp-space: clamp(4rem, 9vw, 8rem);
+  --vp-header-height: calc(4.25rem + var(--safe-top));
   background: var(--vp-paper);
   color: var(--vp-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -57,7 +60,7 @@ input {
 }
 
 .vp-shell {
-  inline-size: min(100% - 2 * var(--vp-gutter), 78rem);
+  inline-size: min(100% - 2 * max(var(--vp-gutter), var(--safe-inline)), 78rem);
   margin-inline: auto;
 }
 
@@ -73,12 +76,14 @@ input {
 }
 
 .vp-header {
+  min-block-size: var(--vp-header-height);
+  padding-block-start: var(--safe-top);
   border-block-end: 1px solid var(--vp-line);
 }
 .vp-footer {
   border-block-start: 1px solid var(--vp-line);
   color: var(--vp-muted);
-  padding-block: 0.65rem;
+  padding-block: 0.65rem max(0.65rem, var(--safe-bottom));
 }
 
 .vp-brand,
@@ -100,25 +105,8 @@ input {
 }
 
 .vp-brand-wordmark {
-  display: inline-flex;
-  align-items: start;
-  gap: 0.08em;
-}
-
-.vp-brand-wordmark img {
   inline-size: auto;
   block-size: 0.875rem;
-}
-
-.vp-trademark {
-  font-size: 0.7em;
-  line-height: 0;
-  vertical-align: 0.35em;
-  letter-spacing: 0;
-}
-
-.vp-brand-wordmark .vp-trademark {
-  line-height: 1;
 }
 
 .vp-header nav {
@@ -140,16 +128,8 @@ input {
   font-weight: 700;
 }
 
-.vp-skip {
-  position: fixed;
-  z-index: 10;
-  inset: 1rem auto auto 1rem;
-  padding: 0.65rem 0.85rem;
+.skip-link {
   background: var(--vp-paper);
-  transform: translateY(calc(-100% - 2rem));
-}
-.vp-skip:focus {
-  transform: none;
 }
 
 @media (max-width: 24rem) {
@@ -166,7 +146,7 @@ input {
     block-size: 1.125rem;
   }
 
-  .vp-brand-wordmark img {
+  .vp-brand-wordmark {
     block-size: 0.65rem;
   }
 }

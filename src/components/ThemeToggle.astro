@@ -26,8 +26,11 @@ import Icon from "./Icon.astro";
 
   button?.addEventListener("click", () => {
     const following = next[pref()];
-    if (following === "system") localStorage.removeItem("theme");
-    else localStorage.setItem("theme", following);
+    root.dataset.theme = following;
+    try {
+      if (following === "system") localStorage.removeItem("theme");
+      else localStorage.setItem("theme", following);
+    } catch {}
     dispatchEvent(new Event("themechange"));
   });
 
@@ -36,7 +39,7 @@ import Icon from "./Icon.astro";
 </script>
 
 <style>
-  .theme-toggle { display: grid; width: 2.5rem; min-height: var(--tap); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); cursor: pointer; place-items: center; justify-self: end; }
+  .theme-toggle { display: grid; width: var(--tap); min-height: var(--tap); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); cursor: pointer; place-items: center; justify-self: end; }
   .theme-icon { display: grid; grid-area: 1 / 1; place-items: center; opacity: 0; transform: scale(0.95); transition: opacity var(--duration-ui) var(--ease-out), transform var(--duration-ui) var(--ease-out); }
   :global(:root[data-theme="system"]) .theme-icon-system,
   :global(:root[data-theme="light"]) .theme-icon-light,

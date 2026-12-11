@@ -3,17 +3,16 @@ import { Image } from "astro:assets";
 import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
 import MapGallery from "../../components/voxpool/MapGallery.astro";
 import Community from "../../components/voxpool/Community.astro";
-import Bilibili from "../../components/mdx/Bilibili.astro";
 import hero from "../../assets/voxpool/hero.webp";
 import light from "../../assets/voxpool/light.webp";
-import card from "../../assets/voxpool/map-card.png";
+import worldPicker from "../../assets/voxpool/world-picker.webp";
 import poster from "../../assets/voxpool/poster.webp";
 import { voxpoolBrand, voxpoolName } from "../../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../../utils/voxpool-links";
 
 const modes = [
-  { name: "生存", verbs: "走 · 跳 · 游", note: "世界不变，只能捡起、放下或踢开物品。" },
-  { name: "创造", verbs: "飞 · 拆 · 盖", note: "瓷砖、水、荧光石、彩色玻璃、镜子，随手取用。" },
+  { name: "生存", verbs: "走 · 跳 · 游", note: "探索场景、搬动物品。在后室收集道具，带回物品收藏。" },
+  { name: "创造", verbs: "飞 · 拆 · 盖", note: "用瓷砖、楼梯、水、发光方块、彩色玻璃和镜面搭建自己的世界。" },
 ];
 
 const props = [
@@ -21,18 +20,20 @@ const props = [
   { name: "海洋球", note: "八色，直径 10 厘米" },
   { name: "游泳圈", note: "四种浅色" },
   { name: "足球", note: "可以踢" },
+  { name: "手电筒", note: "手持照明，放下熄灭" },
 ];
 
 const details = [
-  { title: "键鼠", body: "WASD 移动，空格蓄力跳。创造模式按 F 飞行。" },
-  { title: "触屏", body: "左侧摇杆，轻点放置，长按拆除。" },
-  { title: "手柄", body: "标准手柄即插即用。" },
-  { title: "画面", body: "默认 VHS 滤镜，可关。支持 HDR 与 P3。" },
-  { title: "声音", body: "八音盒实时演奏 Gymnopédie No. 1，物理声学。" },
-  { title: "设备", body: "支持 WebGPU 的浏览器，免安装。" },
+  { title: "键鼠", body: "WASD 移动，按住再松开空格可跳得更高。创造模式按 F 切换飞行。" },
+  { title: "触屏", body: "左侧拖动移动，其他区域拖动转视角。自由模式轻点放置、长按拆除。" },
+  { title: "手柄", body: "使用标准映射手柄。双摇杆移动与转视角，方向键操作界面。" },
+  { title: "画面", body: "可关闭 VHS 滤镜。HDR 与 Display P3 取决于浏览器和设备。" },
+  { title: "声音", body: "30 首八音盒曲目，实时合成，可选曲和调整播放方式。" },
+  { title: "性能测试", body: "从首页运行，查看整机分数、1080p 表现和推荐画质。" },
 ];
 
 const elsewhere = [
+  { label: "开源代码", note: "泳池地图的 Shadertoy 版，欢迎学习与二创", href: links.source },
   { label: "B 站主页", note: "更新与录像", href: links.creator },
   { label: "爱发电", note: "支持开发", href: links.support },
   { label: "写信", note: "合作与展览", href: links.email },
@@ -41,7 +42,7 @@ const elsewhere = [
 
 <VoxpoolLayout
   title={voxpoolName}
-  description="在浏览器里打开一座空泳池。九张地图，可以下水、往池里放一只黄鸭，或者一块一块改出自己的房间，再把整个世界存进一张图片。"
+  description="网页版 WebGPU 体素创作工具。探索九张地图，搭建、照明和保存自己的世界，支持 .vpool 场景文件与内置性能测试。"
 >
   <section class="hero" aria-labelledby="hero-title">
     <Image
@@ -55,14 +56,15 @@ const elsewhere = [
     />
     <div class="hero-copy vp-shell">
       <p class="kicker">
-        <span>{voxpoolBrand.zh}<sup class="vp-trademark">{voxpoolBrand.trademark}</sup></span>
-        <span lang="en">{voxpoolBrand.en}<sup class="vp-trademark">{voxpoolBrand.trademark}</sup></span>
+        <span>{voxpoolBrand.zh}</span>
+        <span lang="en">{voxpoolBrand.en}</span>
       </p>
       <h1 id="hero-title">下水看看。</h1>
-      <p class="lead">浏览器里的体素空间。下水，看光，动手改。</p>
+      <p class="lead">浏览器里的体素创作工具。下水，看光，搭一个自己的世界。</p>
       <div class="actions">
         <a class="primary" href={links.play}>在 B 站 Toy 打开 <span aria-hidden="true">↗</span></a>
         <a href={links.web}>网页版 <span aria-hidden="true">↗</span></a>
+        <a href={links.source}>Shadertoy 源代码 <span aria-hidden="true">↗</span></a>
       </div>
       <p class="fine">需要 WebGPU · 键鼠、触屏、手柄</p>
     </div>
@@ -73,7 +75,7 @@ const elsewhere = [
   <section class="modes vp-shell" aria-labelledby="modes-title">
     <header class="vp-head">
       <h2 id="modes-title">两种模式</h2>
-      <p>新建世界时选定，自动存档。</p>
+      <p>在新建世界时选择模式。</p>
     </header>
     <div class="mode-grid">
       {modes.map(({ name, verbs, note }) => (
@@ -89,7 +91,7 @@ const elsewhere = [
   <section class="props vp-shell" aria-labelledby="props-title">
     <header>
       <h2 id="props-title">水里的东西</h2>
-      <p>真实大小，会浮会撞，有影子也有倒影。</p>
+      <p>道具会碰撞、浮沉，也会在光照和倒影里出现。</p>
     </header>
     <dl>
       {props.map(({ name, note }) => (
@@ -98,14 +100,14 @@ const elsewhere = [
     </dl>
   </section>
 
-  <section class="card vp-shell" aria-labelledby="card-title">
+  <section class="worlds vp-shell" aria-labelledby="worlds-title">
     <figure>
-      <Image src={card} alt={`一张 ${voxpoolBrand.en}${voxpoolBrand.trademark} 地图卡：左上是潮汐浴殿的预览，其余三块是白、绿、蓝三色的编码方格`} widths={[480, 720, 1024]} sizes="(min-width: 60rem) 34rem, 92vw" format="png" />
+      <Image src={worldPicker} alt="新建世界界面，包含生存与创造模式、场景文件导入和内置地图的预览" widths={[480, 720, 1024]} sizes="(min-width: 60rem) 38rem, 92vw" format="webp" />
     </figure>
-    <div class="card-copy">
-      <h2 id="card-title">一张图，<br />一个世界</h2>
-      <p>导出地图卡：左上是预览，其余三块就是整个世界。发给朋友，导入即达。缺一块也能读出，请发原图。</p>
-      <p class="stat"><b>512</b><span>字节<br />整座潮汐浴殿</span></p>
+    <div class="worlds-copy">
+      <h2 id="worlds-title">每个世界，<br />单独保存</h2>
+      <p>回到首页时保存世界和预览。网页版可通过 <code>.vpool</code> 文件迁移场景。B 站 Toy 登录后可用 VOXPOOL 共享存档备份世界。</p>
+      <p>在「数据与存储」里查看用量，按项目清理本机数据。</p>
     </div>
   </section>
 
@@ -127,16 +129,11 @@ const elsewhere = [
     </dl>
   </section>
 
-  <section class="film vp-shell" aria-labelledby="film-title">
-    <h2 id="film-title" class="sr-only">实机演示</h2>
-    <Bilibili bvid={links.videoId} title="梦核泳池，被我装进浏览器" />
-  </section>
-
   <section class="poster vp-shell" aria-labelledby="poster-title">
     <div class="poster-grid">
       <div class="poster-copy">
         <h2 id="poster-title">作品海报</h2>
-        <p>画面由游戏原生渲染。水面将斜射日光折向池底，也把它反射到墙上。</p>
+        <p>画面由 VOXPOOL 原生渲染。水面将斜射日光折向池底，也把它反射到墙上。</p>
       </div>
       <a class="poster-link" href={poster.src}>
         <Image
@@ -174,14 +171,13 @@ const elsewhere = [
   h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
   section { scroll-margin-block-start: 1.5rem; }
   img { inline-size: 100%; block-size: auto; }
-  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; }
   .actions a { display: inline-flex; align-items: center; gap: 0.5em; min-block-size: 3rem; font-weight: 700; }
   .primary { padding-inline: 1.25rem; background: var(--vp-ink); color: var(--vp-paper); text-decoration: none; }
   .primary:hover { background: var(--vp-accent); color: white; }
 
-  .hero { position: relative; display: grid; min-block-size: min(calc(100svh - 4.25rem), 52rem); color: #f6f5ef; }
+  .hero { position: relative; display: grid; min-block-size: min(calc(100svh - var(--vp-header-height)), 52rem); color: #f6f5ef; }
   .hero > img { position: absolute; inset: 0; block-size: 100%; object-fit: cover; object-position: 50% 60%; background: #9fb9b6; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(9 31 27 / 0.85), rgb(9 31 27 / 0.4) 42%, rgb(9 31 27 / 0) 72%); }
   .hero-copy { position: relative; z-index: 1; display: grid; align-content: end; justify-items: start; gap: 1rem; padding-block: 4rem clamp(2.5rem, 6vw, 4.5rem); }
@@ -196,7 +192,7 @@ const elsewhere = [
   .hero a:hover { color: #c6e6d5; }
   .hero :focus-visible { outline-color: #c6e6d5; }
 
-  .modes, .props, .card, .details, .film, .poster { padding-block-start: var(--vp-space); }
+  .modes, .props, .worlds, .details, .poster { padding-block-start: var(--vp-space); }
 
   .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
   .mode-grid article { display: grid; align-content: start; gap: 0.5rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: #e6ece4; border-block-start: 0.2rem solid var(--vp-accent); }
@@ -214,17 +210,14 @@ const elsewhere = [
   .props dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; border-block-start: 1px solid var(--vp-line); }
   .props dl > div:last-child { border-block-end: 1px solid var(--vp-line); }
 
-  .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
-  .card figure { max-inline-size: 34rem; }
-  .card-copy { display: grid; gap: 1.25rem; justify-items: start; }
-  .card-copy > p:not(.stat) { max-inline-size: 26rem; line-height: 1.8; }
-  .stat { display: flex; align-items: center; gap: 0.9rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--vp-line); }
-  .stat b { font-family: var(--vp-serif); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--vp-accent); }
-  .stat span { color: var(--vp-muted); font-size: 0.875rem; line-height: 1.5; }
+  .worlds { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .worlds-copy { display: grid; gap: 1rem; justify-items: start; }
+  .worlds-copy p { max-inline-size: 26rem; color: var(--vp-muted); line-height: 1.8; }
+  .worlds-copy code { font: 0.9em var(--vp-mono); }
 
   .light { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin-block-start: var(--vp-space); background: #16352f; color: #f3f2eb; }
   .light img { block-size: 100%; min-block-size: 22rem; object-fit: cover; }
-  .light-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: clamp(2rem, 5vw, 4.5rem); }
+  .light-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: max(clamp(2rem, 5vw, 4.5rem), var(--safe-inline)); }
   .light p { max-inline-size: 22rem; color: #d4e4da; line-height: 1.8; }
   .light a { display: inline-flex; align-items: center; gap: 0.4em; min-block-size: 2.75rem; font-weight: 700; }
   .light a:hover { color: #c6e6d5; }
@@ -233,8 +226,6 @@ const elsewhere = [
   .details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
   .details dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
   .details dl > div { display: grid; gap: 0.35rem; padding-block: 1.1rem; border-block-start: 1px solid var(--vp-line); }
-
-  .film { --bilibili-margin: 0; }
 
   .poster-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); max-inline-size: 56rem; margin-inline: auto; padding-block-start: clamp(1.5rem, 3vw, 2.25rem); border-block-start: 1px solid var(--vp-line); }
   .poster-copy { display: grid; gap: 0.65rem; }
@@ -257,13 +248,13 @@ const elsewhere = [
   .outro-community { grid-column: 1 / -1; }
 
   @media (max-width: 60rem) {
-    .props, .card, .details, .poster-grid, .outro { grid-template-columns: minmax(0, 1fr); }
+    .props, .worlds, .details, .poster-grid, .outro { grid-template-columns: minmax(0, 1fr); }
     .light { grid-template-columns: minmax(0, 1fr); }
     .light img { min-block-size: 0; aspect-ratio: 16 / 10; }
   }
 
   @media (max-width: 40rem) {
     .mode-grid, .details dl { grid-template-columns: minmax(0, 1fr); }
-    .hero { min-block-size: min(calc(100svh - 4.25rem), 40rem); }
+    .hero { min-block-size: min(calc(100svh - var(--vp-header-height)), 40rem); }
   }
 </style>

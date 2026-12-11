@@ -6,7 +6,8 @@ if [ "$(git branch --show-current)" != "main" ]; then
   exit 1
 fi
 
-if ! git diff --quiet || ! git diff --cached --quiet; then
+status=$(git status --porcelain --untracked-files=normal)
+if [ -n "$status" ]; then
   echo "工作区不干净" >&2
   exit 1
 fi
