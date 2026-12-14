@@ -1,53 +1,52 @@
 ---
-title: 体素池核 VOXPOOL：在浏览器里搭一个世界
-description: 九张内置地图，两种创作与探索方式，支持场景文件、世界预览和内置性能测试。
+title: 在体素池核里搭一座跳台
+description: 用 16 个方块在天光水院搭一座跳台，走到台上拍月洞门。
 publishedAt: 2026-10-22
-updatedAt: 2026-12-11
+updatedAt: 2026-12-15
 tags: [Voxel, Graphics, WebGPU]
-cover: ../../../assets/voxpool/hero.webp
+cover: ../../../assets/voxpool/platform.webp
 ---
 
-import { Image } from "astro:assets";
-import LinkRow from "../../../components/mdx/LinkRow.astro";
-import Community from "../../../components/voxpool/Community.astro";
-import worldPicker from "../../../assets/voxpool/world-picker.webp";
-import { voxpoolLinks as links } from "../../../utils/voxpool-links";
+import Bilibili from "../../../components/mdx/Bilibili.astro";
+import PlatformSection from "../../../components/voxpool/PlatformSection.astro";
+import { voxpoolLinks as links, voxpoolVideo } from "../../../utils/voxpool-links";
 
-体素池核 VOXPOOL 是浏览器里的体素创作工具。阳光穿过天窗，水纹在瓷砖上晃。你可以走进现成的空间，也可以用方块、水和光搭自己的房间。
+<a href={links.web}>打开体素池核网页版</a>，依次选「进入世界」「新建世界」，把模式切到「创造」，再选「天光水院」。这个模式可以飞到水面上方放置方块，也可以调整太阳的位置。
 
-<a href={links.web}>打开网页版</a>，或<a href={links.play}>在 B 站 Toy 体验</a>。需要支持 WebGPU 的浏览器，支持键鼠、触控和标准手柄。
+## 在池边找准落点
 
-## 进入世界
+进门后朝着对面的月洞门直走，到下水楼梯前停下。楼梯有四格宽，跳台就搭在岸上，对准中间两格。
 
-从「进入世界」创建或打开存档。九张内置地图各有自己的地形、出生点和天空。新建时可以用相机按钮生成地图封面，也可以导入 `.vpool` 文件。
+<PlatformSection />
 
-<Image
-  src={worldPicker}
-  alt="新建世界界面，顶部可选择模式和导入文件，下方排列内置地图"
-  widths={[480, 720, 1024]}
-  sizes="(min-width: 50rem) 44rem, 92vw"
-  format="webp"
-/>
+整座跳台用到 **2 块白瓷砖、4 块楼梯和 10 块红色黏土**。从素材库选中一种，就可以连续放置。
 
-- **生存**适合探索和搬动物品。后室有可收集的道具，手电筒拿在手里会照亮附近。
-- **创造**可以在步行与自由飞行间切换。在自由模式放置或拆除方块，使用可涉水的楼梯、镜面、发光方块和彩色玻璃。
+- **触屏**　点右下角的飞行按钮，再点一次快捷栏里选中的素材，就能打开素材库。轻触场景放置，长按删除。
+- **键鼠**　按 F 切换飞行，按数字 0 打开素材库。右键或 C 放置，左键或 X 删除。
+- **手柄**　按 Y 或 △ 切换飞行，按方向键上打开素材库。用右肩键放置，左肩键删除。
 
-回到首页时保存世界和预览。网页版与造化版可导出 `.vpool` 文件，导入时再选模式。B 站 Toy 登录后，通过 VOXPOOL 共享存档备份世界。
+## 让楼梯朝向水池
 
-## 光、水和声音
+1. 面朝月洞门，在岸边最后一排平地上并排放两块白瓷砖。这是上层楼梯的支撑。
+2. 保持朝向，在每块白瓷砖上各放一块楼梯。再往入口方向退一格，紧贴白瓷砖在地上补一排楼梯。
+3. 切回步行，从入口往池边走。每块楼梯有四级，两排正好升高两格。如果中途被挡住，检查台阶是不是朝着水池逐级升高。楼梯的朝向由放置时的视角决定。
 
-地图默认使用各自的天空，可以在创造模式调整时间和光照。「同步」会跟随设备时钟，并在获得允许后使用位置。水面会折射和反射光线，彩色玻璃会改变透过它的光，体素编辑也会更新场景照明。
+## 把台面伸到水上
 
-可在设置里关掉 VHS 滤镜，或在设备支持时使用 HDR 和 Display P3。30 首八音盒曲目实时合成，支持选曲和调整播放方式。声音也会随着你潜到水下而变化。
+飞到水池上方，转身看楼梯。瞄准上层楼梯朝向水池的竖直面，贴上第一排红色黏土。每排放两块，边后退边往池中接，铺满五排就完成了。
 
-## 用自己的设备试一遍
+如果从侧面看台面比最高一级台阶高一格，说明第一排铺在了楼梯顶上。触屏点上方的撤销箭头，键盘按 ⌘Z 或 Ctrl+Z，再从竖直面开始铺。按住连续铺的几块会一起撤销。
 
-从首页打开「性能测试」，可以查看测试分数、1080p 表现和建议画质。报告会保存在浏览器。「数据与存储」显示各类数据的大小，并可单独清理；「错误日志」可以查看和复制本机记录。
+## 拍下跳台和倒影
 
-<LinkRow items={[
-  { label: "地图与上手指南", href: links.home },
-  { label: "技术白皮书", href: links.paper },
-  { label: "完整依赖图", href: links.paper + "#dependencies" },
-]} />
+走到台面尽头，把对岸的月洞门放在画面中央，保留一小段红色台面作前景。然后飞到侧面，降到接近水面的位置，直到取景框里同时出现台阶和倒影。
 
-<Community />
+打开「场景」里的「天空」，调整时间，让台面的影子落在池底。想拍清砖缝，可以在「画面」里关闭 VHS 滤镜，再设定截图分辨率。用键盘时，按住 Z 微调视角，按 P 截图。
+
+编辑后会自动保存。下次从「进入世界」打开这座泳池就能接着搭。
+
+## 我的泳池
+
+<Bilibili bvid={voxpoolVideo} title="我的泳池 · 烧风" />
+
+<a href={links.video}>在 B 站观看《我的泳池》</a>，或到<a href={links.home + "#maps"}>地图图录</a>挑选下一个空间。想了解池底的阴影和墙上的水纹，可以读<a href={links.paper}>《泳池里的光》</a>。

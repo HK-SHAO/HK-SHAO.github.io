@@ -26,7 +26,7 @@ vp run build
 - 从 VOXPOOL 源码重建依赖图。[当前快照](public/voxpool/dependencies.json)
 
 ```sh
-vpx scripts/sync-voxpool-dependencies.mjs /path/to/voxpool 007f2670
+vpx scripts/sync-voxpool-dependencies.mjs /path/to/voxpool HEAD
 ```
 
 ## 版权

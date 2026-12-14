@@ -1,6 +1,9 @@
+export const voxpoolVideo = "BV1bqC9zfEKC";
 export const voxpoolLinks = {
   home: "/voxpool/",
   paper: "/voxpool/whitepaper/",
+  guide: "/blog/voxpool/",
+  video: `https://www.bilibili.com/video/${voxpoolVideo}/`,
   play: "https://www.bilibili.com/toy/voxpool/index.html",
   web: "https://voxpool.shao.fun/",
   source: "https://github.com/HK-SHAO/VOXPOOL",

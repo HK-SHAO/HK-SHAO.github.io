@@ -1,0 +1,26 @@
+<figure>
+  <svg viewBox="0 0 360 152" role="img" aria-label="跳台侧视图。从岸边往水面走，第一格放楼梯，第二格用一块白瓷砖垫高楼梯，再向池中延伸五格红色黏土。">
+    <path fill="#56bcf3" fill-opacity=".32" d="M100 110h250v32H100z" />
+    <path stroke="#3193cf" d="M100 110h250" />
+    <g fill="#f7f9fc" stroke="#2a4d76" stroke-linejoin="round">
+      <path d="M12 110h44v-44H45v11H34v11H23v11H12z" />
+      <path d="M56 66h44V22H89v11H78v11H67v11H56z" />
+      <path d="M56 66h44v44H56z" />
+    </g>
+    <path fill="#e04436" d="M100 22h220v44H100z" />
+    <path stroke="white" stroke-opacity=".7" d="M144 22v44m44-44v44m44-44v44m44-44v44" />
+    <g fill="white" text-anchor="middle">
+      {[1,2,3,4,5].map(n => <text x={78 + 44*n} y="49">{n}</text>)}
+    </g>
+    <text x="78" y="93" fill="#193d67" text-anchor="middle">支撑</text>
+    <path d="M4 110h96v32" fill="none" stroke="currentColor" />
+    <text x="12" y="133">池岸</text>
+    <text x="302" y="133">水面</text>
+  </svg>
+  <figcaption>跳台侧视图。两列并排，每列用 8 块。</figcaption>
+</figure>
+<style>
+  figure { margin: 1.5rem auto; max-inline-size: 32rem; }
+  figcaption { font-size: .875rem; color: var(--muted); text-align: center; }
+  svg { display: block; width: 100%; font-size: .875rem; fill: currentColor; }
+</style>

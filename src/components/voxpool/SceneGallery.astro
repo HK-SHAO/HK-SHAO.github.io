@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+import objects from "../../assets/voxpool/objects.webp";
+import daylight from "../../assets/voxpool/daylight.webp";
+import stars from "../../assets/voxpool/stars.webp";
+import lit from "../../assets/voxpool/lit.webp";
+import dark from "../../assets/voxpool/dark.webp";
+
+const skies = [
+  { image: daylight, time: "09:20", cover: "60%", alt: "白天，蓝天和积云映在天空水城的水渠里" },
+  { image: stars, time: "23:40", cover: "4%", alt: "深夜，星空和银河横跨水渠上方的两道横梁" },
+];
+const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 83rem, 90vw", quality: 90 };
+---
+
+<section class="vp-shell" id="objects" aria-labelledby="objects-title">
+  <header>
+    <h2 class="vp-title" id="objects-title">池边的八种物品</h2>
+    <p>把两颗球一起放进水里。空心金属球浮在水面，玻璃弹珠沉到池底。</p>
+  </header>
+  <a href={objects.src} aria-label="查看池边物品大图">
+    <Image src={objects} alt="黄鸭坐在游泳圈里，红气球飘在水面上。岸边摆着足球、海洋球、空心金属球、玻璃弹珠和手电筒。" {...wide} />
+  </a>
+</section>
+
+<section class="vp-shell" id="sky" aria-labelledby="sky-title">
+  <header>
+    <h2 class="vp-title" id="sky-title">天空水城的昼夜</h2>
+    <p>在水渠里抬头看云。打开「场景」里的「天空」，把时间调到深夜，调低云量找银河。</p>
+  </header>
+  <div class="pair">
+    {skies.map(({ image, time, cover, alt }) => (
+      <figure>
+        <a href={image.src} aria-label={`查看 ${time} 的天空大图`}>
+          <Image src={image} alt={alt} widths={[480, 800, 1280, 1920]} sizes="(min-width: 92rem) 41rem, (min-width: 42rem) 44vw, 90vw" quality={92} />
+        </a>
+        <figcaption><time>{time}</time>云量 {cover}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section id="backrooms" aria-labelledby="backrooms-title">
+  <div class="vp-shell">
+    <header>
+      <h2 class="vp-title" id="backrooms-title">探入后室</h2>
+      <p>选中手电筒，从竖井跳到下层。试着关灯，看看哪扇门后还亮着。</p>
+    </header>
+    <label>
+      <Image src={dark} alt="" {...wide} />
+      <Image src={lit} alt="后室下层的走廊，尽头和两侧各有一道门" {...wide} />
+      <span>手电筒<input type="checkbox" role="switch" aria-label="手电筒" checked /></span>
+    </label>
+  </div>
+</section>
+
+<style>
+  section { padding-block-start: var(--vp-space); }
+  header { display: grid; align-items: end; gap: 1rem; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
+  p { color: var(--vp-muted); font-size: clamp(1rem, 1.36vw, 1.2rem); line-height: 1.85; text-wrap: pretty; }
+  a { display: block; cursor: zoom-in; }
+  img { width: 100%; }
+  .pair { display: grid; gap: 1.5rem; }
+  figcaption { display: flex; gap: 1.25rem; align-items: center; margin-top: .75rem; font-size: .94rem; color: var(--vp-muted); }
+  time { font: 600 1.1rem var(--vp-mono); color: var(--vp-ink); }
+  #backrooms { background: #101316; color: var(--vp-paper); --vp-muted: #c7cdd3; margin-block-start: var(--vp-space); padding-block-end: var(--vp-space); }
+  label { display: grid; position: relative; cursor: pointer; }
+  label img { grid-area: 1 / 1; }
+  label img + img { transition: opacity .2s var(--vp-ease); }
+  label:has(input:not(:checked)) img + img { opacity: 0; }
+  span { position: absolute; inset: auto clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem) auto; display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem; background: #101316e6; color: white; font-size: .94rem; border-radius: 2rem; }
+  input { appearance: none; cursor: pointer; margin: 0; width: 2.75rem; padding: .2rem; border-radius: 2rem; background: #67727a; transition: background .2s var(--vp-ease); }
+  input::before { content: ""; display: block; background: white; width: 1.15rem; aspect-ratio: 1; border-radius: 50%; transition: transform .2s var(--vp-ease); }
+  input:checked { background: #ffda66; }
+  input:checked::before { transform: translateX(1.2rem); background: #101316; }
+  input:focus-visible { outline-color: white; }
+  @media (min-width: 42rem) {
+    .pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  }
+  @media (min-width: 54rem) {
+    header { grid-template-columns: 1fr 1fr; }
+  }
+</style>

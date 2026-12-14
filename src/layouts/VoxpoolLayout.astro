@@ -1,8 +1,5 @@
 ---
-import { getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
-import defaultCover from "../assets/voxpool/hero.webp";
-import LandingHeader from "../components/LandingHeader.astro";
+import cover from "../assets/voxpool/share.jpg";
 import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
 import { voxpoolBrand, voxpoolName } from "../utils/voxpool-brand";
@@ -13,14 +10,10 @@ interface Props {
   title: string;
   description: string;
   paper?: boolean;
-  image?: ImageMetadata;
-  imageAlt?: string;
 }
 
-const { title, description, paper = false, image = defaultCover, imageAlt = "潮汐浴殿：白瓷拱顶下的蓝色马赛克长池" } = Astro.props;
+const { title, description, paper = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
-const social = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "webp" });
-const socialUrl = new URL(social.src, site.url);
 ---
 
 <!doctype html>
@@ -30,7 +23,7 @@ const socialUrl = new URL(social.src, site.url);
     <WebAppHead />
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
-    <meta name="theme-color" content="#f3f2eb" />
+    <meta name="theme-color" content="#f7fafc" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/voxpool/mark.svg" type="image/svg+xml" />
@@ -40,28 +33,44 @@ const socialUrl = new URL(social.src, site.url);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:image" content={socialUrl} />
-    <meta property="og:image:width" content={social.attributes.width} />
-    <meta property="og:image:height" content={social.attributes.height} />
-    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image" content={new URL(cover.src, site.url)} />
+    <meta property="og:image:width" content={String(cover.width)} />
+    <meta property="og:image:height" content={String(cover.height)} />
+    <meta property="og:image:alt" content="体素池核 VOXPOOL，蓝色泳池里悬着一颗红黄相间的玻璃弹珠" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#content">跳到正文</a>
-    <LandingHeader shell="vp-shell" label={voxpoolName}>
-      <a slot="brand" class="vp-brand" href={links.home} aria-label={`${voxpoolName} 首页`}>
-        <img class="vp-brand-symbol" src="/voxpool/mark.svg" width="32" height="32" alt="" />
-        <span>{voxpoolBrand.zh}</span>
-        <img class="vp-brand-wordmark" src="/voxpool/wordmark.svg" width="159" height="20" alt="" />
+    <header class="vp-shell">
+      <a class="brand" href={links.home} aria-label={voxpoolName}>
+        <img src="/voxpool/mark.svg" width="28" height="28" alt="" />
+        {voxpoolBrand.zh}
       </a>
-      <a href={links.paper} aria-current={paper ? "page" : undefined}>白皮书</a>
-      <a data-primary href={links.play}>打开 <span aria-hidden="true">↗</span></a>
-    </LandingHeader>
+      <nav aria-label={voxpoolName}>
+        <a href={links.guide}>上手指南</a>
+        <a href={links.paper} aria-current={paper ? "page" : undefined}>白皮书</a>
+        <a class="launch" href={links.web}>网页版 ↗</a>
+      </nav>
+    </header>
     <main id="content"><slot /></main>
-    <footer class="vp-footer vp-shell">
-      <a href="/">烧风</a>
-      <span>{voxpoolName} © 2026 HK-SHAO</span>
+    <footer class="vp-shell">
+      <a href="/">烧风 · shao.fun</a>
+      <span>VOXPOOL © 2026 HK-SHAO</span>
     </footer>
   </body>
 </html>
+
+<style>
+  header, nav, a, footer { display: flex; align-items: center; }
+  header, footer { justify-content: space-between; flex-wrap: wrap; }
+  header { padding-block: calc(.55rem + var(--safe-top)) .55rem; }
+  a { min-block-size: 2.75rem; text-decoration: none; }
+  a:hover, [aria-current] { text-decoration: underline; }
+  nav { gap: clamp(.75rem, 3vw, 2.5rem); font-size: clamp(.8rem, 2vw, .9375rem); }
+  .brand { gap: .55rem; font-weight: 700; font-size: clamp(.95rem, 2vw, 1.125rem); }
+  .brand img { inline-size: 1.55em; block-size: auto; }
+  .launch { font-weight: 650; color: var(--vp-accent); }
+  footer { padding-block: 1rem max(1rem, var(--safe-bottom)); border-block-start: 1px solid var(--vp-line); color: var(--vp-muted); font-size: .8rem; }
+  footer span { font: .72rem var(--vp-mono); }
+</style>

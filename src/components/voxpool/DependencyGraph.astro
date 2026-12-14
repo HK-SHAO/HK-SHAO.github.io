@@ -12,7 +12,7 @@ const number = new Intl.NumberFormat("zh-CN");
   <div class="graph-summary">
     <span><b>{number.format(graph.nodes.length)}</b> 节点</span>
     <span><b>{number.format(graph.edges.length)}</b> 连线</span>
-    <span class="graph-revision">v{graph.version} · <code>{graph.revision.slice(0, 8)}</code></span>
+    <span class="graph-revision">源码 <code>{graph.revision.slice(0, 8)}</code></span>
   </div>
 
   <details class="graph-explorer" data-graph-explorer hidden>
@@ -117,7 +117,7 @@ const number = new Intl.NumberFormat("zh-CN");
   .graph-summary b { font: 700 1.25rem var(--vp-mono); font-variant-numeric: tabular-nums; }
   .graph-revision { color: var(--vp-muted); margin-inline-start: auto; }
   .graph-revision code { font: inherit; font-family: var(--vp-mono); }
-  .graph-overview { padding: .75rem; border: 1px solid var(--vp-line); background: #f8f8f2; min-inline-size: 0; }
+  .graph-overview { padding: .75rem; border: 1px solid var(--vp-line); background: #fff; min-inline-size: 0; }
   .graph-overview figcaption { margin: 0 0 .55rem; color: var(--vp-muted); font-size: .875rem; }
   .matrix-scroll { overflow: auto; padding: .2rem; }
   table { table-layout: fixed; border-collapse: separate; border-spacing: .16rem; inline-size: 100%; min-inline-size: 25rem; }
@@ -130,15 +130,15 @@ const number = new Intl.NumberFormat("zh-CN");
     min-block-size: 2.4rem;
     padding: .1rem;
     border: 1px solid transparent;
-    background: #e8ebe1;
+    background: #eaf0f6;
     color: var(--vp-ink);
     font: .8125rem var(--vp-mono);
   }
   td button { cursor: pointer; }
   td button:disabled { cursor: default; }
-  td button[data-level="2"] { background: #c9e2d3; }
-  td button[data-level="3"] { background: #8cc6ad; }
-  td button[data-level="4"] { background: #1c6b59; color: #fff; }
+  td button[data-level="2"] { background: #cce5ff; }
+  td button[data-level="3"] { background: #86bcfb; }
+  td button[data-level="4"] { background: #164ca5; color: #fff; }
   td button:hover:not(:disabled), td button[aria-pressed="true"] { border-color: currentColor; }
   td button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; font-weight: 800; }
   td button:focus-visible { outline-offset: 0; }
@@ -153,7 +153,7 @@ const number = new Intl.NumberFormat("zh-CN");
     min-inline-size: 0;
     min-block-size: 2.75rem;
     border: 1px solid var(--vp-line);
-    background: #f8f8f2;
+    background: #fff;
     color: var(--vp-ink);
     padding: .45rem .6rem;
     font: inherit;
@@ -168,7 +168,7 @@ const number = new Intl.NumberFormat("zh-CN");
   .graph-neighbors h3 { font-size: .9rem; font-weight: 700; margin-block-end: .35rem; }
   .graph-neighbors h3 b { font-weight: inherit; }
   .graph-neighbors h3 span { color: var(--vp-muted); font-family: var(--vp-mono); font-weight: 400; }
-  .graph-neighbors ul { border: 1px solid var(--vp-line); background: #f8f8f2; list-style: none; padding: 0; margin: 0; max-block-size: 19rem; overflow: auto; }
+  .graph-neighbors ul { border: 1px solid var(--vp-line); background: #fff; list-style: none; padding: 0; margin: 0; max-block-size: 19rem; overflow: auto; }
   .graph-neighbors :global(li + li) { border-block-start: 1px solid var(--vp-line); }
   .graph-neighbors :global(button) {
     display: grid;
@@ -183,13 +183,13 @@ const number = new Intl.NumberFormat("zh-CN");
     text-align: start;
     cursor: pointer;
   }
-  .graph-neighbors :global(button:hover) { background: #e0eee5; }
+  .graph-neighbors :global(button:hover) { background: #e5f0ff; }
   .graph-neighbors :global(button:focus-visible) { outline-offset: -2px; }
   .graph-neighbors :global(code) { font: .75rem/1.45 var(--vp-mono); overflow-wrap: anywhere; }
   .graph-neighbors :global(small) { color: var(--vp-muted); font-size: .75rem; }
   .graph-neighbors :global(.graph-none) { padding: .55rem .6rem; color: var(--vp-muted); font-size: .875rem; }
   .graph-node { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .35rem; align-items: center; align-self: start; margin-block-start: 1.55rem; color: var(--vp-accent); }
-  .graph-node p { display: grid; gap: .25rem; padding: .55rem .6rem; background: #e0eee5; border: 1px solid var(--vp-line); }
+  .graph-node p { display: grid; gap: .25rem; padding: .55rem .6rem; background: #e5f0ff; border: 1px solid var(--vp-line); }
   .graph-node code { font: .875rem/1.35 var(--vp-mono); color: var(--vp-ink); overflow-wrap: anywhere; }
   .graph-download { margin: 0; font-size: .875rem; }
   .graph-download a { color: var(--vp-accent); }

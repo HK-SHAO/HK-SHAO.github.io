@@ -1,259 +1,148 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
 import MapGallery from "../../components/voxpool/MapGallery.astro";
+import SceneGallery from "../../components/voxpool/SceneGallery.astro";
 import Community from "../../components/voxpool/Community.astro";
 import hero from "../../assets/voxpool/hero.webp";
-import light from "../../assets/voxpool/light.webp";
-import worldPicker from "../../assets/voxpool/world-picker.webp";
+import mobile from "../../assets/voxpool/mobile.webp";
+import platform from "../../assets/voxpool/platform.webp";
 import poster from "../../assets/voxpool/poster.webp";
-import { voxpoolBrand, voxpoolName } from "../../utils/voxpool-brand";
+import { voxpoolName } from "../../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../../utils/voxpool-links";
 
-const modes = [
-  { name: "生存", verbs: "走 · 跳 · 游", note: "探索场景、搬动物品。在后室收集道具，带回物品收藏。" },
-  { name: "创造", verbs: "飞 · 拆 · 盖", note: "用瓷砖、楼梯、水、发光方块、彩色玻璃和镜面搭建自己的世界。" },
-];
-
-const props = [
-  { name: "黄鸭", note: "大、中、小" },
-  { name: "海洋球", note: "八色，直径 10 厘米" },
-  { name: "游泳圈", note: "四种浅色" },
-  { name: "足球", note: "可以踢" },
-  { name: "手电筒", note: "手持照明，放下熄灭" },
-];
-
-const details = [
-  { title: "键鼠", body: "WASD 移动，按住再松开空格可跳得更高。创造模式按 F 切换飞行。" },
-  { title: "触屏", body: "左侧拖动移动，其他区域拖动转视角。自由模式轻点放置、长按拆除。" },
-  { title: "手柄", body: "使用标准映射手柄。双摇杆移动与转视角，方向键操作界面。" },
-  { title: "画面", body: "可关闭 VHS 滤镜。HDR 与 Display P3 取决于浏览器和设备。" },
-  { title: "声音", body: "30 首八音盒曲目，实时合成，可选曲和调整播放方式。" },
-  { title: "性能测试", body: "从首页运行，查看整机分数、1080p 表现和推荐画质。" },
-];
-
-const elsewhere = [
-  { label: "开源代码", note: "泳池地图的 Shadertoy 版，欢迎学习与二创", href: links.source },
-  { label: "B 站主页", note: "更新与录像", href: links.creator },
-  { label: "爱发电", note: "支持开发", href: links.support },
-  { label: "写信", note: "合作与展览", href: links.email },
+const portrait = await getImage({ src: mobile, widths: [480, 768, 1120], quality: 88 });
+const contacts = [
+  ["B 站主页", links.creator],
+  ["爱发电", links.support],
+  ["联系烧风", links.email],
 ];
 ---
 
-<VoxpoolLayout
-  title={voxpoolName}
-  description="网页版 WebGPU 体素创作工具。探索九张地图，搭建、照明和保存自己的世界，支持 .vpool 场景文件与内置性能测试。"
->
+<VoxpoolLayout title={voxpoolName} description="体素池核是浏览器里的体素创作工具。从九张内置地图出发，搭建自己的空间，调整日照，拍下水面和建筑的倒影。">
   <section class="hero" aria-labelledby="hero-title">
-    <Image
-      src={hero}
-      alt="潮汐浴殿：白瓷砖拱顶下的长池，天窗的光在水底铺成一块亮斑"
-      widths={[640, 960, 1440, 1920]}
-      sizes="100vw"
-      format="webp"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="hero-copy vp-shell">
-      <p class="kicker">
-        <span>{voxpoolBrand.zh}</span>
-        <span lang="en">{voxpoolBrand.en}</span>
-      </p>
-      <h1 id="hero-title">下水看看。</h1>
-      <p class="lead">浏览器里的体素创作工具。下水，看光，搭一个自己的世界。</p>
-      <div class="actions">
-        <a class="primary" href={links.play}>在 B 站 Toy 打开 <span aria-hidden="true">↗</span></a>
-        <a href={links.web}>网页版 <span aria-hidden="true">↗</span></a>
-        <a href={links.source}>Shadertoy 源代码 <span aria-hidden="true">↗</span></a>
+    <picture>
+      <source media="(max-width: 48rem)" srcset={portrait.srcSet.attribute} sizes="100vw" />
+      <Image src={hero} alt="红黄玻璃弹珠悬在水下，映着池壁的蓝色瓷砖" widths={[960,1440,1920,2560]} sizes="100vw" quality={90} loading="eager" fetchpriority="high" />
+    </picture>
+    <div class="vp-shell">
+      <div class="intro">
+        <h1 id="hero-title"><img src="/voxpool/wordmark.svg" width="159" height="20" alt={voxpoolName} /></h1>
+        <p>在浏览器里，用方块搭一座泳池。</p>
+        <div class="actions">
+          <a class="primary" href={links.play}>在 B 站 Toy 打开 <span aria-hidden="true">↗</span></a>
+          <a class="film" href={links.video} aria-label="在 B 站观看《我的泳池》，1 分 34 秒">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13 10.5 22 16 13 21.5Z" fill="currentColor" />
+            </svg>
+            我的泳池 <time datetime="PT94S">01:34</time>
+          </a>
+        </div>
+        <div class="resources">
+          <span>需要 WebGPU</span>
+          <a href={links.source}>Shadertoy 开源代码 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <p class="fine">需要 WebGPU · 键鼠、触屏、手柄</p>
     </div>
   </section>
 
   <MapGallery />
 
-  <section class="modes vp-shell" aria-labelledby="modes-title">
-    <header class="vp-head">
-      <h2 id="modes-title">两种模式</h2>
-      <p>在新建世界时选择模式。</p>
-    </header>
-    <div class="mode-grid">
-      {modes.map(({ name, verbs, note }) => (
-        <article>
-          <h3>{name}</h3>
-          <p class="verbs">{verbs}</p>
-          <p>{note}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="props vp-shell" aria-labelledby="props-title">
-    <header>
-      <h2 id="props-title">水里的东西</h2>
-      <p>道具会碰撞、浮沉，也会在光照和倒影里出现。</p>
-    </header>
-    <dl>
-      {props.map(({ name, note }) => (
-        <div><dt>{name}</dt><dd>{note}</dd></div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="worlds vp-shell" aria-labelledby="worlds-title">
-    <figure>
-      <Image src={worldPicker} alt="新建世界界面，包含生存与创造模式、场景文件导入和内置地图的预览" widths={[480, 720, 1024]} sizes="(min-width: 60rem) 38rem, 92vw" format="webp" />
-    </figure>
-    <div class="worlds-copy">
-      <h2 id="worlds-title">每个世界，<br />单独保存</h2>
-      <p>回到首页时保存世界和预览。网页版可通过 <code>.vpool</code> 文件迁移场景。B 站 Toy 登录后可用 VOXPOOL 共享存档备份世界。</p>
-      <p>在「数据与存储」里查看用量，按项目清理本机数据。</p>
-    </div>
-  </section>
-
-  <section class="light" aria-labelledby="light-title">
-    <Image src={light} alt="泳池一角，黄、青、品红三块玻璃把阳光染成色带，落在白瓷砖地上" widths={[640, 960, 1440, 1920]} sizes="(min-width: 60rem) 60vw, 100vw" format="webp" />
-    <div class="light-copy">
-      <h2 id="light-title">光线追踪</h2>
-      <p>拆一块砖，屋子就暗一点。水面留下亮纹，玻璃染出颜色。</p>
-      <a href={links.paper}>技术白皮书 <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="details vp-shell" aria-labelledby="details-title">
-    <h2 id="details-title">上手</h2>
-    <dl>
-      {details.map(({ title, body }) => (
-        <div><dt>{title}</dt><dd>{body}</dd></div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="poster vp-shell" aria-labelledby="poster-title">
-    <div class="poster-grid">
-      <div class="poster-copy">
-        <h2 id="poster-title">作品海报</h2>
-        <p>画面由 VOXPOOL 原生渲染。水面将斜射日光折向池底，也把它反射到墙上。</p>
+  <section class="studio">
+    <div class="vp-shell split">
+      <div class="copy">
+        <p class="vp-label">创造模式</p>
+        <h2 class="vp-title">搭一座跳台</h2>
+        <p>在天光水院的池边，用两块白瓷砖托起楼梯，再把十块红色黏土铺到水面上方。</p>
+        <p>切回步行，走上八级台阶。站到跳台尽头，就能从正面拍到对岸的月洞门。</p>
+        <a href={links.guide}>查看搭建步骤 <span aria-hidden="true">→</span></a>
       </div>
-      <a class="poster-link" href={poster.src}>
-        <Image
-          src={poster}
-          alt={`${voxpoolName} 海报，阳光穿过天窗，在方块泳池和墙面留下水纹。`}
-          widths={[360, 560, 840]}
-          sizes="(min-width: 60rem) 26rem, min(26rem, 92vw)"
-          format="webp"
-          loading="lazy"
-        />
-        <span>查看海报大图</span>
-      </a>
+      <Image src={platform} alt="天光水院里，两列白瓷楼梯通往伸出池岸的红色跳台" widths={[480,800,1280,1600]} sizes="(min-width: 54rem) 52vw, 90vw" quality={88} />
     </div>
   </section>
 
-  <section class="outro vp-shell" aria-labelledby="outro-title">
-    <div class="outro-main">
-      <h2 id="outro-title">池边见。</h2>
+  <SceneGallery />
+
+  <section class="vp-shell split print" id="poster">
+    <a class="print-link" href={poster.src} aria-label="查看《入水》海报大图">
+      <Image src={poster} alt="体素池核海报，彩色金属球从白瓷楼梯滚进水里" widths={[360,560,900,1200]} sizes="(min-width: 54rem) 36vw, 82vw" quality={92} />
+    </a>
+    <div class="copy">
+      <p class="vp-label">海报作品</p>
+      <h2 class="vp-title">入水</h2>
+      <p>108 颗空心金属球从楼梯上滚下来，落水后又浮出水面。把镜头降到贴近水面的位置，就能在同一颗球上看见天窗和池底。</p>
+      <p>VOXPOOL 以 3600 × 4800 的分辨率渲染这张照片，每个像素采样 48 次。</p>
       <div class="actions">
-        <a class="primary" href={links.play}>在 B 站 Toy 打开 <span aria-hidden="true">↗</span></a>
-        <a href={links.web}>网页版 <span aria-hidden="true">↗</span></a>
+        <a href={poster.src} download="VOXPOOL.webp">保存海报 ↓</a>
+        <a href={links.video + "?t=69"}>看金属球入水 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <ul role="list">
-      {elsewhere.map(({ label, note, href }) => (
-        <li><a href={href}><b>{label}</b><span>{note}</span><i aria-hidden="true">↗</i></a></li>
-      ))}
-    </ul>
-    <div class="outro-community"><Community /></div>
+  </section>
+
+  <section class="vp-shell end" aria-label="交流">
+    <Community />
+    <nav aria-label="创作者">
+      {contacts.map(([label, href]) => <a href={href}>{label} <span aria-hidden="true">↗</span></a>)}
+    </nav>
   </section>
 </VoxpoolLayout>
 
 <style>
-  h1, h2 { font-family: var(--vp-serif); font-weight: 800; letter-spacing: -0.06em; line-height: 1.1; text-wrap: balance; }
-  h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
-  section { scroll-margin-block-start: 1.5rem; }
-  img { inline-size: 100%; block-size: auto; }
-
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; }
-  .actions a { display: inline-flex; align-items: center; gap: 0.5em; min-block-size: 3rem; font-weight: 700; }
-  .primary { padding-inline: 1.25rem; background: var(--vp-ink); color: var(--vp-paper); text-decoration: none; }
-  .primary:hover { background: var(--vp-accent); color: white; }
-
-  .hero { position: relative; display: grid; min-block-size: clamp(27rem, 78svh, 52rem); color: #f6f5ef; }
-  .hero > img { position: absolute; inset: 0; block-size: 100%; object-fit: cover; object-position: 50% 60%; background: #9fb9b6; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(9 31 27 / 0.85), rgb(9 31 27 / 0.4) 42%, rgb(9 31 27 / 0) 72%); }
-  .hero-copy { position: relative; z-index: 1; display: grid; align-content: end; justify-items: start; gap: 1rem; padding-block: 4rem clamp(2.5rem, 6vw, 4.5rem); }
-  .kicker { display: flex; flex-wrap: wrap; gap: 0.25rem 0.8rem; color: #b9e3d2; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.24em; }
-  .kicker > span { white-space: nowrap; }
-  h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); }
-  .lead { font-size: clamp(1.1rem, 1.8vw, 1.35rem); text-wrap: balance; }
-  p { text-wrap: pretty; }
-  .fine { color: #c9d8d1; font-size: 0.8125rem; }
-  .hero .primary { background: #f6f5ef; color: var(--vp-ink); }
-  .hero .primary:hover { background: #c6e6d5; color: var(--vp-ink); }
-  .hero a:hover { color: #c6e6d5; }
-  .hero :focus-visible { outline-color: #c6e6d5; }
-
-  .modes, .props, .worlds, .details, .poster { padding-block-start: var(--vp-space); }
-
-  .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  .mode-grid article { display: grid; align-content: start; gap: 0.5rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: #e6ece4; border-block-start: 0.2rem solid var(--vp-accent); }
-  .mode-grid h3 { font-family: var(--vp-serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.04em; }
-  .verbs { color: var(--vp-accent); font-weight: 700; letter-spacing: 0.08em; }
-  .mode-grid p:last-child { color: var(--vp-muted); }
-
-  dl { margin: 0; }
-  dt { font-weight: 700; }
-  dd { margin: 0; color: var(--vp-muted); }
-
-  .props { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
-  .props header { display: grid; gap: 0.75rem; }
-  .props header p { color: var(--vp-muted); }
-  .props dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; border-block-start: 1px solid var(--vp-line); }
-  .props dl > div:last-child { border-block-end: 1px solid var(--vp-line); }
-
-  .worlds { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
-  .worlds-copy { display: grid; gap: 1rem; justify-items: start; }
-  .worlds-copy p { max-inline-size: 26rem; color: var(--vp-muted); line-height: 1.8; }
-  .worlds-copy code { font: 0.9em var(--vp-mono); }
-
-  .light { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin-block-start: var(--vp-space); background: #16352f; color: #f3f2eb; }
-  .light img { block-size: 100%; min-block-size: 22rem; object-fit: cover; }
-  .light-copy { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: max(clamp(2rem, 5vw, 4.5rem), var(--safe-inline)); }
-  .light p { max-inline-size: 22rem; color: #d4e4da; line-height: 1.8; }
-  .light a { display: inline-flex; align-items: center; gap: 0.4em; min-block-size: 2.75rem; font-weight: 700; }
-  .light a:hover { color: #c6e6d5; }
-  .light :focus-visible { outline-color: #c6e6d5; }
-
-  .details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
-  .details dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
-  .details dl > div { display: grid; gap: 0.35rem; padding-block: 1.1rem; border-block-start: 1px solid var(--vp-line); }
-
-  .poster-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); max-inline-size: 56rem; margin-inline: auto; padding-block-start: clamp(1.5rem, 3vw, 2.25rem); border-block-start: 1px solid var(--vp-line); }
-  .poster-copy { display: grid; gap: 0.65rem; }
-  .poster-copy p { color: var(--vp-muted); text-wrap: balance; }
-  .poster-link { display: grid; inline-size: min(100%, 26rem); gap: 0.35rem; text-decoration: none; }
-  .poster-link img { display: block; }
-  .poster-link > span { display: flex; align-items: center; gap: 0.4em; min-block-size: 2.75rem; font-weight: 700; }
-  .poster-link:hover > span { text-decoration: underline; }
-
-  .outro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: var(--vp-space); }
-  .outro-main { display: grid; gap: 1.5rem; }
-  .outro h2 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
-  .outro ul { margin: 0; padding: 0; list-style: none; }
-  .outro li { border-block-start: 1px solid var(--vp-line); }
-  .outro li:last-child { border-block-end: 1px solid var(--vp-line); }
-  .outro li a { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-block-size: 3.5rem; text-decoration: none; }
-  .outro li span { color: var(--vp-muted); font-size: 0.875rem; }
-  .outro li i { font-style: normal; color: var(--vp-accent); }
-  .outro li a:hover b { text-decoration: underline; }
-  .outro-community { grid-column: 1 / -1; }
-
-  @media (max-width: 60rem) {
-    .props, .worlds, .details, .poster-grid, .outro { grid-template-columns: minmax(0, 1fr); }
-    .light { grid-template-columns: minmax(0, 1fr); }
-    .light img { min-block-size: 0; aspect-ratio: 16 / 10; }
+  .hero { position: relative; color: white; background: #03275f; }
+  picture { display: block; position: relative; }
+  picture img { inline-size: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: 50% 65%; }
+  picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 74%, #03275f); }
+  .intro { position: relative; display: grid; gap: 1rem; padding-block: 0 2.3rem; margin-block-start: -1.25rem; }
+  h1 img { width: 100%; filter: brightness(0) invert(1); }
+  .intro p { font-size: clamp(1.1rem, 1.6vw, 1.55rem); font-weight: 500; letter-spacing: .03em; }
+  .actions, .actions a, nav, nav a { display: flex; align-items: center; }
+  .actions, nav { flex-wrap: wrap; gap: .5rem clamp(1.1rem, 2vw, 2rem); }
+  .actions a, nav a { min-block-size: 2.9rem; gap: .55rem; text-decoration: none; font-weight: 600; }
+  .intro a:hover { color: #b4ebff; }
+  .primary { padding-inline: 1.2rem; background: white; color: #07295d; transition: background .2s var(--vp-ease); }
+  .intro .primary:hover { background: #b4ebff; color: #06204b; }
+  .primary:focus-visible { outline-color: white; }
+  .film svg { inline-size: 1.7rem; }
+  .resources, time { color: #d2eafa; font-size: .8rem; font-weight: 400; }
+  .resources { display: flex; align-items: center; gap: 1rem; margin-block: -.6rem; }
+  .resources a { display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; text-decoration: none; }
+  .resources a::before { content: ""; height: 1em; border-inline-start: 1px solid #85a8cf; margin-inline-end: .6rem; }
+  .resources a:hover { text-decoration: underline; }
+  time { font-family: var(--vp-mono); }
+  .split { display: grid; gap: 2rem; padding-block: var(--vp-space); align-items: center; }
+  .studio { background: #e2eef8; }
+  .copy { display: grid; justify-items: start; gap: 1.15rem; }
+  .copy p:not(.vp-label) { max-width: 24em; font-size: clamp(1rem, 1.36vw, 1.2rem); color: var(--vp-muted); line-height: 1.9; }
+  .copy a, nav a { color: var(--vp-accent); font-weight: 650; }
+  .copy > a { display: flex; align-items: center; gap: .7em; min-height: 2.75rem; text-decoration: none; }
+  .copy a:hover, nav a:hover { text-decoration: underline; }
+  .print-link { width: min(90%, 31rem); justify-self: center; box-shadow: 0 1.4rem 3rem -.8rem #09295130, 0 .1rem .4rem #09295114; cursor: zoom-in; transition: transform .35s var(--vp-ease); }
+  .print-link:hover { transform: translateY(-.35rem); }
+  .end nav { padding-block: 1rem; gap: .1rem 1.6rem; font-size: .92rem; }
+  @media(max-width: 30rem) {
+    .end nav { justify-content: space-between; gap: .25rem; }
+    .end nav a { gap: .25em; font-size: .86rem; }
   }
-
-  @media (max-width: 40rem) {
-    .mode-grid, .details dl { grid-template-columns: minmax(0, 1fr); }
+  @media(min-width: 48.001rem) {
+    .hero { display: grid; align-items: center; min-height: clamp(28rem, 48vw, 54rem); }
+    picture { position: absolute; inset: 0; }
+    picture img { height: 100%; object-position: 30% 52%; }
+    picture::after { background: linear-gradient(100deg, transparent 34%, #01215670 58%, #011a4fca); }
+    .intro { width: 47%; margin: 0 0 0 auto; padding-block: 4rem; text-align: end; gap: clamp(1rem, 1.7vw, 2rem); }
+    .intro .actions { justify-content: end; margin-block-start: .7rem; }
+    .resources { justify-content: end; }
+    .intro .actions a { min-block-size: 3.3rem; }
+  }
+  @media(min-width: 54rem) {
+    .split { grid-template-columns: 4fr 6fr; gap: 5vw; }
+    .studio h2 { font-size: min(4vw, 3.15rem); }
+    .print { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width: 23rem) { time { display: none; } }
+  @media(max-width: 25rem), (min-width: 48rem) and (max-width: 56rem) {
+    .intro .actions { gap: .85rem; font-size: .875rem; }
+    .primary { padding-inline: .7rem; }
+    .actions .film { gap: .35rem; }
   }
 </style>

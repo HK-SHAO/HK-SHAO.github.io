@@ -14,7 +14,6 @@ const files = new Map([
   ["/", "index.html"],
   ["/title-zh.svg", "title-zh.svg"],
   ["/voxpool-logo.svg", "voxpool-logo.svg"],
-  ["/fonts/regular.woff2", "fonts/regular.woff2"],
   ["/fonts/semibold.woff2", "fonts/semibold.woff2"],
 ]);
 
@@ -33,8 +32,7 @@ try {
     });
     await page.goto(origin);
     await page.emulateMedia({ media: "print" });
-    await page.addStyleTag({ content: ".scene { display: none }" });
-    await page.locator(".wordmarks img").evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
+    await page.locator(".logo, footer img").evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
     const fonts = await page.evaluate(async () => {
       await document.fonts.ready;
       return [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.weight);

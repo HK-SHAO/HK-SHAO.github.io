@@ -118,7 +118,7 @@ def verify(path, profile):
     resources = page["/Resources"]
     images = resources["/XObject"]
     require(set(images) == {"/Scene"} and images["/Scene"]["/ColorSpace"] == "/DeviceCMYK",
-            "Expected only the full-bleed CMYK scene as a raster image.")
+            "Expected only the CMYK scene as a raster image.")
     scene = images["/Scene"]
     require(scene["/Filter"] == "/DCTDecode" and tuple(scene["/Decode"]) == CMYK_JPEG_DECODE
             and scene["/DecodeParms"]["/ColorTransform"] == 0, "Unexpected CMYK JPEG encoding.")
@@ -143,7 +143,7 @@ def verify(path, profile):
     require(BLEED < x1 < x2 < WIDTH - BLEED and BLEED < y1 < y2 < HEIGHT - BLEED,
             "The link lies outside the trim area.")
     copy = "".join(page.extract_text().split())
-    require(copy == "shao.fun/voxpool池核探索·自由建造·实时光追", "Unexpected poster copy or reading order.")
+    require(copy == "shao.fun/voxpool", "Unexpected poster copy or reading order.")
 
 
 def finalize(overlay, scene, destination, profile):
@@ -167,10 +167,14 @@ def finalize(overlay, scene, destination, profile):
     convert_patterns(resources, separate)
     scene_image, (scene_width, scene_height) = scene_stream(scene, profile, jpeg_quality=SCENE_JPEG_QUALITY)
     resources[NAME("/XObject")] = DictionaryObject({NAME("/Scene"): writer._add_object(scene_image)})
-    scale = max(WIDTH / scene_width, HEIGHT / scene_height)
-    require(72 / scale >= 300, "The full-bleed image must provide at least 300 ppi.")
-    rendered_w, rendered_h = scene_width * scale, scene_height * scale
-    matrix = (rendered_w, 0, 0, rendered_h, (WIDTH - rendered_w) / 2, (HEIGHT - rendered_h) / 2)
+    require(scene_width * 4 == scene_height * 3, "Expected a portrait scene in 3:4 format.")
+    trim_width, trim_height = WIDTH - 2 * BLEED, HEIGHT - 2 * BLEED
+    rendered_w = trim_width * 0.84
+    scale = rendered_w / scene_width
+    require(72 / scale >= 300, "The scene must provide at least 300 ppi.")
+    rendered_h = scene_height * scale
+    bottom = HEIGHT - BLEED - trim_height * 0.165 - rendered_h
+    matrix = (rendered_w, 0, 0, rendered_h, (WIDTH - rendered_w) / 2, bottom)
 
     content = page.get_contents()
     vector_ops = content.operations

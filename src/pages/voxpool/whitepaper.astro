@@ -1,34 +1,26 @@
 ---
 import { Image } from "astro:assets";
-import snapshot from "../../../public/voxpool/dependencies.json";
 import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
-import Community from "../../components/voxpool/Community.astro";
 import DependencyGraph from "../../components/voxpool/DependencyGraph.astro";
-import caustics from "../../assets/voxpool/caustics.webp";
+import metal from "../../assets/voxpool/metal.webp";
+import light from "../../assets/voxpool/maps/cornell.webp";
 import { voxpoolName } from "../../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../../utils/voxpool-links";
 
-const { version } = snapshot;
 const sections = [
-  { id: "architecture", title: "运行架构" },
-  { id: "dependencies", title: "完整依赖图" },
-  { id: "world", title: "体素世界与档案" },
-  { id: "rendering", title: "一帧怎样生成" },
-  { id: "lighting", title: "表面光照" },
-  { id: "caustics", title: "水面与折射" },
-  { id: "display", title: "颜色与显示" },
-  { id: "interaction", title: "交互、物理与声音" },
-  { id: "storage", title: "存储与恢复" },
-  { id: "benchmark", title: "性能测试" },
-  { id: "validation", title: "发布与验证" },
-  { id: "references", title: "参考与致谢" },
-];
-
-const benchmarks = [
-  { name: "固定计分", work: "九张内置地图，960 × 540 渲染，1280 × 720 离屏输出", result: "逐图取最快的完整有效测量，九项分数取几何平均。" },
-  { name: "1080p 压测", work: "1920 × 1080 渲染并输出，按地图报告", result: "用提交到 GPU 队列完成的耗时计算吞吐率。" },
-  { name: "个人设置", work: "按当前视口搜索分辨率和滤镜", result: "以 60 Hz 节奏提交帧，在所有地图上复核推荐档位。" },
-];
+  ["architecture", "从输入到画面"],
+  ["world", "方块与楼梯"],
+  ["lighting", "表面之间的光"],
+  ["caustics", "水面的反射与折射"],
+  ["rendering", "一帧的计算顺序"],
+  ["display", "亮度与色彩"],
+  ["interaction", "碰撞与声音"],
+  ["storage", "保存与恢复"],
+  ["benchmark", "性能测试"],
+  ["validation", "画质与兼容性"],
+  ["dependencies", "源码依赖图"],
+  ["references", "参考资料"],
+] as const;
 
 const references = [
   { name: "WebGPU", href: "https://www.w3.org/TR/webgpu/", use: "GPU 设备、资源、渲染与计算管线。" },
@@ -55,183 +47,146 @@ const inspirations = [
 ];
 
 const title = voxpoolName + " 技术白皮书";
-const description = "VOXPOOL " + version + " 的运行架构、模块依赖、体素存档、WebGPU 光照、性能测试与跨浏览器验证。";
+const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样更新阴影、水纹和倒影，以及浏览器怎样保存每次编辑。";
 ---
 
-<VoxpoolLayout {title} {description} paper image={caustics} imageAlt="阳光穿过浅水，在白瓷砖池底形成明亮的焦散">
+<VoxpoolLayout {title} {description} paper>
   <div class="vp-shell">
-    <header class="heading">
-      <p class="kicker">技术白皮书 · {voxpoolName}</p>
-      <h1>体素世界如何成为一帧</h1>
-      <p class="intro">VOXPOOL 是在浏览器里搭建、探索和拍摄体素空间的创作工具。一次方块编辑可能改变水的边界、玻璃的透光和整面墙的间接光。这里说明这些状态如何一起更新，又如何在设备切换、页面中断和存档后被恢复。</p>
-      <p class="edition"><time datetime="2026-12-11">2026 年 12 月 11 日</time><span>对应 {version} 实现</span></p>
+    <header>
+      <div>
+        <p class="vp-label">VOXPOOL　技术白皮书</p>
+        <h1>泳池里的光</h1>
+        <p>池边多了一座红色跳台，池底就多了一道阴影。阳光照到台面上，为什么连背光的白瓷砖也会泛红？</p>
+      </div>
+      <Image src={metal} alt="彩色金属球在水面上方映出泳池的窗户和瓷砖" loading="eager" widths={[640,960,1440]} sizes="(min-width: 60rem) 49vw, 92vw" />
     </header>
 
     <div class="grid">
-      <nav class="toc" aria-label="目录">
-        <ol>
-          {sections.map(({ id, title }, index) => (
-            <li><a href={"#" + id}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{title}</a></li>
-          ))}
-        </ol>
+      <nav aria-label="目录">
+        {sections.map(([id, label], i) => (
+          <a href={"#" + id}><span>{String(i+1).padStart(2,"0")}</span>{label}</a>
+        ))}
       </nav>
-
-      <article class="body">
+      <article>
         <section id="architecture">
-          <h2>运行架构</h2>
-          <p>React 界面管理世界选择、设置和存档。第一人称控制器合成相机状态，时间线分别管理 UTC、动画与帧节奏。渲染器推进模拟并提交 GPU 工作。帧图组织各阶段，画布模块协商格式与色域。</p>
-          <p>同一页面的世界与封面生成共用 WebGPU 设备，复用已编译管线、材质纹理和云噪声。性能测试拥有独立设备。材质、物体模型和音色可在 Worker 中准备，相关计算支持主线程分段回退。表面光照的求解在 GPU 上执行。</p>
-          <p>场景切换时，几何与光照一起发布。被替换的加载任务失去发布权限，未完成的资源按其所有者回收。设备丢失后，恢复流程用现有世界、机位和时间尝试重建 GPU 状态。</p>
+          <h2>从输入到画面</h2>
+          <p>在<a href={links.guide}>跳台示例</a>里，选中红色黏土，瞄准楼梯背面并按下放置键。控制器会沿视线发出一条射线，找到准星下的方块。新方块会贴在射线最先碰到的那一面。</p>
+          <p>放置成功后，渲染器会把改动的格子交给光照模块。伸出池岸的台面会挡住一部分原本照到水面的阳光。渲染器通过 WebGPU 重新计算受影响的光路，再用新的光照结果给画面着色。</p>
+          <p>React 负责素材库、世界列表和设置界面。渲染器独立推进物理模拟和画面。切换世界时，几何数据和光照结果准备好后才会一起替换，避免把上一座泳池的阴影画在新墙上。</p>
         </section>
-
-        <section id="dependencies">
-          <h2>完整依赖图</h2>
-          <p>图中包含生产源码、构建工具、测试及其夹具，可按文件查看导入、按需加载、类型、Worker 与资源引用。源码检查约束运行时静态依赖无环，构建测试另行核对产物分块与首屏请求。</p>
-          <DependencyGraph />
-        </section>
-
         <section id="world">
-          <h2>体素世界与档案</h2>
-          <p>地图宽 16、高 16、深 128，九张内置地图共用这一规格。每格以一个字节存储方块编号，纯体素地形占 32 KiB。GPU 把格子按 4 × 4 × 4 分块，另存占用、水体和轴对齐距离数据，让光线跳过连续空区。</p>
-          <p><code>.vpool</code> 当前是第 7 版。14 字节文件头包含 <code>VPOOL</code> 签名、版本、解压长度与 FNV-1a 校验，负载使用原始 DEFLATE。地形、出生点和天空必需，玩家当时的状态、物体和时钟随档案按需写入。导入前检查尺寸、版本、校验和及段落结构，跳过未知的可选段落。</p>
-          <p>世界模式在导入时选择。地图封面由用户点击相机按钮后生成，使用预设机位离屏渲染 512 × 512、16 个样本。存档列表展示返回首页时拍下的预览。</p>
+          <h2>方块与楼梯</h2>
+          <p>世界宽 16 格、高 16 格、深 128 格。每格用一个字节记录方块编号，所以整张地图的地形只占 32 KiB。GPU 每隔四格划分一次空间，记录每个 4 × 4 × 4 区域里哪些位置有方块或水。射线穿过空区时就可以一次跳过多格。</p>
+          <p>一格楼梯有四级，每级高 25 厘米。楼梯只挡住相邻墙面的一部分，因此渲染器会把采样点分配到露出的墙面上。如果水淹到了台阶，光线穿过每处空隙时也要区分那里是水还是空气。</p>
         </section>
-
-        <section id="rendering">
-          <h2>一帧怎样生成</h2>
-          <p>帧图准备光照与物体姿态，选择可见性计算方式，再生成天空和焦散。合成阶段分别求漫反射与反射、透射。需要时先重建光学历史，再绘制物体并做场景线性空间的时域抗锯齿。曝光、重建、色调映射和抖动在呈现阶段完成。</p>
-          <p>光滑表面仍要追踪反射。玻璃、水和镜面会增加路径与历史缓冲，纯漫反射场景可以跳过光学历史。可选管线以低优先级编译，期间继续使用通用管线。加进第一格楼梯或玻璃后，下一帧就选择对应的完整路径。</p>
-        </section>
-
         <section id="lighting">
-          <h2>表面光照</h2>
-          <p>可见的方块表面构成一张稀疏的传输图。烘焙为每个表面使用 1,024 个固定的低差异样本。方向光的首末次聚集使用完整算子，中间反弹使用前 64 个方向。烘焙在残差小于 10<sup>−7</sup> 时收敛，上限 48 轮。</p>
-          <p class="equation" role="math" aria-label="下一轮的光等于发光项加传输算子作用于上一轮的光"><i>L</i><sub>k+1</sub> = <i>E</i> + <i>T L</i><sub>k</sub></p>
-          <p>同一格的编辑先合并。改变发光会复用可见关系，改变反照率会更新系数，拆墙或改变介质才会重新追踪受影响路径。彩色玻璃和水的透射会进入传输。后室灯光故障将同一组权重用于直接光与已缓存的间接光。</p>
+          <h2>表面之间的光</h2>
+          <p>红色黏土反射的光中，红光占的比例更高。它照到台阶上，白瓷砖就会泛红。这种先经过其他表面反射才到达物体的光叫作间接光。渲染器把能相互照亮的表面连成一张图，每条连线都记录红、绿、蓝三种光能传过去多少。</p>
+          <p>建立这张图时，每个表面会沿 1,024 个方向采样。求解器先算天空和发光方块提供的光，再沿图中的连线逐轮累加反射光。相邻两轮的残差小于 10<sup>−7</sup> 或达到 48 轮时，预计算就会结束。</p>
+          <p>改动方块后，渲染器会找出穿过这些格子的光路，重新追踪受影响的部分。如果只调亮一块荧光石，表面之间的遮挡关系没有改变，就能沿用原来的连线。</p>
         </section>
-
         <section id="caustics">
-          <h2>水面与折射</h2>
+          <h2>水面的反射与折射</h2>
           <figure>
-            <Image src={caustics} alt="浅水里的白瓷砖池底映着明亮焦散，右侧墙壁上有反射水纹" widths={[640, 960, 1440]} sizes="(min-width: 58rem) 46rem, 92vw" format="webp" />
-            <figcaption>泳池走廊。水面把阳光折向池底，也把它反射到墙上。</figcaption>
+            <Image src={light} alt="康奈尔盒里，中央白柱后方的墙上有一片明亮水纹" widths={[480,800,1200,1600]} sizes="(min-width: 58rem) 45rem, 90vw" />
+            <figcaption>康奈尔盒。白柱后面的亮纹来自水面反射的阳光。</figcaption>
           </figure>
-          <p>水面几何保持平坦，波纹由法线表现。焦散在水面布置独立于视口的采样网格，默认每格 32 × 32。光线反射或折射后，以菲涅耳权重和介质吸收计算通量，再用光源角尺寸与相邻光线的变化展开光斑。宽光斑使用低分辨率图层，重建时保留宽度和能量。</p>
-          <p>玻璃和水的路径处理斯涅尔折射、全内反射和比尔–朗伯吸收。光学界面默认最多追踪 6 次，前两个主界面可分出反射支路。玻璃可给透过的光着色，当前焦散只求直射光与水面的一次作用。</p>
+          <p>水波会让相邻几束阳光汇聚到一小块地方。池底和墙上那些来回游动的亮纹叫作焦散。池底接到的是穿过水面后折射的光，墙上的亮纹则来自反射。</p>
+          <p>水面的几何形状保持平坦。渲染器用随时间变化的法线表示每处波面的朝向，默认在每格水面上取 32 × 32 个样本。每个样本按入射角分配反射和透射的能量，再把光投向接收表面。</p>
+          <p>光源在天空中占有一定的角度，因此光线落到墙上会铺成一个光斑。较宽的光斑可以在分辨率较低的图层中计算，合并时保留它的宽度和能量。相机移动时，远处的水纹就能平滑地过渡。</p>
         </section>
-
+        <section id="rendering">
+          <h2>一帧的计算顺序</h2>
+          <ol>
+            <li><strong>确定可见表面。</strong>渲染器读取相机和物体的姿态，沿视线寻找最近的表面，记录深度和材质。</li>
+            <li><strong>计算照明。</strong>着色器把天空、表面间的反射光和水面焦散合到一起，再按材质计算镜面反射和透射。光线进入水或玻璃后，传播的距离越长，被吸收的光就越多。</li>
+            <li><strong>复用前几帧的结果。</strong>渲染器把表面投回上一帧，检查位置和材质能否对上。新露出的边缘会丢弃失效样本，否则移动的球后面就会留下残影。</li>
+            <li><strong>输出画面。</strong>在场景的线性颜色空间中完成时域抗锯齿后，呈现阶段再调整曝光，把亮度映射到显示器的范围内。</li>
+          </ol>
+        </section>
         <section id="display">
-          <h2>颜色与显示</h2>
-          <p>照明使用场景线性 Rec.709。曝光与白平衡分别适应，GT7 的 ICtCp 色调映射让 SDR 与 HDR 共用中间调。HDR 与 Display P3 独立协商，画布配置经实际提交验证后启用。设置中的纸白、峰值和暗部校准用于匹配实际显示器。</p>
-          <p>VHS 模式以独立于视口的 4:3 信号渲染，默认 640 × 480，再解码亮度、延迟色度和画面畸变。指向、准星和截图都以呈现的图像为准。</p>
+          <h2>亮度与色彩</h2>
+          <p>照明计算使用线性 Rec.709。相机从暗廊转向天窗时，曝光和白平衡会分别适应。色调映射采用 GT7 的 ICtCp 方法，让 SDR 和 HDR 画面中的中间调保持接近。</p>
+          <p>浏览器会分别协商 HDR 和 Display P3，并实际提交画面验证配置。开启 VHS 滤镜后，渲染器先生成 4∶3 的信号，再模拟色度延迟和画面畸变。准星和截图都以最终画面为准。</p>
         </section>
-
         <section id="interaction">
-          <h2>交互、物理与声音</h2>
-          <p>键鼠、触屏和手柄共享相机状态。按钮与文本框保留浏览器原生焦点，方向键和手柄按控件位置导航。只有顶层面板接收输入，关闭后焦点回到发起控件。可计量的进度按实际完成量显示，总量未知时显示正在进行。</p>
-          <p>黄鸭、球和游泳圈以固定的 120 Hz 步长模拟碰撞、浮力和休眠。画面在最近的模拟步之间插值。绘制、拾取和光线追踪共用这一姿态，物体槽位的代次用来区分历史样本。</p>
-          <p>太阳、月亮和星空跟随 UTC，水波跟随动画时间。冻结 UTC 可以保持天光，同时继续活动物体与水波。音效通过 Web Audio 合成，音乐由 AudioWorklet 播放，切换世界时可沿用曲目与播放位置。</p>
+          <h2>碰撞与声音</h2>
+          <p>金属球滚下台阶时，物理模拟每秒推进 120 步。屏幕刷新时刻常常落在两步之间，所以渲染器会在这两个姿态之间插值。画面、倒影和拾取判定都使用插值后的位置。</p>
+          <p>不同物体碰撞时会发出各自的声音。听者潜入水下后，音效也随之改变。八音盒通过 AudioWorklet 合成音乐。音频中断后，播放器会根据播放进度跳过错过的起音，接着合成余音仍在延续的音符。</p>
         </section>
-
         <section id="storage">
-          <h2>存储与恢复</h2>
-          <p>IndexedDB 保存世界、预览和错误历史，设备设置保存在本机，当前标签页保留一份会话检查点。重开世界时只回放与该存档匹配、且更新的检查点。删除世界与其预览在同一事务内完成，预览写入也会核对保存版本。</p>
-          <p>B 站 Toy 在获授权后备份世界与收藏，本机仍可独立保存。上传先写分片，再发布清单。下载核对版本、长度、SHA-256 和档案数据。并发编辑可以保留两份，删除按世界 UID 记录，以便中断后重试。数据与存储面板可以分类清理本机内容，错误日志可以分页查看和复制。</p>
+          <h2>保存与恢复</h2>
+          <p>按住放置键连续铺一排黏土，撤销时只算一次操作。编辑器在本次会话中保留最近 64 次方块操作。移动中的物体不参与撤销。</p>
+          <p>编辑后约 2.5 秒，应用会安排一次自动保存。IndexedDB 在同一笔事务中写入世界信息和场景数据。如果另一个标签页已经改过这座泳池，发生冲突的编辑会另存为副本。确认删除前，应用也会核对世界的版本。</p>
+          <p>一个世界的存档包括地形、出生点、天空和物体的状态。回到主页时，应用会为世界拍一张预览图。图像压缩完成后，只有版本与存档一致的预览图才能写入，避免一张较早拍摄的图片盖掉新预览。</p>
+          <p>B 站 Toy 获得授权后会分片上传存档。上传中断后，应用会检查已上传的部分，只补传缺失或损坏的分片。下载时，应用会核对长度和 SHA-256，并验证场景格式后再替换本地副本。</p>
         </section>
-
         <section id="benchmark">
           <h2>性能测试</h2>
-          <p>内置性能测试目前使用第 9 版计分。支持 GPU 时间戳时，单张地图的 GPU 帧时对应 60 FPS 得 2,000 分。时间戳不可用时改记队列计时，报告保留测量方式。</p>
-          <table>
-            <thead><tr><th scope="col">测试</th><th scope="col">工作负载</th><th scope="col">结果</th></tr></thead>
-            <tbody>{benchmarks.map(({ name, work, result }) => <tr><th scope="row">{name}</th><td>{work}</td><td>{result}</td></tr>)}</tbody>
-          </table>
-          <p>本次快照在 Apple M4 的 Metal 后端以 960 × 540 测量。泳池的整帧 GPU 耗时中位数为 3.88 ms、p95 为 4.88 ms。带 4 个物体的后室下层分别为 1.25 ms 和 2.48 ms。两组各预热 64 帧，分别采集两轮各 96 帧。
-          </p>
-          <p>首帧延迟和持续帧间隔分开测。对比渲染改动时，固定地图、镜头、时间、随机种子和画质，预热后交替采样，查看 p50、p95 和 p99。画面质量另外用超采样参考、FLIP、HDR-FLIP 和视频序列指标检查。实际速度取决于设备、浏览器后端、视角与显示设置。</p>
+          <p>从主页打开「性能测试」就能在自己的设备上测量。报告会标出计时方式。GPU 时间戳只测量设备执行命令的时间，队列计时则从提交开始，一直计到队列完成。比较两份报告时，请选相同的计时方式。</p>
+          <dl>
+            <div><dt>固定计分</dt><dd>第 9 版测试以 960 × 540 渲染九张地图，再以 1280 × 720 离屏输出。单张地图达到每秒 60 帧可得 2,000 分。总分取九项分数的几何平均。</dd></div>
+            <div><dt>1080p</dt><dd>以 1920 × 1080 渲染并输出，按队列完成时间统计各张地图的帧率。</dd></div>
+            <div><dt>推荐画质</dt><dd>按当前窗口大小逐步提高渲染分辨率，找到能维持每秒 60 帧的档位后，再到每张地图中复测。</dd></div>
+          </dl>
         </section>
-
         <section id="validation">
-          <h2>发布与验证</h2>
-          <p>同一份源码构建网页版、B 站 Toy 与造化版。发布产物按压缩前体积检查。JavaScript 每个文件最多 499,000 字节。低于 10,000 字节的 JavaScript 或低于 2,000 字节的样式表需要明确保留理由。构建还会检查各入口的着色器与资源请求。</p>
-          <p>验证使用生产压缩后的 WGSL。Dawn 检查管线和资源绑定，Windows 编译链由 Naga 转为 HLSL，再交给 DXC，macOS 同时有原生 WebKit 管线检查。本次快照通过 1,020 项测试与 111 个 DXC 着色阶段编译，并在 Chromium、WebKit 与原生 Firefox 162 验证了真实 WebGPU 场景和封面生成。Windows 的验证范围是着色器编译。</p>
-          <p>发布构建保留 WGSL 结构体类型名，并检查类型与成员名在后端的冲突。封面生成分开计算准备与渲染的时限，并合并光照数据的 GPU 读回批次。复现记录见 <a href="https://github.com/HK-SHAO/VOXPOOL/issues/1">Firefox 着色器编译</a>、<a href="https://github.com/HK-SHAO/VOXPOOL/issues/2">地图封面生成</a>。</p>
-          <p>可在<a href={links.web}>网页版</a>或 <a href={links.play}>B 站 Toy</a> 对照实测。需要启用 WebGPU 的浏览器和 HTTPS 或本机开发地址。</p>
+          <h2>画质与兼容性</h2>
+          <p>测量渲染改动时，先固定地图、镜头路径、时间、随机种子和采样数。预热后交替运行两组配置，分别检查首帧延迟和连续帧的间隔。第 95 和第 99 百分位能揭示平均帧率掩盖的偶发停顿。</p>
+          <p>静帧可以与超采样参考图对照，用 FLIP 或 HDR-FLIP 定位肉眼容易察觉的误差。水纹闪烁和移动拖影需要观看连续画面，也可以用 ColorVideoVDP 比较同一路径的视频。</p>
+          <p>发布检查使用生产构建中的 WGSL。Dawn 验证管线和资源绑定。针对 Direct3D，Naga 将着色器转换成 HLSL 后交给 DXC 编译。浏览器测试会实际加载世界并生成地图预览，以发现只有运行时才会出现的问题。</p>
         </section>
-
+        <section id="dependencies">
+          <h2>源码依赖图</h2>
+          <p>每行代表发起引用的模块。选择行列交叉处的数字，就能查看两个模块之间的文件引用。</p>
+          <DependencyGraph />
+          <p>想动手改着色器，可以从<a href={links.source}>泳池地图的 Shadertoy 开源代码</a>开始。仓库里的 GLSL 文件分别负责搭建场景、计算光照和输出画面。</p>
+        </section>
         <section id="references">
-          <h2>参考与致谢</h2>
-          <h3>规范、实现与测量</h3>
-          <ul class="refs">
-            {references.map(({ name, href, use }) => (
-              <li><span class="ref-name"><a href={href}>{name}</a></span><span class="ref-use">{use}</span></li>
-            ))}
-          </ul>
-          <p>着色语言见 <a href="https://www.w3.org/TR/WGSL/">WGSL 规范</a>，音频见 <a href="https://www.w3.org/TR/webaudio/">Web Audio API</a>。音乐的改编来源与授权记录收录在应用内的第三方声明。</p>
-
-          <h3>空间参考</h3>
-          <ul class="refs">
-            {inspirations.map(({ name, href, use }) => (
-              <li><span class="ref-name"><a href={href}>{name}</a></span><span class="ref-use">{use}</span></li>
-            ))}
-          </ul>
+          <h2>参考资料</h2>
+          { [ { title: "规范与算法", items: references }, { title: "空间设计", items: inspirations } ].map(group => (
+            <details>
+              <summary>{group.title}</summary>
+              <ul>{group.items.map(({ name, href, use }) => (
+                <li><a href={href}>{name}</a><span>{use}</span></li>
+              ))}</ul>
+            </details>
+          ))}
         </section>
-
-        <Community />
       </article>
     </div>
   </div>
 </VoxpoolLayout>
 
 <style>
-  .heading { display: grid; gap: 1.1rem; max-inline-size: 52rem; padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2rem, 5vw, 3.5rem); }
-  .kicker, .edition, .toc span { font-family: var(--vp-mono); font-size: 0.8125rem; }
-  .kicker { color: var(--vp-accent); }
-  h1 { font-family: var(--vp-serif); font-size: clamp(2.6rem, 6.5vw, 5rem); font-weight: 800; letter-spacing: -0.06em; line-height: 1.15; }
-  .intro { max-inline-size: 42rem; color: var(--vp-muted); font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.85; }
-  .edition { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--vp-muted); }
-  .edition span { padding-inline-start: 1rem; border-inline-start: 1px solid var(--vp-line); }
-
-  .grid { border-block-start: 1px solid var(--vp-line); }
-  .toc { padding-block: 1rem 1.4rem; border-block-end: 1px solid var(--vp-line); font-size: 0.875rem; }
-  .toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
-  .toc a { display: flex; align-items: center; gap: 0.7rem; min-block-size: 2.75rem; text-decoration: none; }
-  .toc a:hover { text-decoration: underline; }
-  .toc span { color: var(--vp-muted); }
-
-  .body { min-inline-size: 0; max-inline-size: 46rem; padding-block: 2rem 5rem; font-size: clamp(1rem, 1.4vw, 1.0625rem); line-height: 1.9; overflow-wrap: break-word; }
-  section { scroll-margin-block-start: 1.5rem; }
-  section + section { margin-block-start: 3rem; padding-block-start: 2rem; border-block-start: 1px solid var(--vp-line); }
-  h1, h2 { text-wrap: balance; }
-  h2 { margin-block-end: 1rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.3; }
-  .body p, .body ul { margin-block-end: 1em; }
-  .body a { color: var(--vp-accent); }
-  .body ul { padding-inline-start: 1.2em; }
-  .body li + li { margin-block-start: 0.5em; }
-  code { font-family: var(--vp-mono); font-size: 0.88em; }
-  figure { margin-block: 1.6rem; }
-  figure img { inline-size: 100%; block-size: auto; background: #cfe3e2; }
-  figcaption { margin-block-start: 0.6rem; color: var(--vp-muted); font-size: 0.8125rem; line-height: 1.7; }
-  .equation { padding-block: 0.6rem; font-family: var(--vp-serif); font-size: 1.3rem; text-align: center; }
-
-  table { inline-size: 100%; margin-block: 1.2rem 1.6rem; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.6; }
-  th, td { padding: 0.6rem 0.75rem 0.6rem 0; border-block-end: 1px solid var(--vp-line); text-align: start; vertical-align: top; }
-  thead th { color: var(--vp-muted); font-size: 0.8125rem; font-weight: 600; }
-  tbody th { font-weight: 600; }
-
-  h3 { margin-block: 2.2rem 0.6rem; font-size: 1.125rem; font-weight: 700; }
-  .body .refs { padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.65; }
-  .body .refs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.25rem 1.5rem; margin: 0; padding-block: 0.6rem; border-block-start: 1px solid var(--vp-line); }
-  .ref-name { overflow-wrap: anywhere; }
-  .ref-use { color: var(--vp-muted); }
-
-  @media (max-width: 36rem) {
-    .body .refs li { grid-template-columns: minmax(0, 1fr); }
-  }
-
-  @media (min-width: 58rem) {
-    .grid { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
-    .toc { position: sticky; inset-block-start: 1.5rem; align-self: start; border: 0; padding-block-start: 2rem; }
-    .toc ol { grid-template-columns: 1fr; }
+  .vp-shell { max-width: 74rem; }
+  header { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2rem, 5vw, 5rem); }
+  h1 { font-size: clamp(2.6rem, 5.3vw, 4.8rem); margin-block: .28em .42em; }
+  header p:last-child { max-width: 26em; color: var(--vp-muted); font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.85; }
+  .grid { border-top: 1px solid var(--vp-line); }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: .4rem; padding-block: 1rem; border-bottom: 1px solid var(--vp-line); }
+  nav a { display: flex; align-items: center; gap: .5em; min-height: 2.75rem; font-size: clamp(.78rem, 2vw, .925rem); text-decoration: none; }
+  nav span { color: var(--vp-accent); font: .84em var(--vp-mono); }
+  nav a:hover { text-decoration: underline; }
+  article { min-width: 0; max-width: 45rem; padding-block: 2rem var(--vp-space); font-size: clamp(1rem, 1.4vw, 1.1rem); line-height: 1.95; overflow-wrap: anywhere; counter-reset: part; }
+  section { scroll-margin-block-start: 2rem; counter-increment: part; }
+  section + section { margin-block-start: 3rem; border-top: 1px solid var(--vp-line); padding-block-start: 2.4rem; }
+  h2 { display: flex; align-items: baseline; gap: .6em; font-size: clamp(1.45rem, 3.3vw, 2.25rem); }
+  h2::before { content: counter(part, decimal-leading-zero); color: var(--vp-accent); font: .54em var(--vp-mono); }
+  section > p, ol, figure, details:first-of-type { margin-block-start: 1.25em; }
+  article a { color: var(--vp-accent); }
+  ol { padding-inline-start: 1.5em; }
+  ol li + li { margin-top: .7em; }
+  figcaption { font-size: .85rem; color: var(--vp-muted); margin-top: .5em; }
+  dl div, details li { display: grid; grid-template-columns: 5em 1fr; gap: 1rem; padding-block: .8em; border-top: 1px solid var(--vp-line); font-size: .94em; }
+  dt, summary { font-weight: 600; }
+  dd, ul { margin: 0; padding: 0; }
+  details { border-top: 1px solid var(--vp-line); }
+  summary { padding-block: .7rem; cursor: pointer; }
+  details li { grid-template-columns: 42% 1fr; color: var(--vp-muted); }
+  @media(min-width: 58rem) {
+    header { grid-template-columns: 46fr 54fr; }
+    .grid { display: grid; grid-template-columns: 13rem 1fr; gap: 6vw; }
+    nav { grid-template-columns: 1fr; position: sticky; top: 1rem; align-self: start; max-height: calc(100svh - 2rem); overflow: auto; padding-top: 1.5rem; border: 0; }
   }
 </style>

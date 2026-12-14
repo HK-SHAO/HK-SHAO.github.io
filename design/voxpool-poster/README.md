@@ -1,41 +1,34 @@
-# 体素池核海报
+# 体素池核《入水》
 
-[HTML 排版稿](index.html) · [送印 PDF](voxpool-poster.pdf)
+[海报](index.html) · [送印 PDF](voxpool-poster.pdf) · [网页海报](../../src/assets/voxpool/poster.webp) · [分享图](../../src/assets/voxpool/share.jpg)
 
-成品为 **300 × 450 mm**，四边各留 **3 mm 出血**。送印稿使用 CMYK 和 PSO Coated v3（FOGRA51）。场景以约 340 ppi 的原生分辨率置入，PDF 内使用高质量 CMYK JPEG 压缩。中文轮廓和官方标志保持矢量，说明文字嵌入 Sarasa UI SC。[字体说明](fonts/README.md)
+[场景](scene.vpool)里有 108 颗空心金属球。用 VOXPOOL 的「新建世界」导入文件后，球会沿着台阶滚入水中。[海报原图](scene.png)使用独立的[拍摄机位](render-settings.json)，把时间停在第一帧。
 
-- [中文字标](title-zh.svg) 以独立的路径组绘制四个字，采用与官方英文轮廓呼应的等线笔画、方切端点和局部圆角。
-- [官方标志](voxpool-logo.svg) 来自 `raygame/docs/logo-dark.svg`，包含四格图标和英文轮廓。
-- [原生场景图](scene.png) 是 4096 × 6144 的 WebGPU 无滤镜 PNG。左上方天窗斜照池面，池底的折射焦散与右墙、梁底的反射焦散来自同一组日光光路。
-- [可编辑地图](scene.vpool) 可导入体素池核。静帧的精确机位、太阳方向和采样质量见[渲染参数](render-settings.json)。
+成品为 300 × 450 mm，四边各留 3 mm 出血。3600 × 4800 的原图印在 252 × 336 mm 的区域内，约 363 ppi。送印稿使用 PSO Coated v3（FOGRA51），图像以 CMYK JPEG 存储，中英文字标保留矢量，网址嵌入 [Sarasa UI SC](fonts/README.md)。
 
-## 重建送印 PDF
+## 导出
 
-从仓库根目录执行。导出复用名片工程锁定的依赖。
+在博客仓库根目录运行。PDF 工具复用名片工程的 Playwright、uv 和色彩管理配置。网页海报另需 cwebp。
 
 ```sh
 (cd design/business-card && vp install --frozen-lockfile && vp run --no-cache browser:install)
-node design/voxpool-poster/export.mjs
+vp node design/voxpool-poster/export.mjs
+vp node design/voxpool-poster/web.mjs
 ```
 
-可用 `VOXPOOL_POSTER_ICC` 指定原版 `PSOcoated_v3.icc`，默认从 ECI 下载并校验。[ICC 配置包](https://eci.org/lib/exe/pso-coated_v3.zip)
+可以用 `VOXPOOL_POSTER_ICC` 指定本机的 `PSOcoated_v3.icc`，默认从 [ECI](https://eci.org/lib/exe/pso-coated_v3.zip) 下载并校验。
 
-## 重新捕获场景
+## 重新拍摄
 
-完成依赖安装后，在仓库根目录用独立 raygame worktree 启动渲染器。GPU 和浏览器版本会影响像素值。[WebGPU 捕获源码](native-source/)
+使用 VOXPOOL 源码 `c8e738cf` 和支持 WebGPU 的 Chrome。在博客仓库根目录执行以下命令，将渲染脚本、机位和场景放入 VOXPOOL 的本地测试目录。
 
 ```sh
-raygame_dir=/path/to/raygame
-capture_dir="$(mktemp -d)/raygame"
-git -C "$raygame_dir" worktree add --detach "$capture_dir" 274166603da064aab1288f383609017909a56780
-mkdir -p "$capture_dir/.local/tests/voxpool-poster"
-cp design/voxpool-poster/native-source/* "$capture_dir/.local/tests/voxpool-poster/"
-(cd "$capture_dir" && vp install --frozen-lockfile && vp dev --host 127.0.0.1 --port 40619 --strictPort)
+renderer=/path/to/raygame
+poster=design/voxpool-poster
+capture="$renderer/.local/tests/voxpool-poster"
+mkdir -p "$capture"
+cp "$poster"/native-source/{index.html,capture.ts} "$poster"/{render-settings.json,scene.vpool} "$capture/"
+(cd "$renderer" && vp install --frozen-lockfile && vp run dev --host 127.0.0.1 --port 40619 --strictPort)
 ```
 
-在另一终端的博客仓库根目录，用支持 WebGPU 的 Chrome 捕获。输出目录会得到包含 PNG、地图和渲染参数的三件套。
-
-```sh
-PLAYWRIGHT_PATH="$PWD/design/business-card/node_modules/playwright" \
-  node design/voxpool-poster/native-source/render.mjs "$(mktemp -d)"
-```
+在另一终端的博客仓库根目录运行 `vp node design/voxpool-poster/native-source/render.mjs`，再执行导出步骤。

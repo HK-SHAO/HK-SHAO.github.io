@@ -11,43 +11,68 @@ import reverie from "../../assets/voxpool/maps/reverie.webp";
 import prism from "../../assets/voxpool/maps/prism.webp";
 
 const maps = [
-  { id: "pool", name: "泳池", image: pool, alt: "方柱和白瓷砖之间的蓝色泳池，水纹落在池底", note: "白瓷砖、方柱和穿过高窗的光。" },
-  { id: "backrooms", name: "后室", image: backrooms, alt: "黄墙纸走廊，顶灯延伸到尽头", note: "两处竖井通往下层。生存模式可收集道具。" },
-  { id: "cornell", name: "康奈尔盒", image: cornell, alt: "红绿两面墙夹着方池，白色方柱映在水里", note: "红绿墙面围成的光照实验。" },
-  { id: "oculus", name: "天光水院", image: oculus, alt: "阶梯形屋顶开口下的长池", note: "日光从阶梯形天窗落入水面。" },
-  { id: "tide", name: "潮汐浴殿", image: tide, alt: "白瓷拱顶下的长池，阳光在水面形成亮斑", note: "白瓷拱顶下的长池。" },
-  { id: "ember", name: "赤陶庭院", image: ember, alt: "红墙之间的白色楼梯、连桥与水面", note: "红墙之间的跨池连桥。" },
-  { id: "aeropolis", name: "天空水城", image: aeropolis, alt: "白色门洞跨过高空水渠", note: "云边的水渠和层叠门户。" },
-  { id: "reverie", name: "梦境回廊", image: reverie, alt: "品红和青色玻璃环绕着浅水回廊", note: "彩色玻璃把光投向回廊。" },
-  { id: "prism", name: "棱镜水庭", image: prism, alt: "水面上竖立着镜面和透明玻璃结构，倒影映入浅池", note: "玻璃与镜面围出的小岛。" },
+  { id: "oculus", name: "天光水院", image: oculus, note: "天窗下，水光沿着顶棚游走。" },
+  { id: "ember", name: "赤陶庭院", image: ember, note: "沿红墙上桥，俯瞰十字形水池。" },
+  { id: "reverie", name: "梦境回廊", image: reverie, note: "穿过彩色玻璃长廊就能去屋顶泡澡。" },
+  { id: "tide", name: "潮汐浴殿", image: tide, note: "沿台阶走到蓝色马赛克池底。" },
+  { id: "aeropolis", name: "天空水城", image: aeropolis, note: "登上水渠，透过脚下的玻璃看云。" },
+  { id: "prism", name: "棱镜水庭", image: prism, note: "绕过棱镜，去找镜面里的另一座水庭。" },
+  { id: "pool", name: "泳池", image: pool, note: "阳光从方柱间的高窗斜照进浅水。" },
+  { id: "cornell", name: "康奈尔盒", image: cornell, note: "两侧墙面的反光给白色方柱染上了颜色。" },
+  { id: "backrooms", name: "后室", image: backrooms, note: "带上手电筒，找找通往下层的竖井。" },
 ];
 ---
 
-<section class="maps vp-shell" id="maps" aria-labelledby="maps-title">
-  <header class="vp-head">
-    <h2 id="maps-title">九个地方</h2>
-    <p>九张内置地图的当前版本实机预览。</p>
-  </header>
-  <ul role="list">
-    {maps.map((map) => (
-      <li id={`map-${map.id}`}>
-        <Image src={map.image} alt={map.alt} widths={[320, 512]} sizes="(min-width: 86rem) 25rem, (min-width: 40rem) 30vw, 44vw" format="webp" />
-        <h3>{map.name}</h3>
-        <p>{map.note}</p>
-      </li>
+<section class="vp-shell" id="maps" aria-labelledby="maps-title">
+  <h2 class="vp-title" id="maps-title">九个空间</h2>
+  <div class="atlas" role="radiogroup" aria-label="选择地图">
+    {maps.map(({ id, name, image, note }, index) => (
+      <div class="entry">
+        <label>
+          <input type="radio" id={`map-${id}`} name="map" checked={index === 0} />
+          <Image src={image} alt="" widths={[160,320,480]} sizes="(min-width: 92rem) 10rem, (min-width: 48rem) 11vw, 30vw" />
+          <span>{name}</span>
+        </label>
+        <figure>
+          <a href={image.src} aria-label={`查看${name}大图`}>
+            <Image src={image} alt={name} widths={[480,768,1080,1600,2048]} sizes="(min-width: 92rem) 50rem, (min-width: 48rem) 54vw, 90vw" quality={88} />
+          </a>
+          <figcaption><b>{name}</b><span>{note}</span></figcaption>
+        </figure>
+      </div>
     ))}
-  </ul>
+  </div>
 </section>
 
 <style>
-  .maps { padding-block: var(--vp-space) 0; }
-  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-  li { scroll-margin-block-start: 1.5rem; }
-  img { inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; background: #d5e7e3; }
-  h3 { margin-block-start: 0.7rem; font-size: 1.0625rem; font-weight: 700; }
-  li p { color: var(--vp-muted); font-size: 0.875rem; }
-
-  @media (max-width: 40rem) {
-    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .8rem; }
+  section { padding-block: var(--vp-space); scroll-margin-block-start: 1rem; }
+  h2 { margin-block-end: 1.7rem; }
+  .atlas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .8rem; }
+  .entry { display: contents; }
+  label { position: relative; cursor: pointer; font-size: .875rem; text-align: center; color: var(--vp-muted); }
+  input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
+  img { inline-size: 100%; background: #d6e6ed; }
+  label img { margin-block-end: .4rem; transition: opacity .25s var(--vp-ease); }
+  label:hover img { opacity: .78; }
+  label:has(:focus-visible) { outline: .15rem solid var(--vp-ink); outline-offset: .35rem; }
+  label:has(:checked) { color: var(--vp-accent); font-weight: 700; }
+  input:checked + img { outline: .16rem solid var(--vp-accent); outline-offset: .13rem; }
+  figure { display: none; grid-area: 1 / 1 / 2 / -1; }
+  .entry:has(:checked) figure { display: block; }
+  figure a { display: block; cursor: zoom-in; }
+  figcaption { display: flex; align-items: baseline; gap: 1rem; color: var(--vp-muted); margin-block: .9rem; font-size: .95rem; }
+  b { flex: none; color: var(--vp-ink); font-size: 1.15rem; }
+  @media(max-width: 47.999rem) {
+    figcaption { display: grid; gap: .15rem; margin-block-end: .35rem; }
+  }
+  @media(min-width: 48rem) {
+    .atlas { grid-template-columns: minmax(0, 4.6fr) repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto 1fr; row-gap: 1.5rem; }
+    .entry:nth-child(-n+3) label { align-self: end; }
+    .entry:nth-last-child(-n+3) label { align-self: start; }
+    figure { grid-area: 1 / 1 / 4 / 2; margin-inline-end: min(3vw, 3rem); }
+    figcaption { margin-block-end: 0; }
+  }
+  @media(min-width: 65rem) {
+    .atlas { grid-template-columns: minmax(0, 5.6fr) repeat(3, minmax(0, 1fr)); }
   }
 </style>
