@@ -1,369 +1,187 @@
 ---
+import { Image } from "astro:assets";
+import street from "../../assets/isle/street.webp";
+import harbor from "../../assets/isle/dawn.webp";
 import IsleLayout from "../../layouts/IsleLayout.astro";
-import { isleBrand, isleName } from "../../utils/isle-brand";
+import GameShot from "../../components/isle/GameShot.astro";
+import { updatedAt } from "../../utils/isle-brand";
 
-const title = isleName + " · 技术白皮书";
-const description = isleBrand.zh + "的体素渲染、多智能体模拟、行动校验、英语练习和本地存档。";
-
-const sections = [
-  { id: "architecture", title: "架构与渲染" },
-  { id: "world", title: "岛上模拟" },
-  { id: "dialogue", title: "对话与行动" },
-  { id: "learning", title: "学习日志" },
-  { id: "storage", title: "存档与恢复" },
-  { id: "network", title: "联网与语音" },
-  { id: "verification", title: "工程验证" },
-];
-
-const flow = [
-  { title: "表达", detail: "玩家选择回复、输入文本，或核对语音转写后发送。" },
-  { title: "理解", detail: "预设脚本或语言模型给出回复，模型也可提出结构化行动。" },
-  { title: "核验", detail: "引擎检查当前位置、营业状态、库存与账户，向玩家列出交易条款。" },
-  { title: "结算", detail: "确认后重新核验条款，更新世界并保存对话与学习记录。" },
+const sections = {
+  dialogue: "从点单到结算",
+  world: "居民怎样过一天",
+  learning: "表达与复练",
+  architecture: "场景、投影与光影",
+  network: "断网时的三件事",
+  storage: "存档与恢复",
+  verification: "工程验证",
+};
+const date = updatedAt.toISOString().slice(0,10);
+const checks = [
+  ["模拟审计", "用种子 7、19、42 各运行 30 个岛内日，每组 172,800 步。检查行走重叠、室内位置、现金收支与最终存档。"],
+  ["投影回归", "固定光照和机位，先读取空路面的像素，再让角色走过汐港的路沿。沿影子中心取样，检查跨越高差时的连续性，以及角色离开后是否有残影。"],
+  ["浏览器旅程", "在桌面 Chromium、手机尺寸的 Chromium 和 WebKit 中走完登岛、对话、纠错复练和备份恢复，并测试断网重开、升级失败、标签页交接与 WebGL 上下文恢复。"],
+  ["平台包", "把哔哩哔哩互动玩具和腾讯造化各自的发布包放到带路径前缀的测试站，在模拟宿主中检查资源加载、启动与存档。"],
 ];
 ---
 
-<IsleLayout {title} {description}>
-  <main id="main" class="paper" tabindex="-1">
-    <header class="masthead">
-      <p class="edition">{isleBrand.zh} <span lang="en">{isleBrand.en}</span> <span aria-hidden="true">/</span> 技术白皮书</p>
-      <h1>美丽岛的模拟、对话与学习</h1>
-      <p class="lead">美丽岛是浏览器里的单人体素生活模拟。规则引擎管理居民、时间与交易，预设脚本和可选的语言模型提供英语对话与练习反馈。</p>
-      <p class="revision"><time datetime="2026-12-11">2026 年 12 月 11 日</time></p>
+<IsleLayout paper>
+  <main id="main" tabindex="-1" class="isle-shell">
+    <header class="cover">
+      <div>
+        <p class="edition">技术白皮书 <time datetime={date}>{date.replaceAll("-", " / ")}</time></p>
+        <h1>美丽岛的运行原理</h1>
+        <p class="lead">在汐港的咖啡馆，你说了一句 <span lang="en">“Two coffees, please.”</span> 谁听懂了这句话？谁决定价格？如果连点两次确认，会扣两次钱吗？</p>
+      </div>
+      <Image src={street} alt="汐港街角，玩家走到红白遮阳篷下的 Sunrise Café 门前" widths={[440,720,1060,1440]} sizes="(min-width: 82rem) 536px, (min-width: 52rem) 41vw, 90vw" priority quality={88} />
     </header>
 
-    <div class="paper-grid">
-      <nav class="contents" aria-label="白皮书目录">
+    <div class="reading">
+      <nav aria-label="白皮书目录">
         <ol>
-          {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+          {Object.entries(sections).map(([id,title]) => <li><a href={`#${id}`}>{title}</a></li>)}
         </ol>
       </nav>
 
-      <article class="body" aria-label="白皮书正文">
-        <section id="architecture">
-          <h2>架构与渲染</h2>
-          <p>网页和哔哩哔哩互动玩具构建共用模拟引擎、Three.js 渲染器与 React 界面。入口按宿主设置存档范围、密钥保存方式与麦克风权限。引擎负责地图、居民、经济、进度和学习状态。浏览器会话层协调输入、渲染、对话和存档。</p>
-          <p>体素世界使用 WebGL 2 正交投影，二维画布叠加标记与文字。场景、标记与点击检测共用坐标投影。户外几何按块载入，换房间时释放旧场景资源。图形上下文丢失后可恢复当前会话，初始化失败时可从存档重试。</p>
-          <p>地图和岛内时钟由种子和模拟输入驱动。给定相同初始状态、时间步和已执行的行动，规则演进可复算。设备输入与联网模型输出作为外部输入进入会话。</p>
+      <article aria-label="技术白皮书正文">
+        <section id="dialogue">
+          <h2>{sections.dialogue}</h2>
+          <p>英语对话和岛上的账本由两套逻辑负责。玩家可以点选、打字，也可以先核对语音转写再发送。无论是本地规则识别出的订单，还是语言模型提出的购买请求，最终都要交给同一个模拟引擎。</p>
+          <ol class="order" aria-label="一笔咖啡订单">
+            <li><strong>识别</strong>本地解析器把常见说法映射到商品和数量。这次是咖啡，两杯。</li>
+            <li><strong>报价</strong>引擎核对地点、营业状态、库存和余额，按当前条件给出报价。</li>
+            <li><strong>确认</strong>玩家可以拒绝并继续聊天。接受后，引擎还会重新核对条款。</li>
+            <li><strong>结算</strong>条件仍然成立才扣款、交货。价格或库存变了，就重新报价或拒绝执行。</li>
+          </ol>
+          <p>在这笔订单的自动化测试中，玩家有 $50，两杯咖啡报价 $6。追问价格后，余额仍是 $50。随后对同一张确认单连续点击两次，第二次点击已失效，最终余额是 $44。</p>
         </section>
 
         <section id="world">
-          <h2>岛上模拟</h2>
-          <p>店铺按营业时间开门，居民按班次、需求、天气、住处和人际关系安排活动。他们只能从参与的事件、现场见闻和交谈获得线索。接入语言模型后，居民可以从这些记忆生成开场白或整理反思。</p>
-          <p>库存影响价格，跨日结算补货、经营和到期事项。租住、入住和选举使用同一座岛的时钟。玩家可通过工作与居住推进身份，升职、经营公司或参选，也可为好友创建角色。访客、工作许可持有者、居民与公民分别有 1、2、3、3 个邀请名额，受邀角色保存在本机单人存档。</p>
-        </section>
-
-        <section id="dialogue">
-          <h2>对话与行动</h2>
-          <p>玩家可直接用预设对话学习与推进。连接 DeepSeek 后，场景、近期对话与角色能取得的记忆会进入模型上下文。模型可评估自由表达，并引用玩家的话提出购买、赴约等行动。</p>
-          <figure class="flow">
-            <ol aria-label="从玩家表达到账本结算">
-              {flow.map(({ title, detail }) => <li><strong>{title}</strong><span>{detail}</span></li>)}
-            </ol>
-            <figcaption>如果库存、价格或其他条款在确认前变动，引擎会重新报价或拒绝执行。收据以实际结算结果为准。</figcaption>
-          </figure>
+          <h2>{sections.world}</h2>
+          <p>店员会下班，也要回家。地图由种子生成，岛上的时钟推动班次、营业、补货和租期。30 位居民根据需求、天气、住处和人际关系安排行程。每个人能回想起的，是自己参与、见到或听说过的事。</p>
+          <p>在街上，居民用 A* 算法找路。两人迎面相遇时，行走系统会在格子中心检查两侧地形、身体间距和下一步落点，尝试绕开后并回原路。绕行全程仍做碰撞检测。没有空位时就等待、让行或重新找路。</p>
+          <p>引擎负责地图、居民、经济和身份进度。浏览器会话把经过的时间、玩家输入和联网回复交给引擎。固定初始状态、时间步和外部输入，就能在没有画面的环境中重跑模拟。</p>
         </section>
 
         <section id="learning">
-          <h2>学习日志</h2>
-          <p><span lang="en">Journal</span> 记录查词、提示、纠错和实际表达，分开统计选答、有辅助的表达与独立表达。词汇、词组、语法和习语关联到具体话语，便于回看自己曾在哪种情境用过它们。</p>
-          <p>有评分的回答以自然度和情境契合度给出质量值 <var>q</var>，按 <code>−ln(q)</code> 计算损失并追踪变化。提示会影响权重，选答会计入猜测基线，连续独立用对的词项会延长复习间隔。评分无法取得时仍可保存练习记录。日志中的分数用于游戏内练习，现实对话能力需要独立评估。</p>
+          <h2>{sections.learning}</h2>
+          <p>选出合适的回答、借助提示写一句话、独立开口，提供的学习证据不同。<span lang="en">Journal</span> 分开记录这些行为，也保存查词和纠错的上下文。点 <span lang="en">Unaided</span> 可以只看最近最多 20 次无辅助、已评分的打字或口述回答。</p>
+          <p>对已评分的表达，系统把质量值 <var>q</var> 换算成差距 <code>−ln(q)</code>。质量值为 1 时差距为 0，为 0.5 时约为 0.69。差距越小，这次表达的评分越高。不同情境的难度会影响结果，口述也只评转写文本。这个指标不能用来推断发音水平。</p>
+          <p>复练会合并相同的建议，优先挑出反复出错或自己写错的句子，每次最多三句。核对答案只比较指定表达，不会再次计分，也不会把练习里的订单送到柜台。后来在对话里独立、自然地用出这句话，它就会退出复练列表。</p>
         </section>
 
-        <section id="storage">
-          <h2>存档与恢复</h2>
-          <dl class="facts">
-            <div>
-              <dt>本机档案</dt>
-              <dd>世界、设置、对话历史与学习记录保存在 IndexedDB。会话关闭时取消未完成请求并释放渲染与存档资源。</dd>
-            </div>
-            <div>
-              <dt>多标签页</dt>
-              <dd>IndexedDB 租约保护单写入者。浏览器提供 Web Locks 时，还会协同标签页之间的写入权交接。</dd>
-            </div>
-            <div>
-              <dt>导出与恢复</dt>
-              <dd>备份按行保存为 JSON。导入通过完整校验后才替换本机档案。恢复界面可下载原始资料。网页端 API 密钥需明确选择才会随备份导出。</dd>
-            </div>
-          </dl>
+        <section id="architecture">
+          <h2>{sections.architecture}</h2>
+          <p>Three.js 通过 WebGL 2 绘制正交视角的体素世界。点选地面、人物头顶的文字和三维画面共用坐标投影。React 负责对话与手账，二维画布负责地名、气泡等叠加内容。文字位置对齐设备像素，画面没有变化时可以跳过重绘。</p>
+          <figure>
+            <GameShot image={harbor} alt="俯瞰汐港，路面、台阶、木栈桥和水面分处不同高度" sizes="(min-width: 74rem) 720px, (min-width: 52rem) 63vw, 90vw" />
+            <figcaption>汐港码头。人物脚下的标记沿地形绘制，影子落在各自高度的路面、栈桥和水面上。</figcaption>
+          </figure>
+          <p>建筑和移动物体分别写入两张深度图，共用一套光源坐标。角色迈步时只需更新动态层，接收阴影的表面再结合两层深度。光源相机按阴影贴图的网格对齐，镜头平移时，静止建筑的投影不会跟着采样网格漂移。</p>
+          <p>户外几何按街区加载。主镜头可以跳过朝向背面的几何，投影和水面反射仍保留所需的面。小幅平移时复用已绘制的岸边倒影，新岸线进入、画布像素尺寸变化或图形上下文恢复时重新生成。</p>
         </section>
 
         <section id="network">
-          <h2>联网与语音</h2>
-          <p>联网对话会向 DeepSeek 发送相关场景、话语与经筛选的记忆。查词、语音和搜索使用各自所需的数据，应用统一管理请求取消、超时和响应校验。网页端密钥保存在当前设备，互动玩具构建的密钥在重载时清除。</p>
-          <p>语音录入由玩家触发，得到的转写可编辑后发送。设备语音取决于浏览器与系统能力，联网语音会发送音频或待合成文本。网吧与新闻功能可使用真实网页搜索，并附上来源供玩家核对。</p>
+          <h2>{sections.network}</h2>
+          <h3>能否重新打开游戏</h3>
+          <p>从本站进入的是腾讯造化版，游戏能否重新启动取决于平台。<span lang="en">Play offline</span> 只控制联网服务。独立网页的生产构建另有离线缓存，为入口、字体、延迟加载的模块和工作线程生成 SHA-256 校验值。Service Worker 整批缓存这些文件。新版本安装失败时，已安装的版本仍可使用。标题页会检查文件是否齐全，缺失时联网补齐。</p>
+          <h3>是否调用联网服务</h3>
+          <p>设备断网、未配置密钥、主动暂停和连接失败各有独立提示。开启 <span lang="en">Play offline</span> 会取消进行中的服务请求并保留密钥。在线对话会把相关场景、话语和筛选过的记忆发给 DeepSeek。使用在线语音时会发送录音或待朗读的文本，离线语音则依赖设备能力。</p>
+          <h3>正在聊的话题怎样继续</h3>
+          <p>本地话题会保持原来的轮次，重连后可以在新话题里使用 AI。本地规则听不懂的自由表达会保留为未评分，玩家可以换用选项。网吧的岛内指南可以查眼下哪家店开着、有没有咖啡，外部网页搜索和实时新闻仍需联网。</p>
+        </section>
+
+        <section id="storage">
+          <h2>{sections.storage}</h2>
+          <p>游戏用 IndexedDB 保存世界、对话和学习记录。独立网页版的离线缓存只保存程序。重新下载游戏文件无法找回被清除的存档。每个档案同一时间只允许一个标签页写入，数据库租约负责判定写入权，支持 Web Locks 的浏览器还会协调标签页交接。</p>
+          <p>导出文件按行存放 JSON 记录，导入前先完整校验，再替换档案。网页版默认不导出 API 密钥，需要单独勾选。哔哩哔哩互动玩具和腾讯造化构建只在当前页面的内存里使用密钥。</p>
+          <p>造化版按账号隔离本地档案。宿主提供云存储时，玩家可以主动备份和恢复进度及学习历史。云备份不含密钥。音频、中文提示和回答偏好可以单独备份。云空间不足时仍可导出存档文件。</p>
         </section>
 
         <section id="verification">
-          <h2>工程验证</h2>
-          <p><code>vp run ready</code> 执行静态检查、单元测试、模拟审计、网页构建和互动玩具类型检查。对种子 7、19、42 各运行 30 个岛内日，均未出现角色重叠、无效室内位置或现金差额，最终存档通过校验。</p>
-          <p><code>vp run test:browser</code> 在桌面 Chrome、手机尺寸 Chrome 和 WebKit 环境覆盖登岛、对话、WebGL 恢复以及存档导入与跨标签页交接。<code>vp run test:toy</code> 在模拟平台子路径下启动构建出的互动玩具 ZIP。</p>
+          <h2>{sections.verification}</h2>
+          <dl>
+            {checks.map(([label,text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
+          <p>这三组模拟均未检测到角色重叠、无效室内位置或现金差额，最终存档都通过校验。浏览器测试覆盖不同尺寸和内核，手机真机的帧率、语音能力及平台账号服务还需分别验证。</p>
         </section>
       </article>
     </div>
-    <footer class="paper-footer"><a href="/isle/">返回{isleBrand.zh}</a></footer>
   </main>
 </IsleLayout>
 
 <style>
-  .paper {
-    --paper-ink: oklch(24% 0.04 227);
-    --paper-muted: oklch(42% 0.027 222);
-    --paper-accent: oklch(38% 0.07 223);
-    --paper-rule: oklch(84% 0.02 87);
-    --paper-tint: oklch(94% 0.025 86);
-    width: min(100% - 2 * max(1rem, var(--safe-inline)), 71rem);
-    margin-inline: auto;
-    container-type: inline-size;
-    color: var(--paper-ink);
-    overflow-wrap: break-word;
+  .cover {
+    display: grid;
+    align-items: center;
+    gap: 1.65rem 4%;
+    border-block: 1px solid var(--rule);
+    padding-block: clamp(2rem,4.4vw,4rem);
   }
-
-  .paper-footer {
-    padding-block: 1.25rem;
-    font-size: 0.95rem;
-  }
-
-  a {
-    color: var(--paper-accent);
-    text-underline-offset: 0.22em;
-    text-decoration-thickness: 0.07em;
-  }
-
-  a:focus-visible {
-    outline: 0.12rem solid var(--paper-accent);
-    outline-offset: 0.2rem;
-  }
-
-  .masthead {
-    padding-block: 2rem 1.75rem;
-    border-bottom: 1px solid var(--paper-rule);
-  }
-
-  .edition,
-  .revision {
+  .cover img { width: 100%; border-radius: .4rem; }
+  .edition {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.8rem;
-    margin: 0;
-    color: var(--paper-muted);
-    font-size: 0.85rem;
-  }
-
-  h1 {
-    max-width: 18em;
-    margin: 0.45em 0 0.33em;
-    font-size: clamp(2.25rem, 7cqi, 4.5rem);
-    line-height: 1.13;
+    align-items: center;
+    gap: 1em;
+    color: var(--rust);
+    font-size: .875rem;
     font-weight: 650;
+    letter-spacing: .08em;
   }
-
-  .lead {
-    max-width: 43rem;
-    margin-block: 0 1.3rem;
-    font-size: clamp(1.04rem, 2cqi, 1.2rem);
-    line-height: 1.8;
+  time { color: var(--muted); font-weight: 450; letter-spacing: .045em; font-variant-numeric: tabular-nums; }
+  h1 { font-size: clamp(1.875rem,7.7vw,4.25rem); margin-block: .38em .33em; }
+  .lead { font-size: clamp(1rem,1.4vw,1.19rem); max-width: 31em; }
+  .reading { display:grid; align-items: start; gap: 2.4rem 6%; margin-block: clamp(1.5rem,5vw,4.5rem) var(--space); }
+  ol { padding: 0; list-style: none; }
+  nav ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0 .5rem; }
+  nav li, section { counter-increment: chapter; }
+  nav ol, article { counter-reset: chapter; }
+  nav a { display:flex; align-items:center; min-height: 44px; gap: .7em; text-decoration:none; color:var(--muted); font-size: .913rem; }
+  nav a:hover { color: var(--rust); text-decoration: underline; }
+  section:target h2 { color: var(--sea); }
+  nav a::before, h2::before { content: counter(chapter, decimal-leading-zero); color:var(--rust); font-family: Georgia,serif; font-style: italic; font-weight: 400; }
+  h2::before { margin-right: .55em; font-size:.88em; }
+  article { max-width: 43rem; font-size:clamp(1rem,1.25vw,1.09rem); line-height: 1.95; }
+  section + section { border-top: 1px solid var(--rule); margin-top: 2.6rem; padding-top: 2.6rem; }
+  h2 { font-size:clamp(1.4rem,2.35vw,2rem); }
+  h3, dt { font-weight: 650; color: var(--sea); font-size: 1.05em; }
+  h3 { margin-top: 1.4rem; }
+  article p { margin-top: 1em; color: var(--ink); }
+  h3 + p { margin-top: .3em; }
+  code { font-size: .94em; }
+  figure { margin-block:1.45rem; }
+  figcaption { margin-top: .6em; font-size: .86em; line-height: 1.65; }
+  .order { background: var(--tide); border-radius: .4rem; padding: clamp(1rem,2.4vw,1.65rem); }
+  .order,dl { margin-top: 1.5rem; display:grid; gap: .75rem; }
+  .order li { display: grid; grid-template-columns: 3em 1fr; font-size: .95em; }
+  .order strong { color:var(--sea); }
+  dl > div { display:grid; gap:.1rem; }
+  @media(min-width:52rem) {
+    .cover { grid-template-columns: 1.1fr 1fr; }
+    h1 { font-size: clamp(2rem,4.2vw,3.95rem); }
+    .reading { grid-template-columns: 21% 1fr; }
+    nav { position:sticky; top: 1.4rem; }
+    nav ol { grid-template-columns: 1fr; }
+    nav a { font-size:1rem; }
+    dl > div { grid-template-columns: 7rem 1fr; }
   }
-
-  .paper-grid {
-    display: grid;
-    gap: 1.8rem;
-    align-items: start;
-    margin-top: 1.4rem;
+  @media(max-width:32rem) {
+    nav ol { grid-template-columns: repeat(2,1fr); }
+    nav a { font-size:.85rem; gap:.45em; }
   }
-
-  .contents ol {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-    gap: 0.42rem 1rem;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
-  .contents a {
-    font-size: 0.9rem;
-  }
-
-  .body {
-    min-width: 0;
-    max-width: 47rem;
-    line-height: 1.85;
-  }
-
-  section {
-    scroll-margin-top: 1.5rem;
-    margin-bottom: 2.45rem;
-  }
-
-  h2 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.38rem, 3cqi, 1.75rem);
-    line-height: 1.32;
-  }
-
-  section > p {
-    margin: 0 0 0.8rem;
-  }
-
-  code {
-    color: var(--paper-accent);
-    font-size: 0.89em;
-    overflow-wrap: anywhere;
-  }
-
-  .flow {
-    margin: 1.1rem 0 1rem;
-    font-size: 0.9em;
-  }
-
-  .flow ol {
-    display: grid;
-    gap: 0.6rem;
-    margin: 0;
-    padding-left: 1.75rem;
-  }
-
-  .flow li {
-    padding: 0.5rem 0.75rem;
-    border-left: 1px solid var(--paper-rule);
-    background: var(--paper-tint);
-  }
-
-  .flow li strong,
-  .flow li span {
-    display: block;
-  }
-
-  figcaption {
-    margin: 0.5rem 0 0;
-    color: var(--paper-muted);
-    font-size: 0.9em;
-  }
-
-  .facts {
-    display: grid;
-    gap: 0.2rem;
-    margin: 1rem 0;
-  }
-
-  .facts div {
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--paper-rule);
-  }
-
-  .facts dt {
-    font-weight: 650;
-  }
-
-  .facts dd {
-    margin: 0.12rem 0 0;
-  }
-
-  .paper-footer {
-    border-top: 1px solid var(--paper-rule);
-  }
-
-  @media (min-width: 52rem) {
-    .paper-grid {
-      grid-template-columns: minmax(9rem, 0.6fr) minmax(0, 2.7fr);
-      gap: 2.5rem;
-    }
-
-    .contents {
-      position: sticky;
-      top: 1.5rem;
-    }
-
-    .contents ol {
-      grid-template-columns: 1fr;
-    }
-
-    .flow ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1.75rem;
-    }
-
-    .facts div {
-      display: grid;
-      grid-template-columns: 7rem minmax(0, 1fr);
-      gap: 1rem;
-    }
-  }
-
-  @page {
-    size: A4;
-    margin: 15mm;
-  }
-
+  @page { size: A4; margin: 16mm; }
   @media print {
-    .paper {
-      --paper-ink: black;
-      --paper-muted: oklch(32% 0 0);
-      --paper-accent: black;
-      width: 100%;
-      font-size: 10.5pt;
-    }
-
-    .paper-footer {
-      display: none;
-    }
-
-    .masthead {
-      padding-top: 0;
-    }
-
-    h1 {
-      font-size: 31pt;
-    }
-
-    .lead {
-      font-size: 12pt;
-    }
-
-    .paper-grid {
-      display: block;
-    }
-
-    .contents {
-      position: static;
-      margin-bottom: 1.1rem;
-    }
-
-    .contents ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .body {
-      max-width: none;
-      line-height: 1.62;
-    }
-
-    section {
-      margin-bottom: 1.45rem;
-    }
-
-    #verification {
-      break-before: page;
-    }
-
-    h2,
-    h3 {
-      break-after: avoid;
-    }
-
-    .flow,
-    .facts div {
-      break-inside: avoid;
-    }
-
-    p {
-      orphans: 3;
-      widows: 3;
-    }
-
-    .flow li {
-      background: transparent;
-    }
+    main.isle-shell { width:100%; }
+    nav,.cover img { display:none; }
+    .cover, .reading { display:block; margin:0; padding:0; border:none; }
+    h1 { font-size:24pt; }
+    .lead { font-size:11pt; }
+    article { max-width:none; font-size:10.5pt; line-height:1.6; }
+    section,section + section { border:none; margin:1.25rem 0 0; padding:0; }
+    h2 { font-size:16pt; }
+    p { orphans:3; widows:3; }
+    h2,h3 { break-after:avoid; }
+    figure,.order,dl>div { break-inside:avoid; }
+    figure { width:75%; margin-inline:auto; }
+    .order { padding:0; }
   }
 </style>

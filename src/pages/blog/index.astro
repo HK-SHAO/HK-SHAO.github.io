@@ -8,8 +8,12 @@ const posts = await getPosts();
 ---
 
 <BaseLayout title="文章" description="烧风的文章">
-  <div class="page-shell"><PageIntro eyebrow="Writing" title="文章" /></div>
-  <section class="section page-shell" aria-label="文章列表">
+  <div class="page-shell listing">
+    <PageIntro title="文章" />
     <PostList items={posts} />
-  </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .listing { padding-block-end: var(--space-section); }
+</style>

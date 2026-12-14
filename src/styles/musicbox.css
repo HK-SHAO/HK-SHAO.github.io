@@ -18,6 +18,9 @@
   --mb-paper-line: #cdbcaa;
   --mb-serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif;
   --mb-sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --landing-rule: var(--mb-line);
+  --landing-muted: var(--mb-quiet);
+  --landing-accent: var(--mb-gold);
   --mb-gutter: clamp(1.25rem, 5.4vw, 5.25rem);
   --mb-spacing: clamp(3.25rem, 8vw, 7.5rem);
   margin: 0;
@@ -78,12 +81,6 @@
   background: var(--mb-bg);
 }
 
-.mb-header {
-  padding-block-start: var(--safe-top);
-  border-bottom: 1px solid var(--mb-line);
-}
-
-.mb-nav,
 .mb-footer-inner {
   display: flex;
   align-items: center;
@@ -92,20 +89,7 @@
   gap: 0 0.7rem;
 }
 
-.mb-nav {
-  min-height: clamp(4.25rem, 8vw, 5.2rem);
-  padding-block: 0.4rem;
-}
-
-.mb-nav nav {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: clamp(0.85rem, 3.1vw, 2.75rem);
-  color: var(--mb-quiet);
-  font-size: 0.875rem;
-}
-
-.mb-nav a,
+.mb-brand,
 .mb-footer a {
   display: inline-flex;
   min-height: 2.75rem;
@@ -113,8 +97,7 @@
   text-decoration: none;
 }
 
-.mb-nav a:hover,
-.mb-nav nav [aria-current="page"],
+.mb-brand:hover,
 .mb-footer a:hover {
   color: var(--mb-gold);
   text-decoration: underline;
@@ -464,7 +447,8 @@
 
 .mb-notes-hero h1 {
   margin-block: 0.5rem 0.85rem;
-  font-size: clamp(2.6rem, 6.6vw, 5.55rem);
+  font-size: clamp(2.6rem, 5.15vw, 4.4rem);
+  text-wrap: balance;
 }
 
 .mb-notes-hero figcaption {

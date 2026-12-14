@@ -14,7 +14,7 @@
   --surface: light-dark(rgba(255, 252, 245, 0.66), rgba(38, 33, 27, 0.72));
   --surface-solid: light-dark(#fffaf0, #221e19);
   --ink: light-dark(#3d3427, #f5ead7);
-  --muted: light-dark(#8a7d68, #b4a690);
+  --muted: light-dark(#70614e, #b4a690);
   --line: light-dark(rgba(61, 52, 39, 0.13), rgba(245, 234, 215, 0.13));
   --line-strong: light-dark(rgba(61, 52, 39, 0.3), rgba(245, 234, 215, 0.3));
   --accent: light-dark(#76543a, #e3b985);

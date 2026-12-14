@@ -1,8 +1,9 @@
 ---
 title: 美丽岛 Meri Isle
-description: 坐渡轮登上体素小岛。用英语交朋友、找工作，从汐港访客到岛上公民。
-updatedAt: 2026-12-11
+description: 一款用英语生活的体素模拟游戏。在汐港认识 30 位岛民，试着点单、找工作，聊完再练一遍没说顺的话。
+updatedAt: 2026-12-14
 tags: [Work, Game, Language Learning]
+website: https://zaohua.qq.com/app/share.html?game_id=01a26a7a-d53b-7d40-9372-4f9cdb23dc85
 ---
 
-在小镇用英语问路、点单和生活。可以选答、打字或开口说，学习日志会记下查词、纠错和你自己用过的表达。[了解美丽岛](/isle/)
+[在汐港过一天](/isle/) · [技术白皮书](/isle/whitepaper/)

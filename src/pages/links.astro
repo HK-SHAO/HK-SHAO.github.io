@@ -14,7 +14,7 @@ const me = {
 
 <BaseLayout title="友链" description="烧风的友链">
   <article class="page-shell links-page">
-    <PageIntro eyebrow="Links" title="友链" />
+    <PageIntro title="友链" />
     <FriendList items={friends} />
     <section class="links-group" aria-labelledby="rings-title">
       <h2 id="rings-title">链接</h2>
@@ -32,7 +32,6 @@ const me = {
 
 <style>
   .links-page { padding-bottom: 4rem; }
-  .links-page :global(.page-intro) { margin-bottom: 2rem; }
   .links-group, .links-exchange { margin-top: 3rem; }
   h2 { margin-bottom: 1rem; font-size: var(--text-heading); font-weight: 600; letter-spacing: -0.02em; }
   pre { overflow-x: auto; padding: var(--space-inset); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; }

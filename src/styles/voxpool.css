@@ -11,7 +11,9 @@
   --vp-serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
   --vp-gutter: clamp(1rem, 4.5vw, 4rem);
   --vp-space: clamp(4rem, 9vw, 8rem);
-  --vp-header-height: calc(4.25rem + var(--safe-top));
+  --landing-rule: var(--vp-line);
+  --landing-muted: var(--vp-muted);
+  --landing-accent: var(--vp-accent);
   background: var(--vp-paper);
   color: var(--vp-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -64,7 +66,6 @@ input {
   margin-inline: auto;
 }
 
-.vp-header,
 .vp-footer {
   display: flex;
   align-items: center;
@@ -75,25 +76,17 @@ input {
   font-size: 0.875rem;
 }
 
-.vp-header {
-  min-block-size: var(--vp-header-height);
-  padding-block-start: var(--safe-top);
-  border-block-end: 1px solid var(--vp-line);
-}
 .vp-footer {
   border-block-start: 1px solid var(--vp-line);
   color: var(--vp-muted);
   padding-block: 0.65rem max(0.65rem, var(--safe-bottom));
 }
 
-.vp-brand,
-.vp-header nav,
-.vp-header nav a {
+.vp-brand {
   display: flex;
   align-items: center;
-}
-
-.vp-brand {
+  min-block-size: 44px;
+  text-decoration: none;
   gap: 0.35rem;
   font-weight: 700;
   white-space: nowrap;
@@ -109,46 +102,8 @@ input {
   block-size: 0.875rem;
 }
 
-.vp-header nav {
-  gap: clamp(0.7rem, 3vw, 1.65rem);
-}
-.vp-header a {
-  min-block-size: 2.75rem;
-  text-decoration: none;
-}
-.vp-header nav a {
-  gap: 0.3em;
-}
-.vp-header nav a[aria-current],
-.vp-header nav a:hover {
-  text-decoration: underline;
-}
-.vp-header-open {
-  color: var(--vp-accent);
-  font-weight: 700;
-}
-
 .skip-link {
   background: var(--vp-paper);
-}
-
-@media (max-width: 24rem) {
-  .vp-header,
-  .vp-header nav {
-    column-gap: 0.5rem;
-  }
-
-  .vp-brand {
-    gap: 0.25rem;
-  }
-
-  .vp-brand-symbol {
-    block-size: 1.125rem;
-  }
-
-  .vp-brand-wordmark {
-    block-size: 0.65rem;
-  }
 }
 
 .vp-head {

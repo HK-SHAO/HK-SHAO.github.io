@@ -1,23 +1,27 @@
 ---
 import { getImage } from "astro:assets";
-import harbor from "../assets/isle/arrival.webp";
+import wordmark from "../../design/meri-isle-poster/title-en.svg";
+import lighthouse from "../../design/meri-isle-poster/lighthouse.svg";
+import landing from "../assets/isle/landing.webp";
+import harbor from "../assets/isle/dawn.webp";
 import favicon from "../assets/isle/favicon.png";
-import LandingNav from "../components/LandingNav.astro";
 import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
-import { isleBrand, isleName } from "../utils/isle-brand";
+import { isleName, isleDescription, islePlayUrl, updatedAt } from "../utils/isle-brand";
+import { isle } from "../utils/work-routes";
 import "../styles/isle.css";
 
 interface Props {
-  title: string;
-  description: string;
+  paper?: boolean;
 }
 
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/", site.url);
-const paper = canonical.pathname === "/isle/whitepaper/";
-const social = await getImage({ src: harbor, width: 1200, height: 630, fit: "cover", position: "north", format: "webp" });
-const socialUrl = new URL(social.src, site.url);
+const { paper = false } = Astro.props;
+const title = isleName + (paper ? " · 技术白皮书" : " · 用英语，在岛上过日子");
+const description = paper
+  ? "从一句英文点单看美丽岛如何模拟居民、核对报价、记录练习，并在浏览器中渲染体素世界、保存进度和支持离线游玩。"
+  : isleDescription;
+const canonical = new URL(paper ? isle.paper : isle.home, site.url);
+const social = await getImage({ src: paper ? harbor : landing, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 90 });
 ---
 
 <!doctype html>
@@ -25,46 +29,45 @@ const socialUrl = new URL(social.src, site.url);
   <head>
     <meta charset="utf-8" />
     <WebAppHead />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
-    <meta name="theme-color" content="#fbf4e6" />
+    <meta name="theme-color" content="oklch(98% 0.018 86)" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={favicon.src} type="image/png" />
     <meta property="og:type" content={paper ? "article" : "website"} />
+    {paper && <meta property="article:modified_time" content={updatedAt.toISOString()} />}
     <meta property="og:site_name" content={isleName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:image" content={socialUrl} />
+    <meta property="og:image" content={new URL(social.src, site.url)} />
     <meta property="og:image:width" content={social.attributes.width} />
     <meta property="og:image:height" content={social.attributes.height} />
-    <meta property="og:image:alt" content="美丽岛的港口、街坊和灯塔" />
+    <meta property="og:image:alt" content={paper ? "从上空看清晨的汐港与码头" : "初到汐港，在木栈桥上遇见 Mei"} />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>{title}</title>
   </head>
   <body class="isle">
     <a class="skip-link" href="#main">跳到正文</a>
-    <header class="isle-header">
-      <div class="isle-shell isle-header-inner">
-        <a class="isle-brand" href="/isle/" aria-label={isleName + " 首页"}>
-          <img src={favicon.src} alt="" width="32" height="32" />
-          <span>{isleBrand.zh} <span lang="en">{isleBrand.en}</span></span>
+    <header class="mast">
+      <div class="isle-shell">
+        <a class="brand" href={isle.home} aria-label={isleName + " 首页"}>
+          <img src={lighthouse.src} alt="" width="32" height="38" />
+          <img src={wordmark.src} alt="Meri Isle" lang="en" width="126" height="21" />
         </a>
-        <LandingNav label={isleName}>
-          <a class="isle-nav-life" href="/isle/#life">岛上生活</a>
-          <a href="/isle/whitepaper/" aria-current={paper ? "page" : undefined}>技术白皮书</a>
-        </LandingNav>
+        <nav aria-label="美丽岛">
+          <a href={isle.home + "#life"}>岛上生活</a>
+          <a href={isle.home + "#guide"}>游玩指南</a>
+          {paper ? <a class="play-link" href={islePlayUrl}>在造化打开 <span aria-hidden="true">↗</span></a> : <a href={isle.paper}>技术白皮书</a>}
+        </nav>
       </div>
     </header>
     <slot />
-    <footer class="isle-footer">
-      <div class="isle-shell isle-footer-inner">
-        <a class="isle-brand" href="/isle/">
-          <img src={favicon.src} alt="" width="28" height="28" />
-          <span>{isleBrand.zh} <span lang="en">{isleBrand.en}</span></span>
-        </a>
-        <a href="/">烧风的个人站</a>
+    <footer class="colophon">
+      <div class="isle-shell">
+        <a href="/">烧风 <span lang="en">shao.fun</span></a>
+        {paper ? <a href={isle.home}>返回美丽岛</a> : <a href={isle.paper}>技术白皮书</a>}
       </div>
     </footer>
   </body>

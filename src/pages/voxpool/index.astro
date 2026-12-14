@@ -177,7 +177,7 @@ const elsewhere = [
   .primary { padding-inline: 1.25rem; background: var(--vp-ink); color: var(--vp-paper); text-decoration: none; }
   .primary:hover { background: var(--vp-accent); color: white; }
 
-  .hero { position: relative; display: grid; min-block-size: min(calc(100svh - var(--vp-header-height)), 52rem); color: #f6f5ef; }
+  .hero { position: relative; display: grid; min-block-size: clamp(27rem, 78svh, 52rem); color: #f6f5ef; }
   .hero > img { position: absolute; inset: 0; block-size: 100%; object-fit: cover; object-position: 50% 60%; background: #9fb9b6; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(9 31 27 / 0.85), rgb(9 31 27 / 0.4) 42%, rgb(9 31 27 / 0) 72%); }
   .hero-copy { position: relative; z-index: 1; display: grid; align-content: end; justify-items: start; gap: 1rem; padding-block: 4rem clamp(2.5rem, 6vw, 4.5rem); }
@@ -255,6 +255,5 @@ const elsewhere = [
 
   @media (max-width: 40rem) {
     .mode-grid, .details dl { grid-template-columns: minmax(0, 1fr); }
-    .hero { min-block-size: min(calc(100svh - var(--vp-header-height)), 40rem); }
   }
 </style>

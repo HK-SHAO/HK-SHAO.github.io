@@ -3,13 +3,14 @@ import type { CollectionEntry } from "astro:content";
 import ProjectCard from "./ProjectCard.astro";
 
 interface Props {
+  heading?: "h2" | "h3";
   items: CollectionEntry<"entries">[];
 }
 
-const { items } = Astro.props;
+const { items, heading = "h3" } = Astro.props;
 ---
 
-<div class="project-list">{items.map((project) => <ProjectCard project={project} />)}</div>
+<div class="project-list">{items.map((project) => <ProjectCard project={project} heading={heading} />)}</div>
 
 <style>
   .project-list { border-top: 1px solid var(--line); }

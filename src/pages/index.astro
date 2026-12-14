@@ -31,7 +31,7 @@ const personSchema = {
       <h1>{profile.name}</h1>
       <p class="hero-summary">{profile.summary}</p>
       <div class="hero-links">
-        <Button href="/works/">Works</Button>
+        <Button href="/works/">作品</Button>
         <Button href={site.profiles.github} variant="quiet" external><Icon name="github" />GitHub</Button>
       </div>
     </div>
@@ -44,11 +44,11 @@ const personSchema = {
 </BaseLayout>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1fr; gap: 0; text-align: center; align-content: center; min-height: calc(100svh - var(--header-h)); }
+  .hero { display: grid; grid-template-columns: 1fr; gap: 0.75rem; text-align: center; align-content: center; padding-block: clamp(2.5rem, 8vw, 6rem); min-block-size: min(64svh, 35rem); }
   .hero-copy { order: 2; }
   .hero-avatar { order: 1; justify-self: center; width: 9rem; filter: var(--filter-avatar); }
   h1 { margin-bottom: 1rem; font-size: var(--text-display); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
-  .hero-summary { max-width: 28rem; margin-inline: auto; margin-bottom: 2rem; color: var(--muted); font-size: clamp(1.0625rem, 4.5vw, 1.25rem); letter-spacing: 0.04em; }
+  .hero-summary { max-width: 28rem; margin-inline: auto; margin-bottom: 2rem; color: var(--muted); font-size: clamp(1.0625rem, 4.5vw, 1.25rem); text-wrap: balance; }
   .hero-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; }
   @media (min-width: 40.0625rem) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); align-items: center; gap: clamp(2rem, 7vw, 6rem); text-align: start; }

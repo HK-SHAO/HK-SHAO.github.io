@@ -22,3 +22,10 @@ test("unlisted 路径带正确前缀", () => {
   expect(paths).toContain("/blog/static-blog-architecture/");
   expect(paths).not.toContain("/works/static-blog-architecture/");
 });
+
+test("美丽岛两页的 sitemap 日期跟随作品条目", () => {
+  const date = lastmodFor("https://shao.fun/works/meri-isle/");
+  expect(date).toBeInstanceOf(Date);
+  expect(lastmodFor("https://shao.fun/isle/")).toEqual(date);
+  expect(lastmodFor("https://shao.fun/isle/whitepaper/")).toEqual(date);
+});

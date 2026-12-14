@@ -1,0 +1,79 @@
+---
+interface Props {
+  label: string;
+  shell: string;
+}
+
+const { label, shell } = Astro.props;
+---
+
+<header class="landing-header">
+  <div class:list={["header-inner", shell]}>
+    <slot name="brand" />
+    <nav aria-label={label}>
+      <slot />
+      <a class="site-home" href="/" aria-label="shao.fun 首页">shao.fun</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .landing-header {
+    padding-block-start: var(--safe-top);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    min-block-size: 4.25rem;
+    padding-block: 0.375rem;
+    border-block-end: 1px solid var(--landing-rule);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 clamp(0.85rem, 3vw, 1.65rem);
+    color: var(--landing-muted);
+    font-size: 0.875rem;
+  }
+
+  nav :global(a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-block-size: 44px;
+    text-decoration: none;
+    text-underline-offset: 0.28em;
+    white-space: nowrap;
+  }
+
+  nav :global(a[aria-current="page"]),
+  nav :global(a:hover) {
+    color: var(--landing-accent);
+    text-decoration: underline;
+  }
+
+  nav :global(a[data-primary]) {
+    color: var(--landing-accent);
+    font-weight: 650;
+  }
+
+  .site-home {
+    color: inherit;
+  }
+
+  @media (max-width: 36rem) {
+    nav {
+      inline-size: 100%;
+    }
+
+    .site-home {
+      margin-inline-start: auto;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
-export const isleBrand = {
-  zh: "美丽岛",
-  en: "Meri Isle",
-} as const;
+import { getEntry } from "astro:content";
+import { isle } from "./work-routes";
 
-export const isleName = `${isleBrand.zh} ${isleBrand.en}`;
-export const islePlayUrl = "https://isle.shao.fun/";
+const project = await getEntry("entries", isle.id);
+if (!project?.data.updatedAt || !project.data.website) throw new Error("美丽岛条目缺少更新日期或游戏地址");
+
+export const { title: isleName, description: isleDescription, website: islePlayUrl, updatedAt } = project.data;

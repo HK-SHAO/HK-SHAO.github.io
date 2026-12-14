@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: readonly string[];
+  label?: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<ul class="tag-list" aria-label={label}>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.15rem 0.75rem; padding: 0; margin: 0; list-style: none; }
+  li { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
+</style>
