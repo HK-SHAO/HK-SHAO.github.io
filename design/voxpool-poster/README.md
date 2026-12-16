@@ -20,7 +20,7 @@ vp node design/voxpool-poster/web.mjs
 
 ## 重新拍摄
 
-使用 VOXPOOL 源码 `c8e738cf` 和支持 WebGPU 的 Chrome。在博客仓库根目录执行以下命令，将渲染脚本、机位和场景放入 VOXPOOL 的本地测试目录。
+使用 VOXPOOL 源码 `dbe2070d` 和支持 WebGPU 的 Chrome。在博客仓库根目录执行以下命令，将渲染脚本、机位和场景放入 VOXPOOL 的本地测试目录。
 
 ```sh
 renderer=/path/to/raygame

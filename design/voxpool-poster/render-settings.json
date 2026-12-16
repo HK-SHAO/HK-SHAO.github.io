@@ -1,7 +1,7 @@
 {
   "width": 3600,
   "height": 4800,
-  "samples": 48,
+  "samples": 64,
   "exposure": -0.5,
   "animation": 66,
   "vfov": 72,

@@ -13,6 +13,7 @@ async function capture() {
     {},
     {
       manual: true,
+      hdr: false,
       scene: { world: { ...scene, playMode: "creative" } },
     },
   );
@@ -36,9 +37,9 @@ async function capture() {
     lensWater: 0,
   });
   renderer.patchClock({ time: scene.sky.time, animation, seed: 0, frozen: true });
-  await renderer.beginFrames({ width, height, hdr: false });
-  await renderer.renderFrame({ time: animation, delta: 0, samples, camera });
-  const frame = await renderer.readFrame();
+  await renderer.output.begin({ width, height, hdr: false });
+  await renderer.output.render({ time: animation, delta: 0, samples, camera });
+  const frame = await renderer.output.read();
   if (!(frame.data instanceof Uint8ClampedArray) || frame.width !== width || frame.height !== height)
     throw new Error("Expected native SDR frame");
   const output = document.createElement("canvas");

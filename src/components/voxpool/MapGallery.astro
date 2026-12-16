@@ -6,13 +6,19 @@ import cornell from "../../assets/voxpool/maps/cornell.webp";
 import oculus from "../../assets/voxpool/maps/oculus.webp";
 import tide from "../../assets/voxpool/maps/tide.webp";
 import ember from "../../assets/voxpool/maps/ember.webp";
+import sunbreak from "../../assets/voxpool/maps/sunbreak.webp";
+import cascade from "../../assets/voxpool/maps/cascade.webp";
+import abyss from "../../assets/voxpool/maps/abyss.webp";
 import aeropolis from "../../assets/voxpool/maps/aeropolis.webp";
 import reverie from "../../assets/voxpool/maps/reverie.webp";
 import prism from "../../assets/voxpool/maps/prism.webp";
 
 const maps = [
   { id: "oculus", name: "天光水院", image: oculus, note: "天窗下，水光沿着顶棚游走。" },
-  { id: "ember", name: "赤陶庭院", image: ember, note: "沿红墙上桥，俯瞰十字形水池。" },
+  { id: "sunbreak", name: "日隙", image: sunbreak, note: "贴近水面，看太阳从拱门外的云海升起。" },
+  { id: "cascade", name: "悬潮", image: cascade, note: "绕塔而上，在云端的泳池里看银河。" },
+  { id: "abyss", name: "湛渊", image: abyss, note: "潜入深池，看跳台的轮廓随水波晃动。" },
+  { id: "ember", name: "赤陶庭院", image: ember, note: "沿红墙登上拱桥，俯瞰长池。" },
   { id: "reverie", name: "梦境回廊", image: reverie, note: "穿过彩色玻璃长廊就能去屋顶泡澡。" },
   { id: "tide", name: "潮汐浴殿", image: tide, note: "沿台阶走到蓝色马赛克池底。" },
   { id: "aeropolis", name: "天空水城", image: aeropolis, note: "登上水渠，透过脚下的玻璃看云。" },
@@ -24,13 +30,13 @@ const maps = [
 ---
 
 <section class="vp-shell" id="maps" aria-labelledby="maps-title">
-  <h2 class="vp-title" id="maps-title">九个空间</h2>
+  <h2 class="vp-title" id="maps-title">十二个空间</h2>
   <div class="atlas" role="radiogroup" aria-label="选择地图">
     {maps.map(({ id, name, image, note }, index) => (
       <div class="entry">
         <label>
           <input type="radio" id={`map-${id}`} name="map" checked={index === 0} />
-          <Image src={image} alt="" widths={[160,320,480]} sizes="(min-width: 92rem) 10rem, (min-width: 48rem) 11vw, 30vw" />
+          <Image src={image} alt="" widths={[160,320,480]} quality={86} sizes="(min-width: 92rem) 10rem, (min-width: 48rem) 10vw, 21vw" />
           <span>{name}</span>
         </label>
         <figure>
@@ -47,7 +53,7 @@ const maps = [
 <style>
   section { padding-block: var(--vp-space); scroll-margin-block-start: 1rem; }
   h2 { margin-block-end: 1.7rem; }
-  .atlas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .8rem; }
+  .atlas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem .8rem; }
   .entry { display: contents; }
   label { position: relative; cursor: pointer; font-size: .875rem; text-align: center; color: var(--vp-muted); }
   input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
@@ -66,13 +72,10 @@ const maps = [
     figcaption { display: grid; gap: .15rem; margin-block-end: .35rem; }
   }
   @media(min-width: 48rem) {
-    .atlas { grid-template-columns: minmax(0, 4.6fr) repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto 1fr; row-gap: 1.5rem; }
+    .atlas { grid-template-columns: minmax(0, 5.6fr) repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; }
     .entry:nth-child(-n+3) label { align-self: end; }
     .entry:nth-last-child(-n+3) label { align-self: start; }
-    figure { grid-area: 1 / 1 / 4 / 2; margin-inline-end: min(3vw, 3rem); }
+    figure { grid-area: 1 / 1 / -1 / 2; align-self: center; margin-inline-end: min(3vw, 3rem); }
     figcaption { margin-block-end: 0; }
-  }
-  @media(min-width: 65rem) {
-    .atlas { grid-template-columns: minmax(0, 5.6fr) repeat(3, minmax(0, 1fr)); }
   }
 </style>

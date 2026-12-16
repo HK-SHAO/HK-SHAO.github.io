@@ -11,7 +11,7 @@ import poster from "../../assets/voxpool/poster.webp";
 import { voxpoolName } from "../../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../../utils/voxpool-links";
 
-const portrait = await getImage({ src: mobile, widths: [480, 768, 1120], quality: 88 });
+const portrait = await getImage({ src: mobile, widths: [480, 768, 1120, 1440], quality: 88 });
 const contacts = [
   ["B 站主页", links.creator],
   ["爱发电", links.support],
@@ -19,11 +19,11 @@ const contacts = [
 ];
 ---
 
-<VoxpoolLayout title={voxpoolName} description="体素池核是浏览器里的体素创作工具。从九张内置地图出发，搭建自己的空间，调整日照，拍下水面和建筑的倒影。">
+<VoxpoolLayout title={voxpoolName} description="体素池核是浏览器里的体素创作工具。从十二张内置地图出发，搭建自己的空间，调整日照，拍下水面和建筑的倒影。">
   <section class="hero" aria-labelledby="hero-title">
     <picture>
       <source media="(max-width: 48rem)" srcset={portrait.srcSet.attribute} sizes="100vw" />
-      <Image src={hero} alt="红黄玻璃弹珠悬在水下，映着池壁的蓝色瓷砖" widths={[960,1440,1920,2560]} sizes="100vw" quality={90} loading="eager" fetchpriority="high" />
+      <Image src={hero} alt="红黄玻璃弹珠悬在水下，映着池壁的蓝色瓷砖" widths={[960,1440,1920,2560,3840]} sizes="100vw" quality={90} loading="eager" fetchpriority="high" />
     </picture>
     <div class="vp-shell">
       <div class="intro">
@@ -72,7 +72,7 @@ const contacts = [
       <p class="vp-label">海报作品</p>
       <h2 class="vp-title">入水</h2>
       <p>108 颗空心金属球从楼梯上滚下来，落水后又浮出水面。把镜头降到贴近水面的位置，就能在同一颗球上看见天窗和池底。</p>
-      <p>VOXPOOL 以 3600 × 4800 的分辨率渲染这张照片，每个像素采样 48 次。</p>
+      <p>VOXPOOL 以 3600 × 4800 的分辨率渲染这张照片，每个像素采样 64 次。</p>
       <div class="actions">
         <a href={poster.src} download="VOXPOOL.webp">保存海报 ↓</a>
         <a href={links.video + "?t=69"}>看金属球入水 <span aria-hidden="true">↗</span></a>
