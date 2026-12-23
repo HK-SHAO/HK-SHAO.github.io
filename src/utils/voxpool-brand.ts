@@ -1,6 +1,7 @@
-export const voxpoolBrand = {
-  zh: "体素池核",
-  en: "VOXPOOL",
-} as const;
+import { getEntry } from "astro:content";
+import { voxpool } from "./work-routes";
 
-export const voxpoolName = `${voxpoolBrand.zh} ${voxpoolBrand.en}`;
+const project = await getEntry("entries", voxpool.id);
+if (!project?.data.website) throw new Error("体素池核条目缺少网页版地址");
+
+export const { title: voxpoolName, description: voxpoolDescription, website: voxpoolWeb } = project.data;

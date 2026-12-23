@@ -23,7 +23,7 @@ from press import color_separator, embed_output_intent, load_profile, numbers, r
 WIDTH, HEIGHT, BLEED = (mm * 72 / 25.4 for mm in (306, 456, 3))
 BOX = (0, 0, WIDTH, HEIGHT)
 TRIM = (BLEED, BLEED, WIDTH - BLEED, HEIGHT - BLEED)
-LINK = "https://shao.fun/voxpool/"
+LINK = "https://voxpool.shao.fun/"
 SCENE_JPEG_QUALITY = 94
 CMYK_JPEG_DECODE = (1, 0) * 4
 NAME = NameObject
@@ -87,7 +87,7 @@ def page_link(page):
     require(len(links) == 1, "Expected one link annotation.")
     link = links[0]
     require(link["/Subtype"] == "/Link" and link["/A"]["/S"] == "/URI" and link["/A"]["/URI"] == LINK,
-            "The poster link must point to the Voxpool page.")
+            "The poster link must open the VOXPOOL web editor.")
     return link
 
 
@@ -143,7 +143,7 @@ def verify(path, profile):
     require(BLEED < x1 < x2 < WIDTH - BLEED and BLEED < y1 < y2 < HEIGHT - BLEED,
             "The link lies outside the trim area.")
     copy = "".join(page.extract_text().split())
-    require(copy == "shao.fun/voxpool", "Unexpected poster copy or reading order.")
+    require(copy == "voxpool.shao.fun", "Unexpected poster copy or reading order.")
 
 
 def finalize(overlay, scene, destination, profile):

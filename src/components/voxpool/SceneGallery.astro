@@ -15,7 +15,7 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
 
 <section class="vp-shell" id="objects" aria-labelledby="objects-title">
   <header>
-    <h2 class="vp-title" id="objects-title">池边的八种物品</h2>
+    <h2 class="vp-title" id="objects-title">浮与沉</h2>
     <p>把两颗球一起放进水里。空心金属球浮在水面，玻璃弹珠沉到池底。</p>
   </header>
   <a href={objects.src} aria-label="查看池边物品大图">
@@ -44,11 +44,11 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
   <div class="vp-shell">
     <header>
       <h2 class="vp-title" id="backrooms-title">探入后室</h2>
-      <p>选中手电筒，从竖井跳到下层。试着关灯，看看哪扇门后还亮着。</p>
+      <p>从竖井跳到下层，选中手电筒照亮走廊。换到别的物品，看看哪扇门后还亮着。</p>
     </header>
     <label>
       <Image src={dark} alt="" {...wide} />
-      <Image src={lit} alt="后室下层的走廊，尽头和两侧各有一道门" {...wide} />
+      <Image src={lit} alt="打开手电筒，圆形光斑照亮前方的门洞。关掉后，只剩左侧房间透出的黄光。" {...wide} />
       <span>手电筒<input type="checkbox" role="switch" aria-label="手电筒" checked /></span>
     </label>
   </div>

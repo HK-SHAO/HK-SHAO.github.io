@@ -2,7 +2,7 @@
 title: 在体素池核里搭一座跳台
 description: 用 16 个方块在天光水院搭一座跳台，走到台上拍月洞门。
 publishedAt: 2026-10-22
-updatedAt: 2026-12-17
+updatedAt: 2026-12-23
 tags: [Voxel, Graphics, WebGPU]
 cover: ../../../assets/voxpool/platform.webp
 ---
@@ -11,7 +11,7 @@ import Bilibili from "../../../components/mdx/Bilibili.astro";
 import PlatformSection from "../../../components/voxpool/PlatformSection.astro";
 import { voxpoolLinks as links, voxpoolVideo } from "../../../utils/voxpool-links";
 
-<a href={links.web}>打开体素池核网页版</a>，依次选「进入世界」「新建世界」，把模式切到「创造」，再选「天光水院」。这个模式可以飞到水面上方放置方块，也可以调整太阳的位置。
+<a href={links.web}>打开体素池核网页版</a>，依次选「进入世界」「新建世界」。切到「创造」模式，选「天光水院」。
 
 ## 在池边找准落点
 
@@ -43,10 +43,10 @@ import { voxpoolLinks as links, voxpoolVideo } from "../../../utils/voxpool-link
 
 打开「场景」里的「天空」，调整时间，让台面的影子落在池底。想拍清砖缝，可以在「画面」里关闭 VHS 滤镜，再设定截图分辨率。用键盘时，按住 Z 微调视角，按 P 截图。
 
-编辑后会自动保存。下次从「进入世界」打开这座泳池就能接着搭。
+网页版会把改动自动保存在当前浏览器里。换设备前，在世界列表里点这座泳池的「更多」，选「导出文件」。在新设备上选「新建世界」「导入文件」，打开 `.vpool` 存档即可。
 
 ## 我的泳池
 
 <Bilibili bvid={voxpoolVideo} title="我的泳池 · 烧风" />
 
-<a href={links.video}>在 B 站观看《我的泳池》</a>，或到<a href={links.home + "#maps"}>地图图录</a>挑选下一个空间。想了解池底的阴影和墙上的水纹，可以读<a href={links.paper}>《泳池里的光》</a>。
+从<a href={links.home + "#maps"}>内置地图</a>里挑选下一个空间，或读<a href={links.paper}>《泳池里的光》</a>，看看墙上的水纹是怎么形成的。

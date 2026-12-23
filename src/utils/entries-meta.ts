@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isle } from "./work-routes";
+import { isle, voxpool } from "./work-routes";
 import { WORK_TAG } from "./tags";
 
 const ROOT = fileURLToPath(new URL("../content/entries", import.meta.url));
@@ -70,9 +70,8 @@ export const unlistedPaths = () =>
 
 export const lastmodFor = (url: string) => {
   const pathname = new URL(url).pathname.replace(/\/+$/, "") || "/";
-  if (pathname + "/" === isle.home || pathname + "/" === isle.paper) {
-    return entries().find((entry) => entry.id === isle.id)?.modifiedAt;
-  }
+  const work = [isle, voxpool].find(({ home, paper }) => pathname + "/" === home || pathname + "/" === paper);
+  if (work) return entries().find((entry) => entry.id === work.id)?.modifiedAt;
   const id = pathname.startsWith("/blog/")
     ? pathname.slice("/blog/".length)
     : pathname.startsWith("/works/")

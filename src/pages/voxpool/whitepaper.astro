@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
 import DependencyGraph from "../../components/voxpool/DependencyGraph.astro";
 import metal from "../../assets/voxpool/metal.webp";
+import backrooms from "../../assets/voxpool/maps/backrooms.webp";
 import light from "../../assets/voxpool/maps/cornell.webp";
 import { voxpoolName } from "../../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../../utils/voxpool-links";
@@ -11,6 +12,7 @@ const sections = [
   ["architecture", "从输入到画面"],
   ["world", "方块与楼梯"],
   ["lighting", "表面之间的光"],
+  ["photometry", "手电筒与顶灯"],
   ["caustics", "水面的反射与折射"],
   ["rendering", "一帧的计算顺序"],
   ["display", "亮度与色彩"],
@@ -29,6 +31,9 @@ const references = [
   { name: "Astronomy Engine", href: "https://github.com/cosinekitty/astronomy", use: "太阳、月亮和星空的方向计算。" },
   { name: "FastAtmosphere", href: "https://www.shadertoy.com/view/lcfSRl", use: "大气散射与云着色，Felix Westin。" },
   { name: "GT7 Tone Mapping", href: "https://blog.selfshadow.com/publications/s2025-shading-course/", use: "以 ICtCp 为基础的色调映射，Polyphony Digital。" },
+  { name: "LightLab LL20433-R01-S1", href: "https://github.com/mrdoob/three.js/blob/dev/examples/ies/1a936937a49c63374e6d4fbed9252b29.ies", use: "手电筒的 IES 配光数据。" },
+  { name: "Elite 22-FPL1", href: "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/13456137.pdf#page=2", use: "广角面板灯的光强分布。" },
+  { name: "Clair Nebula", href: "https://cdn.sanity.io/files/zo3u8ikx/production/3c6f0476ce13464963ca6bd1739f988639ef1f2d.ies", use: "嵌入式顶灯的 IES 配光数据。" },
   { name: "Halton 序列", href: "https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler", use: "以固定的低差异序列积分表面传输。" },
   { name: "时域抗锯齿综述", href: "https://doi.org/10.1111/cgf.14018", use: "历史重投影、累积与拒绝失效样本。" },
   { name: "FLIP 与 HDR-FLIP", href: "https://research.nvidia.com/publication/2021-05_HDR-FLIP", use: "评估 SDR 与 HDR 参考画面的感知差异。" },
@@ -38,11 +43,8 @@ const references = [
 
 const inspirations = [
   { name: "丰岛美术馆", href: "https://benesse-artsite.jp/en/art/teshima-artmuseum.html", use: "天光水院" },
-  { name: "瓦尔斯温泉浴场", href: "https://7132.com/en/therme/7132-thermal-baths-peter-zumthor/", use: "潮汐浴殿" },
   { name: "Walden 7", href: "https://www.bofill.com/projects/walden-7/", use: "赤陶庭院" },
   { name: "Superstudio，《连续纪念碑》", href: "https://www.moma.org/collection/works/934", use: "天空水城" },
-  { name: "James Turrell，Twilight Epiphany", href: "https://moody.rice.edu/art/james-turrell", use: "梦境回廊" },
-  { name: "Frutiger Aero", href: "https://cari.institute/aesthetics/frutiger-aero", use: "棱镜水庭" },
   { name: "Jared Pike，Dream Pools", href: "https://www.jaredpike.art/projects/dream-pools/", use: "无人浴场的空间氛围" },
 ];
 
@@ -58,7 +60,7 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
         <h1>泳池里的光</h1>
         <p>池边多了一座红色跳台，池底就多了一道阴影。阳光照到台面上，为什么连背光的白瓷砖也会泛红？</p>
       </div>
-      <Image src={metal} alt="彩色金属球在水面上方映出泳池的窗户和瓷砖" loading="eager" widths={[640,960,1440,1920]} quality={90} sizes="(min-width: 60rem) 49vw, 92vw" />
+      <Image src={metal} alt="红色金属球映出池壁和周围的彩球" loading="eager" widths={[640,960,1440,1920]} quality={90} sizes="(min-width: 60rem) 49vw, 92vw" />
     </header>
 
     <div class="grid">
@@ -76,14 +78,25 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
         </section>
         <section id="world">
           <h2>方块与楼梯</h2>
-          <p>世界的长边有 128 格，另外两边各有 16 格。天光水院沿纵深展开，日隙、悬潮和湛渊则把长边竖了起来。每格用一个字节记录方块编号，所以整张地图的地形只占 32 KiB。GPU 每隔四格划分一次空间，记录每个 4 × 4 × 4 区域里哪些位置有方块或水。射线穿过空区时就可以一次跳过多格。</p>
+          <p>世界的长边有 128 格，另外两边各有 16 格。天光水院沿纵深展开，圣诞草甸向两侧延伸，日隙、悬潮和湛渊则把长边竖了起来。每格用一个字节记录方块编号，所以整张地图的地形只占 32 KiB。GPU 每隔四格划分一次空间，记录每个 4 × 4 × 4 区域里哪些位置有方块或水。射线穿过空区时就可以一次跳过多格。</p>
           <p>一格楼梯有四级，每级高 25 厘米。楼梯只挡住相邻墙面的一部分，因此渲染器会把采样点分配到露出的墙面上。如果水淹到了台阶，光线穿过每处空隙时也要区分那里是水还是空气。</p>
         </section>
         <section id="lighting">
           <h2>表面之间的光</h2>
           <p>红色黏土反射的光中，红光占的比例更高。它照到台阶上，白瓷砖就会泛红。这种先经过其他表面反射才到达物体的光叫作间接光。渲染器把能相互照亮的表面连成一张图，每条连线都记录红、绿、蓝三种光能传过去多少。</p>
-          <p>建立这张图时，每个表面会沿 1,024 个方向采样。求解器先算天空和发光方块提供的光，再沿图中的连线逐轮累加反射光。相邻两轮的残差小于 10<sup>−7</sup> 或达到 48 轮时，预计算就会结束。</p>
-          <p>改动方块后，渲染器会找出穿过这些格子的光路，重新追踪受影响的部分。如果只调亮一块荧光石，表面之间的遮挡关系没有改变，就能沿用原来的连线。</p>
+          <p>建立这张图时，每个表面会沿 1,024 个方向采样。求解器先算天空和发光方块提供的光，再沿图中的连线逐轮累加反射光。残差小于 10<sup>−7</sup> 或达到 48 轮时，预计算就会结束。</p>
+          <p>改动方块后，渲染器会找出穿过这些格子的光路，重新追踪受影响的部分。只调整「自发光」强度时，表面之间的遮挡关系没有改变，就能沿用原来的连线。</p>
+        </section>
+        <section id="photometry">
+          <h2>手电筒与顶灯</h2>
+          <p>在<a href={links.home + "#backrooms"}>后室下层</a>打开手电筒，光斑中央最亮，边缘逐渐变暗。IES 文件记录了灯具在不同方向上的光强。渲染器根据实测数据拟合出配光曲线，按光线偏离光束中心的角度查出光强。</p>
+          <p>让手电筒垂直照向远处的墙面。距离加倍时，光斑变大，中心的直接照度降到原来的约四分之一。手电筒靠近墙面时，渲染器会限制亮度，避免出现刺眼的白斑。</p>
+          <figure>
+            <Image src={backrooms} alt="后室上层，嵌在天花板里的黄色顶灯沿走廊排开，墙面和地毯上明暗相间" widths={[480,800,1200,1600]} quality={90} sizes="(min-width: 58rem) 45rem, 90vw" />
+            <figcaption>后室上层。每盏顶灯由两块黄色荧光石并排嵌入天花板。</figcaption>
+          </figure>
+          <p>荧光石朝下的发光面，四边都紧挨不透明方块时，光线更集中，半峰全宽约为 82°。只有三边被围住时，嵌入式和广角配光各占一半。其余情况采用约 113° 的广角配光。配光改变了光的去向，每个发光面的总光通量保持不变。</p>
+          <p>圣诞树上的灯泡有弧形表面。渲染器把发光三角形分组，按每组的面积和亮度计算出射光，照亮周围的墙面和物品。</p>
         </section>
         <section id="caustics">
           <h2>水面的反射与折射</h2>
@@ -99,7 +112,7 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
           <h2>一帧的计算顺序</h2>
           <ol>
             <li><strong>确定可见表面。</strong>渲染器读取相机和物体的姿态，沿视线寻找最近的表面，记录深度和材质。</li>
-            <li><strong>计算照明。</strong>着色器把天空、表面间的反射光和水面焦散合到一起，再按材质计算镜面反射和透射。光线进入水或玻璃后，传播的距离越长，被吸收的光就越多。</li>
+            <li><strong>计算照明。</strong>着色器把天空、表面间的反射光和水面焦散合到一起，再按材质计算镜面反射和透射。抛光金属球还能映出天空和镜头外的物体。</li>
             <li><strong>复用前几帧的结果。</strong>渲染器把表面投回上一帧，检查位置和材质能否对上。新露出的边缘会丢弃失效样本，否则移动的球后面就会留下残影。</li>
             <li><strong>输出画面。</strong>在场景的线性颜色空间中完成时域抗锯齿后，呈现阶段再调整曝光，把亮度映射到显示器的范围内。</li>
           </ol>
@@ -112,22 +125,22 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
         <section id="interaction">
           <h2>碰撞与声音</h2>
           <p>金属球滚下台阶时，物理模拟每秒推进 120 步。屏幕刷新时刻常常落在两步之间，所以渲染器会在这两个姿态之间插值。画面、倒影和拾取判定都使用插值后的位置。</p>
-          <p>不同物体碰撞时会发出各自的声音。听者潜入水下后，音效也随之改变。八音盒通过 AudioWorklet 合成音乐。音频中断后，播放器会根据播放进度跳过错过的起音，接着合成余音仍在延续的音符。</p>
+          <p>在糖梅舞池，树下的音乐盒循环播放《糖果仙子之舞》。AudioWorklet 负责合成琴音。开启空间音效后，绕着水池走，旋律会随音乐盒的相对位置在左右声道间移动。潜入水下，高频会衰减。</p>
         </section>
         <section id="storage">
           <h2>保存与恢复</h2>
           <p>按住放置键连续铺一排黏土，撤销时只算一次操作。编辑器在本次会话中保留最近 64 次方块操作。移动中的物体不参与撤销。</p>
           <p>编辑后约 2.5 秒，应用会安排一次自动保存。IndexedDB 在同一笔事务中写入世界信息和场景数据。如果另一个标签页已经改过这座泳池，发生冲突的编辑会另存为副本。确认删除前，应用也会核对世界的版本。</p>
-          <p>世界存档会记录地形、出生点、天空、光照和物体状态。回到主页时，应用会为世界拍一张预览图。图像压缩完成后，只有版本与存档一致的预览图才能写入，避免一张较早拍摄的图片盖掉新预览。</p>
-          <p>B 站 Toy 获得授权后会分片上传存档。上传中断后，应用会检查已上传的部分，只补传缺失或损坏的分片。下载时，应用会核对长度和 SHA-256，并验证场景格式后再替换本地副本。</p>
+          <p>网页版可以把世界导出为 .vpool 文件，里面记录了地形、出生点、天空、光照和物体状态。导入时可以重新选择创造或生存模式。</p>
+          <p>B 站 Toy 版获授权后，云端只保留最近更新的一个世界。应用分片上传存档，核验新副本后再清理旧副本。</p>
         </section>
         <section id="benchmark">
           <h2>性能测试</h2>
-          <p>从主页打开「性能测试」。第 11 版测试选取梦境回廊、日隙和后室三张地图。</p>
+          <p>主页的「性能测试」使用泳池、日隙和后室三张地图。</p>
           <dl>
-            <div><dt>固定计分</dt><dd>以 1280 × 720 渲染，按每张地图的渲染帧率计分。每秒 60 帧对应 2,000 分，总分取三项分数的几何平均。</dd></div>
+            <div><dt>性能得分</dt><dd>以 1280 × 720 渲染，按每张地图的渲染帧率计分。每秒 60 帧对应 2,000 分，总分取三项分数的几何平均。</dd></div>
             <div><dt>1080p</dt><dd>以 1920 × 1080 渲染，按屏幕刷新节奏测量各张地图的帧率。</dd></div>
-            <div><dt>推荐画质</dt><dd>按当前窗口大小测试不同的渲染分辨率，在三张地图中复测平均帧率和最慢一秒的帧率。</dd></div>
+            <div><dt>推荐设置</dt><dd>按窗口大小测试不同的渲染分辨率。以每秒 60 帧为目标时，每张地图的平均帧率和最慢一秒的帧率都要达到每秒 56 帧。</dd></div>
           </dl>
         </section>
         <section id="validation">
@@ -138,9 +151,8 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
         </section>
         <section id="dependencies">
           <h2>源码依赖图</h2>
-          <p>每行代表发起引用的模块。选择行列交叉处的数字，就能查看两个模块之间的文件引用。</p>
           <DependencyGraph />
-          <p>想动手改着色器，可以从<a href={links.source}>泳池地图的 Shadertoy 开源代码</a>开始。仓库里的 GLSL 文件分别负责搭建场景、计算光照和输出画面。</p>
+          <p>想试着改动光照，可以从<a href={links.shadertoy}>泳池地图的 Shadertoy 移植版源码</a>入手。</p>
         </section>
         <section id="references">
           <h2>参考资料</h2>

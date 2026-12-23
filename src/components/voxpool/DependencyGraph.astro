@@ -12,7 +12,7 @@ const number = new Intl.NumberFormat("zh-CN");
   <div class="graph-summary">
     <span><b>{number.format(graph.nodes.length)}</b> 节点</span>
     <span><b>{number.format(graph.edges.length)}</b> 连线</span>
-    <span class="graph-revision">源码 <code>{graph.revision.slice(0, 8)}</code></span>
+    <span class="graph-revision">VOXPOOL {graph.version} · <code>{graph.revision.slice(0, 8)}</code></span>
   </div>
 
   <details class="graph-explorer" data-graph-explorer hidden>

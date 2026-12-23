@@ -21,7 +21,7 @@ export type Graph = {
 
 const subsystem = [
   ["界面", /^(?:index\.html$|src\/(?:App\.tsx$|frontend\.tsx$|index\.css$|ui\/|input\/|i18n\/|feedback\/))/],
-  ["世界", /^src\/(?:world\/|model\/|npc\/|move\/|controller\.ts$)/],
+  ["世界", /^src\/(?:world\/|model\/|npc\/|physics\/|move\/|controller\.ts$)/],
   ["渲染", /^src\/(?:gpu\/|render\/|shaders\/|renderer\.ts$)/],
   ["存档", /^src\/(?:persistence\/|host\/)/],
   ["音频", /^src\/audio\//],

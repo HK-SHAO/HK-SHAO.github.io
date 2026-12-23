@@ -2,7 +2,7 @@
 import cover from "../assets/voxpool/share.jpg";
 import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
-import { voxpoolBrand, voxpoolName } from "../utils/voxpool-brand";
+import { voxpoolName } from "../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../utils/voxpool-links";
 import "../styles/voxpool.css";
 
@@ -45,12 +45,11 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <header class="vp-shell">
       <a class="brand" href={links.home} aria-label={voxpoolName}>
         <img src="/voxpool/mark.svg" width="28" height="28" alt="" />
-        {voxpoolBrand.zh}
+        体素池核
       </a>
       <nav aria-label={voxpoolName}>
         <a href={links.guide}>上手指南</a>
-        <a href={links.paper} aria-current={paper ? "page" : undefined}>白皮书</a>
-        <a class="launch" href={links.web}>网页版 ↗</a>
+        {paper ? <a class="launch" href={links.web}>打开网页版 ↗</a> : <a href={links.paper}>白皮书</a>}
       </nav>
     </header>
     <main id="content"><slot /></main>
@@ -66,7 +65,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
   header, footer { justify-content: space-between; flex-wrap: wrap; }
   header { padding-block: calc(.55rem + var(--safe-top)) .55rem; }
   a { min-block-size: 2.75rem; text-decoration: none; }
-  a:hover, [aria-current] { text-decoration: underline; }
+  a:hover { text-decoration: underline; }
   nav { gap: clamp(.75rem, 3vw, 2.5rem); font-size: clamp(.8rem, 2vw, .9375rem); }
   .brand { gap: .55rem; font-weight: 700; font-size: clamp(.95rem, 2vw, 1.125rem); }
   .brand img { inline-size: 1.55em; block-size: auto; }

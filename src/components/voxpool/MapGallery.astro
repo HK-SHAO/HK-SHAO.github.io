@@ -4,14 +4,14 @@ import pool from "../../assets/voxpool/maps/pool.webp";
 import backrooms from "../../assets/voxpool/maps/backrooms.webp";
 import cornell from "../../assets/voxpool/maps/cornell.webp";
 import oculus from "../../assets/voxpool/maps/oculus.webp";
-import tide from "../../assets/voxpool/maps/tide.webp";
 import ember from "../../assets/voxpool/maps/ember.webp";
 import sunbreak from "../../assets/voxpool/maps/sunbreak.webp";
 import cascade from "../../assets/voxpool/maps/cascade.webp";
 import abyss from "../../assets/voxpool/maps/abyss.webp";
 import aeropolis from "../../assets/voxpool/maps/aeropolis.webp";
-import reverie from "../../assets/voxpool/maps/reverie.webp";
-import prism from "../../assets/voxpool/maps/prism.webp";
+import hearth from "../../assets/voxpool/maps/hearth.webp";
+import snowbell from "../../assets/voxpool/maps/snowbell.webp";
+import bonbon from "../../assets/voxpool/maps/bonbon.webp";
 
 const maps = [
   { id: "oculus", name: "天光水院", image: oculus, note: "天窗下，水光沿着顶棚游走。" },
@@ -19,10 +19,10 @@ const maps = [
   { id: "cascade", name: "悬潮", image: cascade, note: "绕塔而上，在云端的泳池里看银河。" },
   { id: "abyss", name: "湛渊", image: abyss, note: "潜入深池，看跳台的轮廓随水波晃动。" },
   { id: "ember", name: "赤陶庭院", image: ember, note: "沿红墙登上拱桥，俯瞰长池。" },
-  { id: "reverie", name: "梦境回廊", image: reverie, note: "穿过彩色玻璃长廊就能去屋顶泡澡。" },
-  { id: "tide", name: "潮汐浴殿", image: tide, note: "沿台阶走到蓝色马赛克池底。" },
   { id: "aeropolis", name: "天空水城", image: aeropolis, note: "登上水渠，透过脚下的玻璃看云。" },
-  { id: "prism", name: "棱镜水庭", image: prism, note: "绕过棱镜，去找镜面里的另一座水庭。" },
+  { id: "hearth", name: "圣诞炉边", image: hearth, note: "在炉边听一曲《祝你圣诞快乐》。" },
+  { id: "snowbell", name: "圣诞草甸", image: snowbell, note: "走过树下，草叶随脚步弯下。" },
+  { id: "bonbon", name: "糖梅舞池", image: bonbon, note: "粉色玻璃柱的倒影随水波摇晃。" },
   { id: "pool", name: "泳池", image: pool, note: "阳光从方柱间的高窗斜照进浅水。" },
   { id: "cornell", name: "康奈尔盒", image: cornell, note: "两侧墙面的反光给白色方柱染上了颜色。" },
   { id: "backrooms", name: "后室", image: backrooms, note: "带上手电筒，找找通往下层的竖井。" },
@@ -30,7 +30,7 @@ const maps = [
 ---
 
 <section class="vp-shell" id="maps" aria-labelledby="maps-title">
-  <h2 class="vp-title" id="maps-title">十二个空间</h2>
+  <h2 class="vp-title" id="maps-title">内置地图</h2>
   <div class="atlas" role="radiogroup" aria-label="选择地图">
     {maps.map(({ id, name, image, note }, index) => (
       <div class="entry">
