@@ -1,0 +1,240 @@
+---
+import { Image, getImage } from "astro:assets";
+import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
+import MapGallery from "./MapGallery.astro";
+import SceneGallery from "./SceneGallery.astro";
+import Contacts from "../Contacts.astro";
+import hero from "../../assets/voxpool/hero.webp";
+import metal from "../../assets/voxpool/metal.webp";
+import mobile from "../../assets/voxpool/mobile.webp";
+import platform from "../../assets/voxpool/platform.webp";
+import christmas from "../../assets/voxpool/christmas.webp";
+import dive from "../../assets/voxpool/poster-dive.webp";
+import flashlight from "../../assets/voxpool/flashlight.webp";
+import light from "../../assets/voxpool/light.webp";
+import sky from "../../assets/voxpool/sky.webp";
+import slime from "../../assets/voxpool/slime.webp";
+import water from "../../assets/voxpool/water.webp";
+import { contactsFor, type Contact } from "../../site.config";
+import { voxpoolLinks as links } from "../../utils/voxpool-links";
+import { copy, type Locale } from "./i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const portrait = await getImage({ src: mobile, widths: [480, 768, 1120, 1440], quality: 88 });
+const glyphs = [
+  { image: water, character: "水", ...t.glyphs.water },
+  { image: light, character: "光", ...t.glyphs.light },
+  { image: sky, character: "天", ...t.glyphs.sky },
+];
+const snapshots = [
+  { image: flashlight, ...t.snapshots.flashlight },
+  { image: christmas, ...t.snapshots.christmas },
+  { image: slime, ...t.snapshots.slime },
+];
+const channels: Contact[] = [
+  { id: "qq", label: t.community.qq, copy: links.qqGroup, copied: t.community.copied },
+  ...contactsFor(locale).filter(({ id }) => id !== "qq"),
+];
+---
+
+<VoxpoolLayout {locale} title={t.name} description={t.description}>
+  <section class="hero" aria-labelledby="hero-title">
+    <picture>
+      <source media="(max-width: 44rem)" srcset={portrait.srcSet.attribute} sizes="100vw" />
+      <Image src={hero} alt={t.hero.alt} widths={[960,1440,1920,2560,3840]} sizes="100vw" quality={90} loading="eager" fetchpriority="high" />
+    </picture>
+    <div class="vp-shell">
+      <div class="intro">
+        <h1 id="hero-title"><img src="/voxpool/wordmark.svg" width="159" height="20" alt={t.name} /></h1>
+        <p>{t.hero.intro}</p>
+        <div class="actions">
+          <a class="primary pressable" href={links.web}>{t.hero.launch} <span aria-hidden="true">↗</span></a>
+          <a class="film pressable" href={links.video} aria-label={t.hero.watch}>
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13 10.5 22 16 13 21.5Z" fill="currentColor" />
+            </svg>
+            {t.hero.film} <time datetime="PT94S">01:34</time>
+          </a>
+        </div>
+        <div class="resources">
+          <span>{t.hero.requires}</span>
+          <a href={links.toy}>{t.hero.toy} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="series" aria-labelledby="glyphs-title">
+    <header class="vp-shell vp-heading">
+      <h2 class="vp-title" id="glyphs-title">{t.glyphs.title}</h2>
+      <p>{t.glyphs.body}</p>
+    </header>
+    <ul class="glyphs">
+      {glyphs.map(({ title, image, alt, character }) => (
+        <li>
+          <Image src={image} {alt} widths={[640,960,1280,1600]} sizes="(min-width: 42rem) 34vw, 100vw" quality={86} />
+          <h3>{locale === "en" && <span lang="zh-CN">{character} · </span>}{title}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <MapGallery {locale} />
+
+  <section class="studio">
+    <div class="vp-shell split">
+      <div class="copy vp-text">
+        <h2 class="vp-title">{t.studio.title}</h2>
+        <p>{t.studio.body}</p>
+        <a href={links.guide} hreflang="zh-CN">{t.studio.link} <span aria-hidden="true">→</span></a>
+      </div>
+      <Image src={platform} alt={t.studio.alt} widths={[480,800,1280,1600]} sizes="(min-width: 54rem) 52vw, 90vw" quality={88} />
+    </div>
+  </section>
+
+  <SceneGallery {locale} />
+
+  <section class="series vp-shell" aria-labelledby="snapshots-title">
+    <header class="vp-heading">
+      <h2 class="vp-title" id="snapshots-title">{t.snapshots.title}</h2>
+      <p>{t.snapshots.body}</p>
+    </header>
+    <ul class="snapshots" tabindex="0" aria-labelledby="snapshots-title">
+      {snapshots.map(({ title, image, alt }) => (
+        <li>
+          <Image src={image} {alt} widths={[480,800,1200,1600]} sizes="(min-width: 92rem) 27rem, (min-width: 42rem) 30vw, 78vw" quality={86} />
+          <h3>{title}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="vp-shell split print" id="poster">
+    <a class="print-link" href={dive.src} aria-label={t.poster.enlarge}>
+      <Image src={dive} alt={t.poster.alt} widths={[360,560,900,1200]} sizes="(min-width: 54rem) 36vw, 82vw" quality={92} />
+    </a>
+    <div class="copy vp-text">
+      <h2 class="vp-title">{t.poster.title}</h2>
+      <p>{t.poster.body}</p>
+      <p>{t.poster.render}</p>
+      <div class="actions">
+        <a href={dive.src} download="VOXPOOL.webp">{t.poster.save} ↓</a>
+        <a href={links.video + "?t=69"}>{t.poster.watch} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="end-title">
+    <Image src={metal} alt="" widths={[640,960,1440,1920]} sizes="100vw" quality={88} />
+    <div class="vp-shell">
+      <h2 class="vp-title" id="end-title">{t.community.title}</h2>
+      <a class="primary pressable" href={links.web}>{t.hero.launch} <span aria-hidden="true">↗</span></a>
+      <Contacts items={channels} {locale} />
+      {locale === "en" ? (
+        <p><a href={links.support}>Support VOXPOOL on Afdian</a> or <a href={links.email}>email me</a>.</p>
+      ) : (
+        <p>在<a href={links.support}>爱发电</a>支持体素池核，或<a href={links.email}>写信给我</a>。</p>
+      )}
+    </div>
+  </section>
+</VoxpoolLayout>
+
+<style>
+  .hero { position: relative; color: white; background: #03295d linear-gradient(transparent, #011939) bottom / 100% 10rem no-repeat; }
+  picture { display: block; position: relative; }
+  picture img { width: 100%; aspect-ratio: 3 / 4; max-height: 46rem; object-fit: cover; object-position: 50% 62%; }
+  picture::before, picture::after, .end::after { content: ""; position: absolute; inset: 0; }
+  picture::before { background: linear-gradient(#001431d6, #00143199 calc(3.3rem + var(--safe-top)), #00143126 76%, transparent); height: calc(9rem + var(--safe-top)); }
+  picture::after { background: linear-gradient(transparent 61%, #03295d26 72%, #03295de0 91%, #03295d); }
+  .intro { position: relative; display: grid; justify-items: center; gap: 1.05rem; margin-block-start: max(-13vw, -5rem); padding-block-end: clamp(2.1rem, 7vw, 3rem); }
+  h1 { width: min(100%, 30rem); }
+  h1 img { width: 100%; filter: brightness(0) invert(1); }
+  .intro p { font-size: clamp(1.1rem, 1.65vw, 1.65rem); font-weight: 500; letter-spacing: .04em; text-align: center; text-wrap: balance; }
+  .intro p:lang(en) { letter-spacing: -.01em; }
+  .intro p:lang(zh) { text-indent: .9em; }
+  @media(max-width: 22rem) { .intro p:lang(zh) { font-size: 1rem; } }
+  .actions, .actions a, .primary { display: flex; align-items: center; }
+  .actions { flex-wrap: wrap; gap: .5rem clamp(1.3rem, 2.3vw, 2.25rem); }
+  .actions a, .primary { min-block-size: 3.1rem; gap: .55rem; text-decoration: none; font-weight: 600; }
+  .intro .actions { justify-content: center; margin-block-start: .55rem; }
+  .intro a:hover { color: #b4ebff; }
+  .primary { justify-content: center; padding-inline: 1.35rem; border-radius: .55rem; background: white; color: #07295d; transition: background-color var(--quick) var(--ease), transform var(--quick) var(--ease); }
+  .primary:hover, .intro .primary:hover { background: #ccf3ff; color: #06204b; }
+  .primary:focus-visible { outline-color: white; }
+  .film svg { inline-size: 1.8rem; }
+  .resources, time { color: #d2eafa; font-size: .825rem; font-weight: 400; }
+  .resources { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-block: -.55rem; }
+  .resources a { display: inline-flex; align-items: center; gap: .4em; min-height: var(--tap); text-decoration: none; }
+  .resources a::before { content: ""; height: .9em; border-inline-start: 1px solid #a6d4f78c; margin-inline-end: .6rem; }
+  .resources a:hover { text-decoration: underline; }
+  time { font-family: var(--vp-mono); }
+  .split { display: grid; gap: 2rem; padding-block: var(--vp-space); align-items: center; }
+  .studio { background: #e2eef8; }
+  .copy { display: grid; justify-items: start; gap: 1.15rem; }
+  .copy p { max-width: 28em; }
+  .copy a { color: var(--vp-accent); font-weight: 650; }
+  .copy > a { display: flex; align-items: center; gap: .7em; min-height: 2.75rem; text-decoration: none; }
+  .copy a:hover { text-decoration: underline; }
+  .series { padding-block-start: var(--vp-space); }
+  .series ul { display: grid; margin-block: 0; padding-inline: 0; list-style: none; }
+  .series img { width: 100%; }
+  .series h3 { padding-block: .9rem; font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+  .glyphs h3 { padding-inline: max(var(--vp-gutter), var(--safe-inline)); }
+  .glyphs img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+  .series .snapshots { grid-auto-flow: column; grid-auto-columns: 78vw; gap: .75rem; margin-inline: calc(-1 * max(var(--vp-gutter), var(--safe-inline))); padding-inline: max(var(--vp-gutter), var(--safe-inline)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--vp-gutter), var(--safe-inline)); scrollbar-width: none; }
+  .snapshots li { scroll-snap-align: start; }
+  .print-link { width: min(90%, 31rem); justify-self: center; box-shadow: 0 1.4rem 3rem -.8rem #09295130, 0 .1rem .4rem #09295114; cursor: zoom-in; transition: transform var(--quick) var(--ease); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .print-link:hover { transform: translateY(-.35rem); }
+  }
+  .end { position: relative; color: white; background: #021b38; --accent: #c1efff; --ink: white; --paper: #021b38; }
+  .end img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .end::after { background: linear-gradient(transparent 0, #021b381a 18vw, #021b38 50vw); }
+  .end .vp-shell { position: relative; z-index: 1; display: grid; gap: 1.5rem; justify-items: start; padding-block: .5rem 3rem; }
+  .end p { color: #d2eafa; font-size: .975rem; text-wrap: balance; }
+  .end p a { padding-block: .6rem; text-decoration-color: #90cef3; }
+  .end p a:hover { color: white; }
+  .end :global(.contacts) { justify-self: stretch; margin-block-end: -1.5rem; }
+  .end :global([role="status"]) { margin-block-start: .3rem; }
+  @media(min-width: 44.001rem) {
+    .hero { display: grid; align-items: center; min-height: clamp(30rem, 54vw, 60rem); }
+    picture { position: absolute; inset: 0; }
+    picture img { height: 100%; max-height: none; object-position: 30% 52%; }
+    picture::after { background: linear-gradient(80deg, transparent 33%, #012156b8 54%, #011a4fca); }
+    .intro { width: 47%; margin: 0 0 0 auto; padding-block: calc(6rem + var(--safe-top)) 3rem; gap: clamp(1.1rem, 1.85vw, 2rem); }
+    h1 { width: 100%; }
+    .intro .actions a { min-block-size: 3.35rem; }
+  }
+  @media(min-width: 48rem) {
+    .end img { position: absolute; inset: 0; height: 100%; object-position: 72% 52%; }
+    .end::after { background: linear-gradient(90deg, #021b38fa, #021b38d9 38%, #021b389e 50%, #021b3800 75%); }
+    .end .vp-shell { gap: 1.8rem; padding-block: var(--vp-space); grid-template-columns: 50%; }
+  }
+  @media(min-width: 48rem) and (max-width: 78rem) {
+    .end :global(.contacts ul) { max-width: 24rem; justify-content: space-between; gap: .5rem; }
+    .end :global(.contacts :is(a, button)) { flex-direction: column; font-size: var(--text-meta); gap: .4rem; }
+  }
+  @media(min-width: 42rem) {
+    .series ul { grid-template-columns: repeat(3, 1fr); }
+    .glyphs img { aspect-ratio: 5 / 7; }
+    .glyphs h3 { padding-inline: 1.5rem; }
+    .series .snapshots { grid-auto-flow: row; gap: 1rem; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  }
+  @media(min-width: 54rem) {
+    .split { grid-template-columns: 4fr 6fr; gap: 5vw; }
+    .studio h2 { font-size: min(4vw, 3.15rem); }
+    .print { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width: 23rem), (min-width: 44rem) and (max-width: 48rem) { time { display: none; } }
+  @media(max-width: 27rem), (min-width: 44rem) and (max-width: 58rem) {
+    .intro .actions { gap: .85rem; font-size: .875rem; }
+    .primary { padding-inline: 1rem; }
+    .actions .film { gap: .35rem; }
+  }
+</style>

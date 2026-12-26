@@ -76,3 +76,29 @@ input {
   font-size: clamp(2rem, 4.4vw, 4rem);
   font-weight: 650;
 }
+.vp-title:lang(en) {
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.vp-heading {
+  display: grid;
+  align-items: end;
+  gap: 1rem;
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+:is(.vp-heading, .vp-text) p {
+  color: var(--vp-muted);
+  font-size: clamp(1rem, 1.36vw, 1.2rem);
+  line-height: 1.85;
+}
+:is(.vp-heading, .vp-text) p:lang(en) {
+  line-height: 1.6;
+}
+@media (min-width: 54rem) {
+  .vp-heading {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vp-heading h2 {
+    padding-inline-end: 2vw;
+  }
+}

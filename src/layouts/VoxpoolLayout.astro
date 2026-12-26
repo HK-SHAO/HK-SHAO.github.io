@@ -1,60 +1,96 @@
 ---
 import cover from "../assets/voxpool/share.jpg";
 import WebAppHead from "../components/WebAppHead.astro";
+import { copy, homes, type Locale } from "../components/voxpool/i18n";
 import { site } from "../site.config";
-import { voxpoolName } from "../utils/voxpool-brand";
 import { voxpoolLinks as links } from "../utils/voxpool-links";
 import "../styles/voxpool.css";
 
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
   paper?: boolean;
 }
 
-const { title, description, paper = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url);
+const { title, description, locale = "zh", paper = false } = Astro.props;
+const t = copy[locale];
+const other = locale === "zh" ? "en" : "zh";
+const canonical = new URL(paper ? links.paper : homes[locale], site.url);
+const image = new URL(cover.src, site.url);
+const resources = [
+  { href: links.guide, label: t.guide },
+  ...(paper ? [] : [{ href: links.paper, label: t.paper }]),
+];
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={t.lang}>
   <head>
     <meta charset="utf-8" />
-    <WebAppHead />
+    <WebAppHead title={t.author} />
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <meta name="theme-color" content="#f7fafc" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
+    {!paper && (
+      <>
+        <link rel="alternate" hreflang={copy.zh.lang} href={new URL(homes.zh, site.url)} />
+        <link rel="alternate" hreflang={copy.en.lang} href={new URL(homes.en, site.url)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(homes.zh, site.url)} />
+        <meta property="og:locale:alternate" content={copy[other].ogLocale} />
+      </>
+    )}
     <link rel="icon" href="/voxpool/mark.svg" type="image/svg+xml" />
     <meta property="og:type" content={paper ? "article" : "website"} />
-    <meta property="og:site_name" content={voxpoolName} />
+    <meta property="og:site_name" content={t.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:image" content={new URL(cover.src, site.url)} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:width" content={String(cover.width)} />
     <meta property="og:image:height" content={String(cover.height)} />
-    <meta property="og:image:alt" content="体素池核 VOXPOOL，蓝色泳池里悬着一颗红黄相间的玻璃弹珠" />
+    <meta property="og:image:alt" content={t.cover} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={t.cover} />
     <title>{title}</title>
   </head>
-  <body>
-    <a class="skip-link" href="#content">跳到正文</a>
-    <header class="vp-shell">
-      <a class="brand" href={links.home} aria-label={voxpoolName}>
+  <body class:list={{ landing: !paper }}>
+    <a class="skip-link" href="#content">{t.skip}</a>
+    <header class="vp-shell" class:list={{ overlay: !paper }}>
+      <a class="brand" href={homes[locale]} aria-label={t.name}>
         <img src="/voxpool/mark.svg" width="28" height="28" alt="" />
-        体素池核
+        <span>{t.brand}</span>
       </a>
-      <nav aria-label={voxpoolName}>
-        <a href={links.guide}>上手指南</a>
-        {paper ? <a class="launch" href={links.web}>打开网页版 ↗</a> : <a href={links.paper}>白皮书</a>}
+      <nav aria-label={t.name}>
+        {resources.map(({ href, label }) => (
+          <a {href} hreflang={copy.zh.lang}>
+            {label}
+            {locale === "en" && <><small aria-hidden="true">ZH</small><span class="visually-hidden"> (in Chinese)</span></>}
+          </a>
+        ))}
+        {paper ? (
+          <a class="launch" href={links.web}>{t.hero.launch} ↗</a>
+        ) : (
+          <a class="language" href={homes[other]} lang={copy[other].lang} hreflang={copy[other].lang} rel="alternate">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4.25" ry="9.5" />
+              <path d="M2.5 12h19" />
+            </svg>
+            {copy[other].language}
+          </a>
+        )}
       </nav>
     </header>
     <main id="content"><slot /></main>
     <footer class="vp-shell">
-      <a href="/">烧风 · shao.fun</a>
+      <a href="/" hreflang={site.language}>{t.author} · shao.fun</a>
       <span>VOXPOOL © 2026 HK-SHAO</span>
     </footer>
   </body>
@@ -64,12 +100,24 @@ const canonical = new URL(Astro.url.pathname, site.url);
   header, nav, a, footer { display: flex; align-items: center; }
   header, footer { justify-content: space-between; flex-wrap: wrap; }
   header { padding-block: calc(.55rem + var(--safe-top)) .55rem; }
-  a { min-block-size: 2.75rem; text-decoration: none; }
+  .landing { font-family: system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .overlay { position: absolute; z-index: 2; inset-inline: 0; color: white; padding-block-start: calc(clamp(.7rem, 1.6vw, 1.5rem) + var(--safe-top)); }
+  .overlay a:hover { color: #c4f4ff; text-decoration: none; }
+  .overlay nav { font-weight: 500; }
+  .overlay a { transition: color var(--quick) var(--ease); }
+  a { min-block-size: var(--tap); text-decoration: none; }
   a:hover { text-decoration: underline; }
   nav { gap: clamp(.75rem, 3vw, 2.5rem); font-size: clamp(.8rem, 2vw, .9375rem); }
+  nav small { margin-inline-start: .35em; font: .72em var(--vp-mono); opacity: .85; }
   .brand { gap: .55rem; font-weight: 700; font-size: clamp(.95rem, 2vw, 1.125rem); }
   .brand img { inline-size: 1.55em; block-size: auto; }
   .launch { font-weight: 650; color: var(--vp-accent); }
+  .language { gap: .35rem; font-weight: 600; }
+  .language svg { flex: none; }
   footer { padding-block: 1rem max(1rem, var(--safe-bottom)); border-block-start: 1px solid var(--vp-line); color: var(--vp-muted); font-size: .8rem; }
   footer span { font: .72rem var(--vp-mono); }
+  @media(max-width: 23rem) {
+    .overlay .brand span { display: none; }
+    .overlay .brand { min-inline-size: var(--tap); }
+  }
 </style>

@@ -70,7 +70,9 @@ export const unlistedPaths = () =>
 
 export const lastmodFor = (url: string) => {
   const pathname = new URL(url).pathname.replace(/\/+$/, "") || "/";
-  const work = [isle, voxpool].find(({ home, paper }) => pathname + "/" === home || pathname + "/" === paper);
+  const path = pathname + "/";
+  const work =
+    path === voxpool.homeEn ? voxpool : [isle, voxpool].find(({ home, paper }) => path === home || path === paper);
   if (work) return entries().find((entry) => entry.id === work.id)?.modifiedAt;
   const id = pathname.startsWith("/blog/")
     ? pathname.slice("/blog/".length)

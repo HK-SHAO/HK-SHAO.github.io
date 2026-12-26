@@ -23,6 +23,10 @@ test("unlisted 路径带正确前缀", () => {
   expect(paths).not.toContain("/works/static-blog-architecture/");
 });
 
+test("VOXPOOL 中英文落地页沿用同一作品更新日期", () => {
+  expect(lastmodFor("https://shao.fun/voxpool/en/")).toEqual(lastmodFor("https://shao.fun/voxpool/"));
+});
+
 test.each([
   ["meri-isle", "isle"],
   ["poolrooms", "voxpool"],

@@ -1,6 +1,7 @@
 export const voxpool = {
   id: "poolrooms",
   home: "/voxpool/",
+  homeEn: "/voxpool/en/",
   paper: "/voxpool/whitepaper/",
 } as const;
 

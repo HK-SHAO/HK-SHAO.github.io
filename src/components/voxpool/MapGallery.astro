@@ -12,35 +12,35 @@ import aeropolis from "../../assets/voxpool/maps/aeropolis.webp";
 import hearth from "../../assets/voxpool/maps/hearth.webp";
 import snowbell from "../../assets/voxpool/maps/snowbell.webp";
 import bonbon from "../../assets/voxpool/maps/bonbon.webp";
+import { copy, type Locale } from "./i18n";
 
-const maps = [
-  { id: "oculus", name: "天光水院", image: oculus, note: "天窗下，水光沿着顶棚游走。" },
-  { id: "sunbreak", name: "日隙", image: sunbreak, note: "贴近水面，看太阳从拱门外的云海升起。" },
-  { id: "cascade", name: "悬潮", image: cascade, note: "绕塔而上，在云端的泳池里看银河。" },
-  { id: "abyss", name: "湛渊", image: abyss, note: "潜入深池，看跳台的轮廓随水波晃动。" },
-  { id: "ember", name: "赤陶庭院", image: ember, note: "沿红墙登上拱桥，俯瞰长池。" },
-  { id: "aeropolis", name: "天空水城", image: aeropolis, note: "登上水渠，透过脚下的玻璃看云。" },
-  { id: "hearth", name: "圣诞炉边", image: hearth, note: "在炉边听一曲《祝你圣诞快乐》。" },
-  { id: "snowbell", name: "圣诞草甸", image: snowbell, note: "走过树下，草叶随脚步弯下。" },
-  { id: "bonbon", name: "糖梅舞池", image: bonbon, note: "粉色玻璃柱的倒影随水波摇晃。" },
-  { id: "pool", name: "泳池", image: pool, note: "阳光从方柱间的高窗斜照进浅水。" },
-  { id: "cornell", name: "康奈尔盒", image: cornell, note: "两侧墙面的反光给白色方柱染上了颜色。" },
-  { id: "backrooms", name: "后室", image: backrooms, note: "带上手电筒，找找通往下层的竖井。" },
-];
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { maps } = copy[locale];
+const thumbSizes = `(min-width: 92rem) 10rem, (min-width: 48rem) 10vw, ${locale === "en" ? "30vw" : "21vw"}`;
+const images = { oculus, sunbreak, cascade, abyss, ember, aeropolis, hearth, snowbell, bonbon, pool, cornell, backrooms };
+const entries = (Object.keys(images) as (keyof typeof images)[]).map((id) => ({
+  id,
+  image: images[id],
+  ...maps.items[id],
+}));
 ---
 
 <section class="vp-shell" id="maps" aria-labelledby="maps-title">
-  <h2 class="vp-title" id="maps-title">内置地图</h2>
-  <div class="atlas" role="radiogroup" aria-label="选择地图">
-    {maps.map(({ id, name, image, note }, index) => (
+  <h2 class="vp-title" id="maps-title">{maps.title}</h2>
+  <div class="atlas" role="radiogroup" aria-label={maps.select}>
+    {entries.map(({ id, name, image, note }, index) => (
       <div class="entry">
         <label>
           <input type="radio" id={`map-${id}`} name="map" checked={index === 0} />
-          <Image src={image} alt="" widths={[160,320,480]} quality={86} sizes="(min-width: 92rem) 10rem, (min-width: 48rem) 10vw, 21vw" />
+          <Image src={image} alt="" widths={[160,320,480]} quality={86} sizes={thumbSizes} />
           <span>{name}</span>
         </label>
         <figure>
-          <a href={image.src} aria-label={`查看${name}大图`}>
+          <a href={image.src} aria-label={maps.enlarge(name)}>
             <Image src={image} alt={name} widths={[480,768,1080,1600,2048]} sizes="(min-width: 92rem) 50rem, (min-width: 48rem) 54vw, 90vw" quality={88} />
           </a>
           <figcaption><b>{name}</b><span>{note}</span></figcaption>
@@ -55,21 +55,26 @@ const maps = [
   h2 { margin-block-end: 1.7rem; }
   .atlas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem .8rem; }
   .entry { display: contents; }
-  label { position: relative; cursor: pointer; font-size: .875rem; text-align: center; color: var(--vp-muted); }
-  input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
+  label { position: relative; cursor: pointer; font-size: .875rem; font-weight: 500; text-align: center; color: var(--vp-muted); }
+  label:lang(en) { font-size: clamp(.75rem, 1.35vw, .875rem); text-wrap: balance; line-height: 1.35; }
+  input { position: absolute; z-index: 1; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
   img { inline-size: 100%; background: #d6e6ed; }
   label img { margin-block-end: .4rem; transition: opacity var(--quick) var(--ease); }
-  label:hover img { opacity: .78; }
+  @media (hover: hover) {
+    label:not(:has(:checked)):hover img { opacity: .8; }
+  }
   label:has(:focus-visible) { outline: .15rem solid var(--vp-ink); outline-offset: .35rem; }
-  label:has(:checked) { color: var(--vp-accent); font-weight: 700; }
+  label:has(:checked) { color: var(--vp-accent); }
   input:checked + img { outline: .16rem solid var(--vp-accent); outline-offset: .13rem; }
   figure { display: none; grid-area: 1 / 1 / 2 / -1; }
   .entry:has(:checked) figure { display: block; }
   figure a { display: block; cursor: zoom-in; }
   figcaption { display: flex; align-items: baseline; gap: 1rem; color: var(--vp-muted); margin-block: .9rem; font-size: .95rem; }
   b { flex: none; color: var(--vp-ink); font-size: 1.15rem; }
+  figcaption:lang(en) span { min-block-size: 2lh; }
   @media(max-width: 47.999rem) {
     figcaption { display: grid; gap: .15rem; margin-block-end: .35rem; }
+    .atlas:lang(en) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media(min-width: 48rem) {
     .atlas { grid-template-columns: minmax(0, 5.6fr) repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; }
@@ -77,5 +82,6 @@ const maps = [
     .entry:nth-last-child(-n+3) label { align-self: start; }
     figure { grid-area: 1 / 1 / -1 / 2; align-self: center; margin-inline-end: min(3vw, 3rem); }
     figcaption { margin-block-end: 0; }
+    figcaption:lang(en) { display: grid; gap: .15rem; }
   }
 </style>

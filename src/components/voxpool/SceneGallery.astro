@@ -1,40 +1,46 @@
 ---
 import { Image } from "astro:assets";
-import objects from "../../assets/voxpool/objects.webp";
+import poolside from "../../assets/voxpool/objects.webp";
 import daylight from "../../assets/voxpool/daylight.webp";
 import stars from "../../assets/voxpool/stars.webp";
 import lit from "../../assets/voxpool/lit.webp";
 import dark from "../../assets/voxpool/dark.webp";
+import { copy, type Locale } from "./i18n";
 
+interface Props {
+  locale: Locale;
+}
+
+const { objects, sky, backrooms } = copy[Astro.props.locale];
 const skies = [
-  { image: daylight, time: "09:20", cover: "60%", alt: "白天，蓝天和积云映在天空水城的水渠里" },
-  { image: stars, time: "23:40", cover: "4%", alt: "深夜，星空和银河横跨水渠上方的两道横梁" },
+  { image: daylight, time: "09:20", cover: "60%", alt: sky.daylight },
+  { image: stars, time: "23:40", cover: "4%", alt: sky.stars },
 ];
 const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 83rem, 90vw", quality: 90 };
 ---
 
 <section class="vp-shell" id="objects" aria-labelledby="objects-title">
-  <header>
-    <h2 class="vp-title" id="objects-title">浮与沉</h2>
-    <p>把两颗球一起放进水里。空心金属球浮在水面，玻璃弹珠沉到池底。</p>
+  <header class="vp-heading">
+    <h2 class="vp-title" id="objects-title">{objects.title}</h2>
+    <p>{objects.body}</p>
   </header>
-  <a href={objects.src} aria-label="查看池边物品大图">
-    <Image src={objects} alt="黄鸭坐在游泳圈里，红气球飘在水面上。岸边摆着足球、海洋球、空心金属球、玻璃弹珠和手电筒。" {...wide} />
+  <a href={poolside.src} aria-label={objects.enlarge}>
+    <Image src={poolside} alt={objects.alt} {...wide} />
   </a>
 </section>
 
 <section class="vp-shell" id="sky" aria-labelledby="sky-title">
-  <header>
-    <h2 class="vp-title" id="sky-title">天空水城的昼夜</h2>
-    <p>在水渠里抬头看云。太阳、月亮、星星和云都按真实时间移动。想马上看到银河，就打开「场景」里的「天空」，把时间调到深夜，再调低云量。</p>
+  <header class="vp-heading">
+    <h2 class="vp-title" id="sky-title">{sky.title}</h2>
+    <p>{sky.body}</p>
   </header>
   <div class="pair">
     {skies.map(({ image, time, cover, alt }) => (
       <figure>
-        <a href={image.src} aria-label={`查看 ${time} 的天空大图`}>
+        <a href={image.src} aria-label={sky.enlarge(time)}>
           <Image src={image} alt={alt} widths={[480, 800, 1280, 1920]} sizes="(min-width: 92rem) 41rem, (min-width: 42rem) 44vw, 90vw" quality={92} />
         </a>
-        <figcaption><time>{time}</time>云量 {cover}</figcaption>
+        <figcaption><time>{time}</time>{sky.clouds(cover)}</figcaption>
       </figure>
     ))}
   </div>
@@ -42,22 +48,20 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
 
 <section id="backrooms" aria-labelledby="backrooms-title">
   <div class="vp-shell">
-    <header>
-      <h2 class="vp-title" id="backrooms-title">探入后室</h2>
-      <p>从竖井跳到下层，先看清走廊尽头是什么。生存模式里的史莱姆会追着你跑，拿手电筒照它，它就往后缩。</p>
+    <header class="vp-heading">
+      <h2 class="vp-title" id="backrooms-title">{backrooms.title}</h2>
+      <p>{backrooms.body}</p>
     </header>
     <label>
       <Image src={dark} alt="" {...wide} />
-      <Image src={lit} alt="打开手电筒，圆形光斑照出堵在走廊里的史莱姆。关掉后，只剩它的黑影和右侧门洞透出的黄光。" {...wide} />
-      <span>手电筒<input type="checkbox" role="switch" aria-label="手电筒" checked /></span>
+      <Image src={lit} alt={backrooms.alt} {...wide} />
+      <span>{backrooms.flashlight}<input type="checkbox" role="switch" aria-label={backrooms.flashlight} checked /></span>
     </label>
   </div>
 </section>
 
 <style>
   section { padding-block-start: var(--vp-space); }
-  header { display: grid; align-items: end; gap: 1rem; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
-  p { color: var(--vp-muted); font-size: clamp(1rem, 1.36vw, 1.2rem); line-height: 1.85; text-wrap: pretty; }
   a { display: block; cursor: zoom-in; }
   img { width: 100%; }
   .pair { display: grid; gap: 1.5rem; }
@@ -77,7 +81,8 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
   @media (min-width: 42rem) {
     .pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
   }
-  @media (min-width: 54rem) {
-    header { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 41.999rem) {
+    span { position: static; background: none; justify-content: space-between; padding: 1rem 0 0; }
+    #backrooms { padding-block-end: calc(var(--vp-space) - 1rem); }
   }
 </style>

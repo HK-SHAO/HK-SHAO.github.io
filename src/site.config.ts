@@ -24,11 +24,21 @@ export type Contact = { id: "bilibili" | "xiaohongshu" | "douyin" | "qq" | "gith
   | { copy: string; copied: string }
 );
 
-export const contacts: Contact[] = [
+export const contactsFor = (locale: "zh" | "en"): Contact[] => [
   { id: "bilibili", label: "Bilibili", href: site.profiles.bilibili },
-  { id: "xiaohongshu", label: "小红书", href: site.profiles.xiaohongshu },
-  { id: "douyin", label: "抖音", copy: "22836750253", copied: "抖音号已复制，去抖音搜索就能找到我" },
-  { id: "qq", label: "QQ", copy: "2063597709", copied: "QQ 号已复制，去 QQ 搜索就能找到我" },
+  { id: "xiaohongshu", label: locale === "en" ? "RedNote" : "小红书", href: site.profiles.xiaohongshu },
+  {
+    id: "douyin",
+    label: locale === "en" ? "Douyin" : "抖音",
+    copy: "22836750253",
+    copied: locale === "en" ? "ID copied. Search for it in Douyin." : "抖音号已复制，去抖音搜索就能找到我",
+  },
+  {
+    id: "qq",
+    label: "QQ",
+    copy: "2063597709",
+    copied: locale === "en" ? "ID copied. Search for it in QQ." : "QQ 号已复制，去 QQ 搜索就能找到我",
+  },
   { id: "github", label: "GitHub", href: site.profiles.github },
 ];
 
