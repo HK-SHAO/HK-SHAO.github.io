@@ -1,47 +1,41 @@
 export const profile = {
   name: "烧风",
   alias: "HK-SHAO",
-  summary: "QQ: 2063597709",
-  introduction: "关注 AI Agent、图形、数学与互联网技术",
-  interests: ["AI", "Graphics", "DSP", "Math", "Web"],
+  introduction: "产品人，做平台，也做工具。",
 } as const;
 
 export type TimelineItem = {
   period: string;
   title: string;
   detail?: string;
-  place: "job" | "campus";
 };
 
 export const roles: TimelineItem[] = [
-  { place: "job", period: "2025.10 — 至今", title: "字节跳动", detail: "AI 生视频与创意特效玩法工作流" },
-  { place: "job", period: "2024.07 — 2025.10", title: "腾讯", detail: "智能体平台与多智能体工作流（Owner）" },
-  { place: "job", period: "2023.07 — 2024.02", title: "腾讯 PCG · 实习", detail: "智能体方向，留用答辩第一名" },
-  { place: "job", period: "2023.01 — 2023.04", title: "腾讯 PCG · 实习", detail: "大模型评测与观测平台（Owner）" },
+  { period: "2025.10 — 至今", title: "字节跳动", detail: "AI 生视频与创意特效玩法工作流" },
+  { period: "2024.07 — 2025.10", title: "腾讯", detail: "智能体平台与多智能体工作流（Owner）" },
+  { period: "2023.07 — 2024.02", title: "腾讯 PCG · 实习", detail: "智能体方向，留用答辩第一名" },
+  { period: "2023.01 — 2023.04", title: "腾讯 PCG · 实习", detail: "大模型评测与观测平台（Owner）" },
   {
-    place: "campus",
     period: "2022.09 — 2023.06",
     title: "SCNU 软件协会 · 会长",
     detail: "同年创建并主持椰风游戏开发社",
   },
   {
-    place: "job",
     period: "2022.07 — 2022.09",
     title: "Cocos（厦门雅基软件）· 实习",
     detail: "内容研发部与市场部，游戏优化、原型开发与社区生态",
   },
-  { place: "job", period: "2022.01 — 2022.03", title: "腾讯 PCG · 实习", detail: "社交平台开发组，技术研发" },
+  { period: "2022.01 — 2022.03", title: "腾讯 PCG · 实习", detail: "社交平台开发组，技术研发" },
   {
-    place: "campus",
     period: "2021.09 — 2022.06",
     title: "SCNU 软件协会技术部 · 部长",
     detail: "搭建解密平台，开设讲座与课程",
   },
-  { place: "job", period: "2021.07 — 2021.09", title: "腾讯 CSIG · 实习", detail: "技术研发" },
-  { place: "campus", period: "2020.09 — 2024.06", title: "华南师范大学", detail: "人工智能学院 · 软件工程" },
+  { period: "2021.07 — 2021.09", title: "腾讯 CSIG · 实习", detail: "技术研发" },
+  { period: "2020.09 — 2024.06", title: "华南师范大学", detail: "人工智能学院 · 软件工程" },
 ];
 
-export const jobs = roles.filter((item) => item.place === "job");
+export const milestones = roles.filter(({ title }) => ["字节跳动", "腾讯", "华南师范大学"].includes(title));
 
 export const awards = [
   { value: "全国一等奖", label: "腾讯 × 清华高校微信小程序应用开发赛 · 游戏类第一名（2021）" },

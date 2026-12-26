@@ -22,7 +22,7 @@ const { src, title, label, open = false, ratio = "16 / 9", scale = 1 } = Astro.p
       <Icon name="arrow" />
     </a>
   </summary>
-  <div class="stage shape-squircle">
+  <div class="stage">
     <iframe src={src} title={title} loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe>
   </div>
 </details>
@@ -36,19 +36,12 @@ const { src, title, label, open = false, ratio = "16 / 9", scale = 1 } = Astro.p
 </script>
 
 <style>
-  .mdx-demo { margin-block: 2rem; padding: 0.35rem; border-radius: var(--radius); background: var(--surface); }
-  summary { display: flex; align-items: center; gap: 0.4em; min-height: var(--tap); list-style: none; }
-  summary::-webkit-details-marker, summary::marker { display: none; content: none; }
+  .mdx-demo { margin-block: 2rem; }
+  summary { display: flex; align-items: center; gap: 0.5em; min-height: var(--tap); list-style: none; font-size: var(--text-ui); font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
   summary > span { flex: 1; }
-  .open { display: grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); margin-inline-start: auto; color: var(--muted); }
-  .stage { aspect-ratio: var(--ratio, 16 / 9); overflow: hidden; border-radius: var(--radius); background: var(--paper-deep); }
-  iframe { display: block; width: calc(100% * var(--scale, 1)); height: calc(100% * var(--scale, 1)); border: 0; transform: scale(calc(1 / var(--scale, 1))); transform-origin: 0 0; }
-  @media (hover: hover) and (pointer: fine) {
-    .open:hover, .open:hover :global(svg) { color: var(--ink); }
-    .open:hover :global(svg) { transform: translate(0.15rem, -0.15rem); }
-    .open :global(svg) { transition: transform var(--duration-ui) var(--ease-out), color var(--duration-ui) var(--ease-out); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .open:hover :global(svg) { transform: none; }
-  }
+  .open { display: grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); margin-inline-end: -0.75rem; color: var(--muted); }
+  .stage { aspect-ratio: var(--ratio); overflow: hidden; background: var(--recess); }
+  iframe { display: block; width: calc(100% * var(--scale)); height: calc(100% * var(--scale)); border: 0; transform: scale(calc(1 / var(--scale))); transform-origin: 0 0; }
+  @media (hover: hover) and (pointer: fine) { .open:hover { color: var(--accent); } }
 </style>

@@ -1,19 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageIntro from "../../components/PageIntro.astro";
-import PostList from "../../components/PostList.astro";
+import YearList from "../../components/YearList.astro";
 import { getPosts } from "../../utils/content";
 
 const posts = await getPosts();
 ---
 
 <BaseLayout title="文章" description="烧风的文章">
-  <div class="page-shell listing">
+  <div class="page-shell">
     <PageIntro title="文章" />
-    <PostList items={posts} />
+    <YearList items={posts} href={(id) => `/blog/${id}/`} />
   </div>
 </BaseLayout>
-
-<style>
-  .listing { padding-block-end: var(--space-section); }
-</style>

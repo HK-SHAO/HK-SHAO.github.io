@@ -22,7 +22,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
-    "shiki": "^4.8.1",
+    "shiki": "^4.8.2",
     "typescript": "^6.0.3",
     "vite-plus": "catalog:"
   },

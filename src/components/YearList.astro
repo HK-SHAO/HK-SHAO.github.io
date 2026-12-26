@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  items: CollectionEntry<"entries">[];
+  href: (id: string) => string;
+  heading?: "h2" | "h3";
+  dense?: boolean;
+}
+
+const { items, href, heading: Heading = "h2", dense = false } = Astro.props;
+const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
+---
+
+<div class:list={["years", { dense }]}>
+  {[...years].map(([year, entries]) => (
+    <section aria-label={year ? `${year} 年` : undefined}>
+      <span class="year" aria-hidden="true">{year}</span>
+      <ul>
+        {entries.map(({ id, data }) => {
+          const picture = dense ? undefined : (data.thumbnail ?? data.cover);
+          return (
+            <li>
+              <a href={href(id)}>
+                <div>
+                  <Heading>{data.title}</Heading>
+                  <p>{data.description}</p>
+                </div>
+                {picture && <Image src={picture} alt="" widths={[220, 440, 660].filter((width) => width <= picture.width)} sizes="(min-width: 48rem) 192px, 104px" quality={80} />}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  section { display: grid; }
+  section + section { margin-top: var(--space-3); }
+  .year { color: var(--muted); font-size: var(--text-ui); font-variant-numeric: tabular-nums; line-height: 1.4; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  a { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; padding-block: 0.85rem; }
+  a :global(img) { flex: none; width: 6.5rem; aspect-ratio: 4 / 3; object-fit: cover; }
+  :is(h2, h3) { margin: 0 0 0.3rem; font-size: 1.25rem; line-height: 1.45; }
+  p { max-width: 38em; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+  .dense :is(h2, h3) { font-size: var(--text-body); }
+  .dense p { font-size: var(--text-ui); }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover :is(h2, h3) { color: var(--accent); }
+  }
+  @media (min-width: 48rem) {
+    section { grid-template-columns: 1fr 3fr; }
+    section + section { margin-top: 2.5rem; }
+    .year { padding-top: 1.15rem; font-size: 1.25rem; }
+    a { padding-block: 1rem; }
+    a :global(img) { width: 12rem; aspect-ratio: 3 / 2; }
+    :is(h2, h3) { font-size: 1.625rem; }
+    p { font-size: 1.0625rem; }
+    .dense .year { padding-top: 0.75rem; font-size: 1rem; }
+    .dense a { padding-block: 0.75rem; }
+    .dense :is(h2, h3) { font-size: 1.1875rem; }
+  }
+</style>

@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { PAGE_TAG, WORK_TAG } from "./tags";
-import { workPath, workRedirects } from "./work-routes";
+import { featuredWorks, workPath, workRedirects } from "./work-routes";
 
 type Entry = CollectionEntry<"entries">;
 
@@ -36,4 +36,9 @@ export async function getPosts() {
 
 export async function getWorks() {
   return (await getListedEntries()).filter(isWork).sort(byWorkDate);
+}
+
+export async function getFeatured() {
+  const works = await getWorks();
+  return featuredWorks.flatMap((id) => works.find((work) => work.id === id) ?? []);
 }

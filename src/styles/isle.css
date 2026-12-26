@@ -1,4 +1,4 @@
-@import "./viewport.css";
+@import "./shared.css";
 
 :root {
   color-scheme: light;
@@ -10,6 +10,8 @@
   --tide: oklch(94% 0.025 174);
   --sun: oklch(87% 0.147 86);
   --rust: oklch(48% 0.136 34);
+  --poster: #f1482f;
+  --accent: var(--rust);
   --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
   --gutter: max(clamp(1.15rem, 5vw, 4rem), var(--safe-inline));
   --space: clamp(3rem, 6vw, 5.5rem);
@@ -92,7 +94,7 @@
   gap: 0 clamp(1rem, 3.6vw, 2.75rem);
 }
 .mast a,
-.colophon a {
+.colophon nav a {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
@@ -111,12 +113,21 @@
   padding-bottom: var(--safe-bottom);
 }
 .colophon .isle-shell {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding-block: 1.5rem 1rem;
   border-top: 1px solid var(--rule);
 }
-.colophon a {
+.colophon nav a {
   gap: 0.5rem;
   font-size: 0.875rem;
   color: var(--muted);
+}
+.colophon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
 }
 .colophon span {
   font-family: var(--serif);

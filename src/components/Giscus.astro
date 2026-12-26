@@ -21,16 +21,15 @@ const { term } = Astro.props;
   data-strict={term ? "1" : "0"}
   data-lang={site.language}
 >
-  <h2 class="comments-title" id="comments-title">评论</h2>
+  <h2 id="comments-title">评论</h2>
   <div class="giscus" data-giscus-mount></div>
-  <noscript><p class="comments-fallback">评论需要启用 JavaScript。</p></noscript>
+  <noscript><p>评论需要启用 JavaScript。</p></noscript>
 </section>
 
 <style>
-  .comments { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .comments-title { margin-bottom: 1.5rem; font-size: var(--text-heading); font-weight: 600; letter-spacing: -0.02em; }
-  .giscus { min-height: 10rem; }
-  .comments-fallback { color: var(--muted); font-size: var(--text-sm); }
+  .comments { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  h2 { margin-bottom: 1.5rem; font-size: 1.375rem; }
+  :is(p, .giscus) { color: var(--muted); }
 </style>
 
 <script>
@@ -52,23 +51,34 @@ const { term } = Astro.props;
       "data-reactions-enabled": "1",
       "data-emit-metadata": "0",
       "data-input-position": "top",
-      "data-theme": theme(),
       "data-lang": host.dataset.lang ?? "zh-CN",
-      "data-loading": "lazy",
     };
     if (host.dataset.term) attrs["data-term"] = host.dataset.term;
 
     const script = document.createElement("script");
     for (const [key, value] of Object.entries(attrs)) script.setAttribute(key, value);
     script.crossOrigin = "anonymous";
+    script.onerror = () => {
+      script.remove();
+      mount.textContent = "评论暂时连不上，稍后刷新再试。";
+    };
     script.async = true;
-    mount.append(script);
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        script.setAttribute("data-theme", theme());
+        mount.append(script);
+      },
+      { rootMargin: "800px" },
+    ).observe(host);
 
     const sync = () =>
       mount
         .querySelector<HTMLIFrameElement>("iframe.giscus-frame")
         ?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
 
-    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme-resolved"] });
+    addEventListener("themechange", sync);
+    mount.addEventListener("load", sync, { capture: true });
   }
 </script>

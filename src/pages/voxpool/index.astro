@@ -3,19 +3,35 @@ import { Image, getImage } from "astro:assets";
 import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
 import MapGallery from "../../components/voxpool/MapGallery.astro";
 import SceneGallery from "../../components/voxpool/SceneGallery.astro";
-import Community from "../../components/voxpool/Community.astro";
+import Contacts from "../../components/Contacts.astro";
 import hero from "../../assets/voxpool/hero.webp";
 import mobile from "../../assets/voxpool/mobile.webp";
 import platform from "../../assets/voxpool/platform.webp";
-import poster from "../../assets/voxpool/poster.webp";
+import christmas from "../../assets/voxpool/christmas.webp";
+import dive from "../../assets/voxpool/poster-dive.webp";
+import flashlight from "../../assets/voxpool/flashlight.webp";
+import light from "../../assets/voxpool/light.webp";
+import sky from "../../assets/voxpool/sky.webp";
+import slime from "../../assets/voxpool/slime.webp";
+import water from "../../assets/voxpool/water.webp";
 import { voxpoolDescription, voxpoolName } from "../../utils/voxpool-brand";
+import { contacts, type Contact } from "../../site.config";
 import { voxpoolLinks as links } from "../../utils/voxpool-links";
 
 const portrait = await getImage({ src: mobile, widths: [480, 768, 1120, 1440], quality: 88 });
-const contacts = [
-  ["B 站主页", links.creator],
-  ["爱发电", links.support],
-  ["联系烧风", links.email],
+const glyphs = [
+  { title: "低头见水", image: water, alt: "从正上方俯看，白瓷砖地面里挖出一个「水」字泳池，小黄鸭坐在游泳圈里" },
+  { title: "迎面见光", image: light, alt: "红墙上镂空一个「光」字，太阳停在笔画交叉处，小黄鸭浮在水面上" },
+  { title: "抬头见天", image: sky, alt: "在漆黑的泳池里抬头，屋顶镂空一个「天」字，银河从笔画里穿过" },
+];
+const snapshots = [
+  { title: "麻烦关灯", image: flashlight, alt: "深夜的草坪上，手电筒照出一大群小黄鸭，全都盯着镜头" },
+  { title: "多待一会", image: christmas, alt: "暮色里，泳池两岸和尽头的山坡上站满亮着灯的圣诞树，小黄鸭浮在水面上" },
+  { title: "借过一下", image: slime, alt: "黄色房间的门外就是蓝色泳池，一团透明的史莱姆堵在门口，小黄鸭在旁边等着" },
+];
+const channels: Contact[] = [
+  { id: "qq", label: "QQ 群", copy: links.qqGroup, copied: "群号已复制，去 QQ 搜索就能加入" },
+  ...contacts.filter(({ id }) => id !== "qq"),
 ];
 ---
 
@@ -47,12 +63,26 @@ const contacts = [
     </div>
   </section>
 
+  <section class="series" aria-labelledby="glyphs-title">
+    <header class="vp-shell">
+      <h2 class="vp-title" id="glyphs-title">一座泳池，一个字</h2>
+      <p>世界宽 16 格，和点阵汉字一样宽。在地上凿出「水」，在墙上开出「光」，在屋顶留出「天」，再等太阳和银河走到笔画里。</p>
+    </header>
+    <ul class="glyphs">
+      {glyphs.map(({ title, image, alt }) => (
+        <li>
+          <Image src={image} {alt} widths={[640,960,1280,1600]} sizes="(min-width: 42rem) 34vw, 100vw" quality={86} />
+          <h3>{title}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <MapGallery />
 
   <section class="studio">
     <div class="vp-shell split">
       <div class="copy">
-        <p class="vp-label">创造模式</p>
         <h2 class="vp-title">搭一座跳台</h2>
         <p>用 16 个方块把跳台搭到水面上方。走上八级台阶，正对着天光水院的月洞门。</p>
         <a href={links.guide}>查看搭建步骤 <span aria-hidden="true">→</span></a>
@@ -63,27 +93,40 @@ const contacts = [
 
   <SceneGallery />
 
+  <section class="series vp-shell" aria-labelledby="snapshots-title">
+    <header>
+      <h2 class="vp-title" id="snapshots-title">池边抓拍</h2>
+      <p>半夜被手电筒照醒的小黄鸭，平安夜替太阳值班的圣诞树，堵在泳池门口的史莱姆。都用方块搭成，直接在体素池核里拍下来，没有修图。</p>
+    </header>
+    <ul class="snapshots" tabindex="0" aria-labelledby="snapshots-title">
+      {snapshots.map(({ title, image, alt }) => (
+        <li>
+          <Image src={image} {alt} widths={[480,800,1200,1600]} sizes="(min-width: 92rem) 27rem, (min-width: 42rem) 30vw, 78vw" quality={86} />
+          <h3>{title}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="vp-shell split print" id="poster">
-    <a class="print-link" href={poster.src} aria-label="查看《入水》海报大图">
-      <Image src={poster} alt="体素池核海报，彩色金属球从白瓷楼梯滚进水里" widths={[360,560,900,1200]} sizes="(min-width: 54rem) 36vw, 82vw" quality={92} />
+    <a class="print-link" href={dive.src} aria-label="查看《入水》海报大图">
+      <Image src={dive} alt="体素池核海报，彩色金属球从白瓷楼梯滚进水里" widths={[360,560,900,1200]} sizes="(min-width: 54rem) 36vw, 82vw" quality={92} />
     </a>
     <div class="copy">
-      <p class="vp-label">海报作品</p>
       <h2 class="vp-title">入水</h2>
       <p>108 颗空心金属球从楼梯上滚下来，落水后又浮出水面。把镜头降到贴近水面的位置，就能在同一颗球上看见天窗和池底。</p>
       <p>VOXPOOL 以 3600 × 4800 的分辨率渲染这张照片，每个像素采样 64 次。</p>
       <div class="actions">
-        <a href={poster.src} download="VOXPOOL.webp">保存海报 ↓</a>
+        <a href={dive.src} download="VOXPOOL.webp">保存海报 ↓</a>
         <a href={links.video + "?t=69"}>看金属球入水 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  <section class="vp-shell end" aria-label="交流">
-    <Community />
-    <nav aria-label="创作者">
-      {contacts.map(([label, href]) => <a href={href}>{label} <span aria-hidden="true">↗</span></a>)}
-    </nav>
+  <section class="vp-shell end" aria-labelledby="end-title">
+    <h2 class="vp-title" id="end-title">来玩，来聊</h2>
+    <Contacts items={channels} />
+    <p>喜欢体素池核，可以在<a href={links.support}>爱发电</a>支持它，也可以<a href={links.email}>写信</a>告诉我。</p>
   </section>
 </VoxpoolLayout>
 
@@ -95,11 +138,11 @@ const contacts = [
   .intro { position: relative; display: grid; gap: 1rem; padding-block: 0 2.3rem; margin-block-start: -1.25rem; }
   h1 img { width: 100%; filter: brightness(0) invert(1); }
   .intro p { font-size: clamp(1.1rem, 1.6vw, 1.55rem); font-weight: 500; letter-spacing: .03em; }
-  .actions, .actions a, nav, nav a { display: flex; align-items: center; }
-  .actions, nav { flex-wrap: wrap; gap: .5rem clamp(1.1rem, 2vw, 2rem); }
-  .actions a, nav a { min-block-size: 2.9rem; gap: .55rem; text-decoration: none; font-weight: 600; }
+  .actions, .actions a { display: flex; align-items: center; }
+  .actions { flex-wrap: wrap; gap: .5rem clamp(1.1rem, 2vw, 2rem); }
+  .actions a { min-block-size: 2.9rem; gap: .55rem; text-decoration: none; font-weight: 600; }
   .intro a:hover { color: #b4ebff; }
-  .primary { padding-inline: 1.2rem; background: white; color: #07295d; transition: background .2s var(--vp-ease); }
+  .primary { padding-inline: 1.2rem; background: white; color: #07295d; transition: background var(--quick) var(--ease); }
   .intro .primary:hover { background: #b4ebff; color: #06204b; }
   .primary:focus-visible { outline-color: white; }
   .film svg { inline-size: 1.7rem; }
@@ -112,17 +155,25 @@ const contacts = [
   .split { display: grid; gap: 2rem; padding-block: var(--vp-space); align-items: center; }
   .studio { background: #e2eef8; }
   .copy { display: grid; justify-items: start; gap: 1.15rem; }
-  .copy p:not(.vp-label) { max-width: 24em; font-size: clamp(1rem, 1.36vw, 1.2rem); color: var(--vp-muted); line-height: 1.9; }
-  .copy a, nav a { color: var(--vp-accent); font-weight: 650; }
+  .copy p { max-width: 24em; font-size: clamp(1rem, 1.36vw, 1.2rem); color: var(--vp-muted); line-height: 1.9; }
+  .copy a { color: var(--vp-accent); font-weight: 650; }
   .copy > a { display: flex; align-items: center; gap: .7em; min-height: 2.75rem; text-decoration: none; }
-  .copy a:hover, nav a:hover { text-decoration: underline; }
-  .print-link { width: min(90%, 31rem); justify-self: center; box-shadow: 0 1.4rem 3rem -.8rem #09295130, 0 .1rem .4rem #09295114; cursor: zoom-in; transition: transform .35s var(--vp-ease); }
+  .copy a:hover { text-decoration: underline; }
+  .series { padding-block-start: var(--vp-space); }
+  .series header { display: grid; align-items: end; gap: 1rem; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
+  .series p { color: var(--vp-muted); font-size: clamp(1rem, 1.36vw, 1.2rem); line-height: 1.85; }
+  .series ul { display: grid; margin: 0; padding: 0; list-style: none; }
+  .series img { width: 100%; }
+  .series h3 { padding-block: .9rem; font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+  .glyphs h3 { padding-inline: max(var(--vp-gutter), var(--safe-inline)); }
+  .glyphs img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+  .snapshots { grid-auto-flow: column; grid-auto-columns: 78vw; gap: .75rem; margin-inline: calc(-1 * max(var(--vp-gutter), var(--safe-inline))) !important; padding-inline: max(var(--vp-gutter), var(--safe-inline)) !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--vp-gutter), var(--safe-inline)); scrollbar-width: none; }
+  .snapshots li { scroll-snap-align: start; }
+  .print-link { width: min(90%, 31rem); justify-self: center; box-shadow: 0 1.4rem 3rem -.8rem #09295130, 0 .1rem .4rem #09295114; cursor: zoom-in; transition: transform var(--quick) var(--ease); }
   .print-link:hover { transform: translateY(-.35rem); }
-  .end nav { padding-block: 1rem; gap: .1rem 1.6rem; font-size: .92rem; }
-  @media(max-width: 30rem) {
-    .end nav { justify-content: space-between; gap: .25rem; }
-    .end nav a { gap: .25em; font-size: .86rem; }
-  }
+  .end { display: grid; gap: 1.5rem; padding-block: var(--vp-space); }
+  .end p { color: var(--vp-muted); }
+  .end p a { padding-block: .6rem; text-decoration-color: var(--vp-accent); }
   @media(min-width: 48.001rem) {
     .hero { display: grid; align-items: center; min-height: clamp(28rem, 48vw, 54rem); }
     picture { position: absolute; inset: 0; }
@@ -133,7 +184,14 @@ const contacts = [
     .resources { justify-content: end; }
     .intro .actions a { min-block-size: 3.3rem; }
   }
+  @media(min-width: 42rem) {
+    .series ul { grid-template-columns: repeat(3, 1fr); }
+    .glyphs img { aspect-ratio: 5 / 7; }
+    .glyphs h3 { padding-inline: 1.5rem; }
+    .snapshots { grid-auto-flow: row; gap: 1rem; margin-inline: 0 !important; padding-inline: 0 !important; overflow: visible; }
+  }
   @media(min-width: 54rem) {
+    .series header { grid-template-columns: 1fr 1fr; }
     .split { grid-template-columns: 4fr 6fr; gap: 5vw; }
     .studio h2 { font-size: min(4vw, 3.15rem); }
     .print { grid-template-columns: 1fr 1fr; }

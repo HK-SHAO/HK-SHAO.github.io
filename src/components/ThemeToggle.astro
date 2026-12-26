@@ -2,52 +2,29 @@
 import Icon from "./Icon.astro";
 ---
 
-<button class="theme-toggle pressable shape-round" type="button" aria-label="跟随系统外观，切换至浅色" data-theme-toggle>
-  <span class="theme-icon theme-icon-system"><Icon name="system" /></span>
-  <span class="theme-icon theme-icon-light"><Icon name="sun" /></span>
-  <span class="theme-icon theme-icon-dark"><Icon name="moon" /></span>
+<button class="theme-toggle pressable" type="button" data-theme-toggle>
+  <span class="sun"><Icon name="sun" /></span>
+  <span class="moon"><Icon name="moon" /></span>
 </button>
 
 <script>
-  const root = document.documentElement;
-  const button = document.querySelector("[data-theme-toggle]");
-  const next = { system: "light", light: "dark", dark: "system" } as const;
-  const labels = {
-    system: "跟随系统外观，切换至浅色",
-    light: "浅色外观，切换至深色",
-    dark: "深色外观，切换至跟随系统",
-  } as const;
-
-  const pref = () => (root.dataset.theme === "light" || root.dataset.theme === "dark" ? root.dataset.theme : "system");
-
-  const updateLabel = () => {
-    if (button instanceof HTMLButtonElement) button.setAttribute("aria-label", labels[pref()]);
-  };
-
-  button?.addEventListener("click", () => {
-    const following = next[pref()];
-    root.dataset.theme = following;
-    try {
-      if (following === "system") localStorage.removeItem("theme");
-      else localStorage.setItem("theme", following);
-    } catch {}
-    dispatchEvent(new Event("themechange"));
-  });
-
-  new MutationObserver(updateLabel).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  updateLabel();
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  if (button) {
+    const label = () => {
+      const night = document.documentElement.dataset.themeResolved === "dark";
+      button.setAttribute("aria-label", night ? "开灯，换成白天" : "关灯，换成夜晚");
+    };
+    label();
+    addEventListener("themechange", label);
+    button.addEventListener("click", () => dispatchEvent(new Event("themetoggle")));
+  }
 </script>
 
 <style>
-  .theme-toggle { display: grid; width: var(--tap); min-height: var(--tap); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); cursor: pointer; place-items: center; justify-self: end; }
-  .theme-icon { display: grid; grid-area: 1 / 1; place-items: center; opacity: 0; transform: scale(0.95); transition: opacity var(--duration-ui) var(--ease-out), transform var(--duration-ui) var(--ease-out); }
-  :global(:root[data-theme="system"]) .theme-icon-system,
-  :global(:root[data-theme="light"]) .theme-icon-light,
-  :global(:root[data-theme="dark"]) .theme-icon-dark { opacity: 1; transform: scale(1); }
-  @media (hover: hover) and (pointer: fine) {
-    .theme-toggle:hover { background: var(--surface); color: var(--ink); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .theme-icon { transform: none; transition: opacity var(--duration-ui) var(--ease-out); }
-  }
+  .theme-toggle { display: grid; width: var(--tap); height: var(--tap); margin-inline-end: -0.7rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; place-items: center; }
+  span { grid-area: 1 / 1; }
+  .sun { opacity: calc(1 - var(--night)); transform: rotate(calc(var(--night) * 90deg)) scale(calc(1 - var(--night) * 0.5)); }
+  .moon { opacity: var(--night); transform: rotate(calc(var(--night) * 90deg - 90deg)) scale(calc(0.5 + var(--night) * 0.5)); }
+  .theme-toggle :global(svg) { display: block; width: 1.35rem; height: 1.35rem; }
+  @media (scripting: none) { .theme-toggle { visibility: hidden; } }
 </style>

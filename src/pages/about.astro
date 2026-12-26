@@ -1,55 +1,35 @@
 ---
 import { getEntry, render } from "astro:content";
-import avatar from "../assets/avatar.svg";
-import TagList from "../components/TagList.astro";
+import Cat from "../components/Cat.astro";
+import Contacts from "../components/Contacts.astro";
 import Giscus from "../components/Giscus.astro";
-import PageIntro from "../components/PageIntro.astro";
 import Prose from "../components/Prose.astro";
 import { profile } from "../data/profile";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../site.config";
+import "../layouts/article.css";
 
 const entry = await getEntry("entries", "about");
 const { Content } = entry ? await render(entry) : { Content: null };
 ---
 
 <BaseLayout title="关于" description="关于烧风（HK-SHAO）">
-  <article class="page-shell about-page">
-    <PageIntro title="关于" />
-    <div class="about-profile">
-      <img src={avatar.src} width={avatar.width} height={avatar.height} alt="烧风的头像" loading="eager" decoding="async" />
-      <div>
-        <h2>{profile.name} <span>{profile.alias}</span></h2>
-        <p>{profile.introduction}</p>
-        <TagList items={profile.interests} label="关注领域" />
-        <div class="text-links">
-          <a href="/resume/">简历</a>
-          <a href={site.profiles.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={site.profiles.bilibili} target="_blank" rel="noreferrer">Bilibili</a>
-        </div>
-      </div>
-    </div>
-    {Content && <div class="about-copy"><Prose><Content /></Prose></div>}
+  <article class="article-shell">
+    <header>
+      <div class="portrait"><Cat /></div>
+      <h1>{profile.name}<span>{profile.alias}</span></h1>
+      <p>{profile.introduction}</p>
+      <Contacts />
+    </header>
+    {Content && <Prose><Content /></Prose>}
     <Giscus />
   </article>
 </BaseLayout>
 
 <style>
-  .about-page { padding-bottom: 4rem; }
-  .about-page :global(.page-intro) { text-align: center; }
-  .about-profile { display: grid; grid-template-columns: 1fr; align-items: center; gap: 2rem; max-width: 48rem; margin-bottom: var(--space-section); text-align: center; }
-  .about-profile > img { width: 7rem; justify-self: center; filter: var(--filter-avatar); }
-  h2 { margin-bottom: 0.75rem; font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 600; line-height: 1.2; }
-  h2 span { color: var(--muted); font-size: 0.5em; font-weight: 520; letter-spacing: 0.08em; }
-  .about-profile p { margin-bottom: 1.5rem; color: var(--muted); font-size: var(--text-body); }
-  .about-profile :global(.tag-list) { margin-bottom: 1.5rem; justify-content: center; }
-  .text-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; font-size: var(--text-sm); }
-  .about-copy { max-width: 48rem; }
-  @media (min-width: 40.0625rem) {
-    .about-page { padding-bottom: var(--space-section); }
-    .about-page :global(.page-intro) { text-align: start; }
-    .about-profile { grid-template-columns: 10rem minmax(0, 1fr); gap: clamp(2rem, 7vw, 5rem); margin-top: 4rem; text-align: start; }
-    .about-profile > img { width: 10rem; justify-self: stretch; }
-    .about-profile :global(.tag-list), .text-links { justify-content: flex-start; }
-  }
+  header { margin-bottom: 3rem; }
+  .portrait { width: 8rem; margin-bottom: 1.75rem; }
+  h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-bottom: 0.5rem; font-size: var(--text-page); line-height: 1.2; }
+  h1 span { color: var(--muted); font-size: 1.125rem; font-weight: 400; }
+  header > p { margin-bottom: 1.5rem; color: var(--muted); font-size: var(--text-body); }
+  @media (min-width: 48rem) { .portrait { width: 10rem; } }
 </style>

@@ -22,12 +22,10 @@ const { items } = Astro.props;
 </ol>
 
 <style>
-  .timeline { padding: 0; margin-block: 2rem; list-style: none; }
-  li { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding-block: var(--space-row); border-bottom: 1px solid var(--line); }
-  time { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: lining-nums tabular-nums; }
-  strong { display: block; font-weight: 600; }
-  p { margin: 0.25rem 0 0; color: var(--muted); font-size: var(--text-ui); }
-  @media (min-width: 40.0625rem) {
-    li { grid-template-columns: 9rem 1fr; gap: 1.5rem; }
-  }
+  .timeline { padding: 0; margin-block: 0 2rem; list-style: none; }
+  li { display: grid; gap: 0.1rem; padding-block: 0.7rem; line-height: 1.6; }
+  time { color: var(--muted); font-size: var(--text-meta); font-variant-numeric: tabular-nums; }
+  strong { font-weight: 600; }
+  p { margin: 0.1rem 0 0; color: var(--muted); font-size: var(--text-ui); }
+  @media (min-width: 40rem) { li { grid-template-columns: 10.5rem 1fr; gap: 1.5rem; } time { line-height: calc(1.6 * var(--text-body)); } }
 </style>

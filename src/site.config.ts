@@ -9,20 +9,32 @@ export const site = {
   analytics: "G-BV3YSXZYJX",
   icp: "20222718",
   themeColor: {
-    light: "#fff8ea",
-    dark: "#171512",
+    light: "#f7f8fa",
+    dark: "#14161c",
   },
   profiles: {
     github: "https://github.com/HK-SHAO",
     bilibili: "https://space.bilibili.com/24046148",
+    xiaohongshu: "https://www.xiaohongshu.com/user/profile/5f513e510000000001002d76",
   },
 } as const;
 
+export type Contact = { id: "bilibili" | "xiaohongshu" | "douyin" | "qq" | "github"; label: string } & (
+  | { href: string }
+  | { copy: string; copied: string }
+);
+
+export const contacts: Contact[] = [
+  { id: "bilibili", label: "Bilibili", href: site.profiles.bilibili },
+  { id: "xiaohongshu", label: "小红书", href: site.profiles.xiaohongshu },
+  { id: "douyin", label: "抖音", copy: "22836750253", copied: "抖音号已复制，去抖音搜索就能找到我" },
+  { id: "qq", label: "QQ", copy: "2063597709", copied: "QQ 号已复制，去 QQ 搜索就能找到我" },
+  { id: "github", label: "GitHub", href: site.profiles.github },
+];
+
 export const navigation = [
-  { href: "/", label: "首页" },
   { href: "/works/", label: "作品" },
   { href: "/blog/", label: "文章" },
-  { href: "/links/", label: "友链" },
   { href: "/about/", label: "关于" },
 ] as const;
 

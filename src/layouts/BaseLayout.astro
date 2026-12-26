@@ -22,10 +22,11 @@ interface Props {
   updatedAt?: Date | undefined;
   tags?: string[];
   noindex?: boolean;
+  overlay?: boolean;
 }
 
 const AVATAR: SocialImage = { src: "/icon-512.png", width: 512, height: 512 };
-const { title = site.title, description = site.description, image, type = "website", publishedAt, updatedAt, tags = [], noindex = false } = Astro.props;
+const { title = site.title, description = site.description, image, type = "website", publishedAt, updatedAt, tags = [], noindex = false, overlay = false } = Astro.props;
 const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url);
 const socialImage = image ?? AVATAR;
@@ -46,7 +47,7 @@ const socialImage = image ?? AVATAR;
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={site.language} href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="me" href={site.profiles.github} />
+    {Object.values(site.profiles).map((href) => <link rel="me" href={href} />)}
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="alternate" href="/rss.xml" type="application/rss+xml" title={site.title} />
     <meta property="og:type" content={type} />
@@ -69,16 +70,17 @@ const socialImage = image ?? AVATAR;
     <meta name="twitter:image" content={new URL(socialImage.src, site.url)} />
     <meta name="twitter:image:alt" content={image ? `${title}封面` : "烧风（HK-SHAO）"} />
     <title>{pageTitle}</title>
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })} />
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link shape-round" href="#content">跳至正文</a>
-    <SiteHeader />
+    <a class="skip-link" href="#content">跳至正文</a>
+    <SiteHeader overlay={overlay} />
     <main id="content"><slot /></main>
     <SiteFooter />
   </body>
 </html>
 
 <style>
-  .skip-link { border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); }
+  .skip-link { background: var(--ink); color: var(--paper); }
 </style>

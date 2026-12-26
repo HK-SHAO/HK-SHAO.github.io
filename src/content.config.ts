@@ -13,6 +13,7 @@ const entries = defineCollection({
       updatedAt: z.coerce.date().optional(),
       tags: z.array(z.string().min(1)).default([]).transform(normalizeTags),
       cover: image().optional(),
+      thumbnail: image().optional(),
       visibility: z.enum(["public", "unlisted", "excluded"]).default("public"),
       comment: z.boolean().default(true),
       commentTerm: z.string().optional(),

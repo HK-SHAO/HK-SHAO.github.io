@@ -1,4 +1,4 @@
-@import "./viewport.css";
+@import "./shared.css";
 
 :root {
   color-scheme: light;
@@ -7,10 +7,13 @@
   --vp-muted: #465f76;
   --vp-accent: #103aba;
   --vp-line: #c6d4e0;
+  --muted: var(--vp-muted);
+  --accent: var(--vp-accent);
   --vp-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --vp-gutter: clamp(1rem, 5vw, 6rem);
   --vp-space: clamp(3.6rem, 8vw, 8rem);
-  --vp-ease: cubic-bezier(0.22, 0.68, 0.12, 1);
+  --ink: var(--vp-ink);
+  --paper: var(--vp-paper);
   background: var(--vp-paper);
   color: var(--vp-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -34,7 +37,6 @@ h2,
 h3 {
   text-wrap: balance;
   line-height: 1.2;
-  letter-spacing: -0.035em;
 }
 p {
   text-wrap: pretty;
@@ -73,18 +75,4 @@ input {
 .vp-title {
   font-size: clamp(2rem, 4.4vw, 4rem);
   font-weight: 650;
-}
-.vp-label {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--vp-accent);
-  font: 600 0.8rem/1.4 var(--vp-mono);
-  letter-spacing: 0.065em;
-}
-.vp-label::before {
-  content: "";
-  inline-size: 0.7rem;
-  aspect-ratio: 1;
-  background: currentColor;
 }

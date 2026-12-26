@@ -10,30 +10,49 @@ const { light, dark } = site.themeColor;
 
 <script is:inline>
   {
+    // The only owner of the theme. Send "themetoggle" to switch; "themechange" follows every resolved change.
     const root = document.documentElement;
     const media = matchMedia("(prefers-color-scheme: dark)");
     const colors = Array.from(document.querySelectorAll("meta[name='theme-color']"));
     const systemColors = colors.map((color) => color.content);
-    const apply = () => {
-      const pref = root.dataset.theme;
-      const systemTheme = media.matches ? "dark" : "light";
-      root.dataset.themeResolved = pref === "system" ? systemTheme : pref;
-      colors.forEach((color, index) => {
-        color.content = pref === "system" ? systemColors[index] : systemColors[pref === "dark" ? 1 : 0];
-      });
-    };
-    const sync = () => {
+    const system = () => (media.matches ? "dark" : "light");
+    const read = () => {
       try {
-        const stored = localStorage.getItem("theme");
-        root.dataset.theme = stored === "light" || stored === "dark" ? stored : "system";
-      } catch {}
-      apply();
+        return localStorage.getItem("theme");
+      } catch {
+        return root.dataset.theme;
+      }
     };
-    addEventListener("themechange", apply);
-    addEventListener("storage", ({ key }) => {
-      if (key === "theme" || key === null) sync();
+    const write = (theme) => {
+      try {
+        if (theme === "system") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", theme);
+      } catch {}
+    };
+    const apply = (choice) => {
+      const theme = choice === "light" || choice === "dark" ? choice : "system";
+      const resolved = theme === "system" ? system() : theme;
+      const changed = root.dataset.themeResolved !== resolved;
+      root.dataset.theme = theme;
+      root.dataset.themeResolved = resolved;
+      colors.forEach((color, index) => {
+        color.content = systemColors[theme === "system" ? index : Number(theme === "dark")];
+      });
+      if (changed) dispatchEvent(new Event("themechange"));
+    };
+    addEventListener("themetoggle", () => {
+      const next = root.dataset.themeResolved === "dark" ? "light" : "dark";
+      const theme = next === system() ? "system" : next;
+      write(theme);
+      apply(theme);
     });
-    media.addEventListener("change", apply);
-    sync();
+    addEventListener("storage", ({ key }) => {
+      if (key === "theme" || key === null) apply(read());
+    });
+    addEventListener("pageshow", ({ persisted }) => {
+      if (persisted) apply(read());
+    });
+    media.addEventListener("change", () => apply(root.dataset.theme));
+    apply(read());
   }
 </script>

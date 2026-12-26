@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { workHref } from "../utils/work-routes";
+
+interface Props {
+  work: CollectionEntry<"entries">;
+  heading?: "h2" | "h3";
+  size?: "wide" | "half" | "small";
+}
+
+const { work, heading: Heading = "h3", size = "small" } = Astro.props;
+const { title, description, cover } = work.data;
+const widths = { wide: [780, 1200, 1800, 2400], half: [780, 1200, 1600], small: [400, 780, 1110] }[size];
+const sizes = {
+  wide: "(min-width: 80rem) 1200px, 100vw",
+  half: "(min-width: 80rem) 588px, (min-width: 48rem) 50vw, 100vw",
+  small: "(min-width: 80rem) 384px, (min-width: 48rem) 33vw, 50vw",
+}[size];
+---
+
+<a class:list={["tile", size]} href={workHref(work.id)}>
+  <span class="frame">
+    {cover && <Image src={cover} alt="" widths={widths.filter((width) => width <= cover.width)} sizes={sizes} quality={80} />}
+  </span>
+  <Heading>{title}</Heading>
+  <p>{description}</p>
+</a>
+
+<style>
+  .tile { display: block; }
+  .frame { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: var(--recess); }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--calm) var(--ease); }
+  .tile :is(h2, h3) { margin: 1rem 0 0.35rem; font-size: 1.375rem; line-height: 1.35; }
+  p { max-width: 34em; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+  .small .frame { aspect-ratio: 3 / 2; }
+  .small :is(h2, h3) { margin-top: 0.75rem; font-size: var(--text-body); }
+  .small p { font-size: var(--text-meta); }
+  :is(.wide, .half) .frame { margin-inline: calc(-1 * var(--gutter)); }
+  .tile:active .frame :global(img) { transform: scale(1.015); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .tile:hover .frame :global(img) { transform: scale(1.025); }
+  }
+  @media (min-width: 48rem) {
+    :is(.wide, .half) .frame { margin-inline: 0; }
+    .tile :is(h2, h3) { margin-top: 1.25rem; font-size: 1.75rem; }
+    .wide .frame { aspect-ratio: 2; }
+    .wide :is(h2, h3) { font-size: 2.25rem; }
+    .small :is(h2, h3) { margin-top: 1rem; font-size: 1.25rem; }
+    .small p { font-size: var(--text-ui); }
+  }
+</style>

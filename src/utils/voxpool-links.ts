@@ -10,7 +10,6 @@ export const voxpoolLinks = {
   web: voxpoolWeb,
   toy: "https://www.bilibili.com/toy/voxpool/index.html",
   shadertoy: "https://github.com/HK-SHAO/VOXPOOL",
-  creator: "https://space.bilibili.com/24046148",
   support: "https://afdian.com/a/shaofun",
   email: "mailto:m@shao.fun",
   qqGroup: "1109927352",

@@ -1,19 +1,36 @@
 ---
-import ProjectList from "../components/ProjectList.astro";
 import PageIntro from "../components/PageIntro.astro";
+import WorkTile from "../components/WorkTile.astro";
+import YearList from "../components/YearList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getWorks } from "../utils/content";
+import { getFeatured, getWorks } from "../utils/content";
+import { featuredWorks, workHref } from "../utils/work-routes";
 
-const works = await getWorks();
+const featured = await getFeatured();
+const rest = (await getWorks()).filter(({ id }) => !featuredWorks.includes(id));
+const pictured = rest.filter(({ data }) => data.cover);
+const listed = rest
+  .filter(({ data }) => !data.cover)
+  .sort((left, right) => Number(right.data.publishedAt) - Number(left.data.publishedAt));
 ---
 
 <BaseLayout title="作品" description="烧风的软件、游戏与图形项目">
-  <div class="page-shell listing">
+  <div class="page-shell">
     <PageIntro title="作品" />
-    <ProjectList items={works} heading="h2" />
+    <div class="featured">
+      {featured.map((work, index) => <WorkTile work={work} heading="h2" size={index === 0 ? "wide" : "half"} />)}
+    </div>
+    <div class="pictured">{pictured.map((work) => <WorkTile work={work} heading="h2" />)}</div>
+    <YearList items={listed} href={workHref} dense />
   </div>
 </BaseLayout>
 
 <style>
-  .listing { padding-block-end: var(--space-section); }
+  .featured { display: grid; gap: var(--space-4) 1.5rem; }
+  .pictured { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; margin-block: var(--space-5); }
+  @media (min-width: 48rem) {
+    .featured { grid-template-columns: 1fr 1fr; }
+    .featured > :global(:first-child) { grid-column: 1 / -1; }
+    .pictured { grid-template-columns: repeat(3, 1fr); gap: 3.5rem 1.5rem; }
+  }
 </style>

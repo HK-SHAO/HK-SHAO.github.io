@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import hero from "../assets/musicbox/hero.webp";
 import mark from "../assets/musicbox/mark.svg?url";
 import LandingHeader from "../components/LandingHeader.astro";
+import Contacts from "../components/Contacts.astro";
 import WebAppHead from "../components/WebAppHead.astro";
 import { site } from "../site.config";
 import { musicboxLinks as links } from "../utils/musicbox-links";
@@ -27,7 +28,7 @@ const social = await getImage({ src: hero, width: 1200, height: 630, fit: "cover
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#190f0e" />
+    <meta name="theme-color" content="#0b0604" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={mark} />
     <meta property="og:type" content={notes ? "article" : "website"} />
@@ -56,8 +57,9 @@ const social = await getImage({ src: hero, width: 1200, height: 630, fit: "cover
     <slot />
     <footer class="mb-footer">
       <div class="mb-shell mb-footer-inner">
-        <a href="/">烧风 <span lang="en">HK-SHAO</span></a>
+        <Contacts />
         <nav aria-label="相关作品">
+          <a href="/">烧风 <span lang="en">shao.fun</span></a>
           <a href={links.voxpool}>体素池核 <span lang="en">VOXPOOL</span></a>
         </nav>
       </div>

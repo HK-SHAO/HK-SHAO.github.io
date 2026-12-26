@@ -12,10 +12,12 @@ const { items } = Astro.props;
 ---
 
 <nav class="mdx-link-row" aria-label="相关链接">
-  {items.map(({ label, href }) => <a class="pressable shape-round" href={href} target="_blank" rel="noreferrer">{label}<span aria-hidden="true">↗</span></a>)}
+  {items.map(({ label, href }) => <a class="pressable" href={href} rel="noreferrer">{label}</a>)}
 </nav>
 
 <style>
   .mdx-link-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 2rem; }
-  a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding-inline: 1rem; border: 1px solid var(--line); border-radius: var(--radius-pill); text-decoration: none; }
+  a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 1.25rem; background: var(--recess); font-size: var(--text-ui); font-weight: 600; text-decoration: none; }
+  a:first-child { background: var(--ink); color: var(--paper); }
+  @media (hover: hover) and (pointer: fine) { a:not(:first-child):hover { color: var(--accent); } }
 </style>

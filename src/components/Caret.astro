@@ -8,10 +8,7 @@
     background: currentColor;
     clip-path: polygon(15% 20%, 85% 50%, 15% 80%);
     transform-origin: 50% 55%;
-    transition: transform var(--duration-ui) var(--ease-out);
+    transition: transform var(--calm) var(--ease);
   }
   :global(details[open]) .caret { transform: rotate(90deg); }
-  @media (prefers-reduced-motion: reduce) {
-    .caret { transition: none; }
-  }
 </style>

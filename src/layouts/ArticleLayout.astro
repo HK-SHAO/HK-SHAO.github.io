@@ -17,15 +17,15 @@ interface Props {
 }
 
 const { entry, headings = [] } = Astro.props;
-const { title, description, publishedAt, updatedAt, tags, cover, license, comment, commentTerm, visibility } = entry.data;
+const { title, description, publishedAt, updatedAt, tags, cover, thumbnail, license, comment, commentTerm, visibility } = entry.data;
 const date = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long" });
 const isWork = tags.includes(WORK_TAG);
 const isPage = tags.includes(PAGE_TAG);
-const back = isWork ? { href: "/works/", label: "作品" } : isPage ? { href: "/about/", label: "关于" } : { href: "/blog/", label: "文章" };
 const visibleTags = tags.filter((tag) => !RESERVED_TAGS.has(tag));
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const canonical = new URL(Astro.url.pathname, site.url).toString();
-const socialImage = cover ? { src: cover.src, width: cover.width, height: cover.height } : undefined;
+const picture = cover ?? thumbnail;
+const socialImage = picture && { src: picture.src, width: picture.width, height: picture.height };
 const schema = isPage
   ? {
       "@context": "https://schema.org",
@@ -39,7 +39,7 @@ const schema = isPage
         name: site.name,
         alternateName: site.alias,
         url: site.url,
-        sameAs: [site.profiles.github, site.profiles.bilibili],
+        sameAs: Object.values(site.profiles),
       },
     }
   : {
@@ -64,46 +64,70 @@ const schema = isPage
   </Fragment>
   <article class="article-shell">
     <header class="article-header">
-      <a class="back-link" href={back.href}>{back.label}</a>
       <h1>{title}</h1>
       <p>{description}</p>
       <div class="article-meta">
-        {publishedAt && <time datetime={publishedAt.toISOString()}>发布于 {date.format(publishedAt)}</time>}
-        {updatedAt && <span>更新于 {date.format(updatedAt)}</span>}
-        {visibleTags.length > 0 && <span>{visibleTags.join(" · ")}</span>}
+        {publishedAt && <time datetime={publishedAt.toISOString()}>{date.format(publishedAt)}</time>}
+        {updatedAt && updatedAt > (publishedAt ?? 0) && <time datetime={updatedAt.toISOString()}>{date.format(updatedAt)}更新</time>}
       </div>
     </header>
-    {cover && <Image class="article-cover shape-squircle" src={cover} alt="" widths={[720, 1200]} sizes="(max-width: 800px) 100vw, 720px" />}
-    {toc.length >= 3 && (
-      <nav class="toc" aria-label="目录">
-        <details>
-          <summary><Caret />目录 · {toc.length}</summary>
-          <ul>
-            {toc.map((heading) => (
-              <li data-depth={heading.depth}><a href={`#${heading.slug}`}>{heading.text}</a></li>
-            ))}
-          </ul>
-        </details>
-      </nav>
-    )}
-    <Prose><slot /></Prose>
+    {cover && <Image class="article-cover" src={cover} alt="" widths={[780, 1296]} sizes="(min-width: 48rem) 648px, 100vw" loading="eager" fetchpriority="high" />}
+    <div class="article-body">
+      {toc.length >= 3 && (
+        <nav class="toc" aria-label="目录">
+          <details>
+            <summary><Caret />目录</summary>
+            <ul>
+              {toc.map(({ depth, slug, text }) => <li data-depth={depth}><a href={`#${slug}`}>{text}</a></li>)}
+            </ul>
+          </details>
+          <script is:inline>
+            {
+              const links = new Map([...document.querySelectorAll(".toc a")].map((link) => [link.hash, link]));
+              const details = document.querySelector(".toc details");
+              const wide = matchMedia("(min-width: 75rem)");
+              const sync = () => (details.open = wide.matches);
+              sync();
+              wide.addEventListener("change", sync);
+              addEventListener("DOMContentLoaded", () => {
+                const headings = [...document.querySelectorAll(".prose :is(h2, h3)[id]")];
+                let marked;
+                const mark = () => {
+                  const current = headings.findLast((heading) => heading.getBoundingClientRect().top < innerHeight / 3);
+                  const link = current && links.get(`#${encodeURIComponent(current.id)}`);
+                  if (link === marked) return;
+                  marked?.removeAttribute("aria-current");
+                  link?.setAttribute("aria-current", "true");
+                  marked = link;
+                };
+                const observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66%" });
+                for (const heading of headings) observer.observe(heading);
+              });
+            }
+          </script>
+        </nav>
+      )}
+      <Prose><slot /></Prose>
+    </div>
     <LicenseNotice content={license.content} code={license.code} />
     {comment !== false && <Giscus term={commentTerm} />}
   </article>
 </BaseLayout>
 
 <style>
-  .toc { --toc-indent: 1.1em; margin-block: 0 2.5rem; font-size: var(--text-sm); line-height: 1.5; }
-  summary { display: flex; width: fit-content; align-items: center; gap: 0.4em; cursor: pointer; color: var(--muted); font-weight: 600; list-style: none; }
-  summary::-webkit-details-marker, summary::marker { display: none; content: none; }
-  @media (hover: hover) and (pointer: fine) {
-    summary:hover { color: var(--ink); }
-  }
-  ul { padding: 0; margin: 0.4rem 0 0; padding-inline-start: var(--toc-indent); list-style: none; }
-  li { margin-block: 0.08rem; }
-  li[data-depth="3"] { padding-inline-start: var(--toc-indent); }
-  .toc a { color: var(--muted); }
-  @media (hover: hover) and (pointer: fine) {
-    .toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
+  .article-body { position: relative; }
+  .toc { margin-bottom: 2rem; color: var(--muted); font-size: var(--text-ui); line-height: 1.5; }
+  summary { display: flex; align-items: center; gap: 0.4em; width: fit-content; min-height: var(--tap); cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  li[data-depth="3"] { padding-inline-start: 1.25em; }
+  .toc a { display: block; padding-block: 0.7rem; }
+  .toc a[aria-current] { color: var(--accent); }
+  @media (hover: hover) and (pointer: fine) { :is(summary, .toc a):hover { color: var(--accent); } }
+  @media (min-width: 75rem) {
+    .toc { position: absolute; inset-block: 0; right: calc(100% + 3.5rem); width: 13.75rem; margin: 0; font-size: var(--text-meta); }
+    details { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; scrollbar-width: thin; }
+    details[open] summary { display: none; }
+    .toc a { padding-block: 0.3rem; }
   }
 </style>

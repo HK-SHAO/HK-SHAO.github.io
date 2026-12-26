@@ -4,19 +4,22 @@ import { navigation } from "../site.config";
 import avatar from "../assets/avatar.png";
 import ThemeToggle from "./ThemeToggle.astro";
 
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const pathname = Astro.url.pathname;
-const isCurrent = (href: string) => href === "/" ? pathname === href : pathname.startsWith(href);
 ---
 
-<header class="site-header">
-  <div class="header-inner page-shell">
-    <a class="brand" href="/" aria-label="烧风，返回首页">
+<header class:list={["site-header", { overlay }]}>
+  <div class="page-shell">
+    <a class="brand" href="/" aria-label="烧风，首页" aria-current={pathname === "/" ? "page" : undefined}>
       <Image src={avatar} width={36} height={36} densities={[1, 2, 3]} loading="eager" alt="" />
-      <span>烧风</span>
     </a>
     <nav aria-label="主导航">
-      {navigation.map((item) => (
-        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+      {navigation.map(({ href, label }) => (
+        <a href={href} aria-current={pathname.startsWith(href) ? "page" : undefined}>{label}</a>
       ))}
     </nav>
     <ThemeToggle />
@@ -24,36 +27,20 @@ const isCurrent = (href: string) => href === "/" ? pathname === href : pathname.
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 10; padding-top: var(--safe-top); background: linear-gradient(to bottom, var(--paper) -200%, transparent); }
-  .site-header::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 200%; pointer-events: none; backdrop-filter: var(--blur); mask: linear-gradient(to bottom, black 25%, transparent); }
-  @supports not (mask: linear-gradient(black, transparent)) {
-    .site-header::before { height: 100%; background: linear-gradient(to bottom, var(--paper), transparent); }
-  }
-  .header-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; min-height: var(--header-row-h); }
-  .brand { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-width: var(--tap); min-height: var(--tap); gap: 0.7rem; color: var(--ink); font-size: var(--text-ui); font-weight: 600; letter-spacing: 0.08em; }
-  .brand :global(img) { width: 2rem; height: 2rem; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
-  .brand span { display: none; }
-  nav { display: flex; justify-self: center; max-width: 100%; gap: 0; overflow-x: auto; scrollbar-width: none; }
-  nav::-webkit-scrollbar { display: none; }
-  nav a { display: inline-flex; flex: none; align-items: center; min-height: var(--tap); padding-inline: 0.5rem; color: var(--muted); font-size: var(--text-xs); font-weight: 560; text-underline-offset: 0.3em; }
-  nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+  .site-header { position: relative; z-index: 2; padding-top: var(--safe-top); }
+  .page-shell { display: flex; align-items: center; min-height: var(--header); }
+  .brand { display: grid; width: var(--tap); height: var(--tap); margin-inline-end: auto; align-items: center; }
+  .brand :global(img) { border-radius: 50%; }
+  nav { display: flex; }
+  nav a { display: flex; align-items: center; min-height: var(--tap); padding-inline: 0.85rem; font-size: var(--text-ui); font-weight: 500; text-underline-offset: 0.45em; text-decoration-thickness: 2px; }
+  nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); }
   @media (hover: hover) and (pointer: fine) {
-    nav a:hover { color: var(--ink); text-decoration: underline; }
+    nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
   }
-  @media (min-width: 22.5625rem) {
-    nav { gap: 0.25rem; }
-    nav a { padding-inline: 0.65rem; font-size: var(--text-sm); }
-  }
-  @media (min-width: 40.0625rem) {
-    .brand :global(img) { width: 2.25rem; height: 2.25rem; }
-    nav a { padding-inline: 0.9rem; font-size: var(--text-sm); }
-  }
-  @media (min-width: 55.0625rem) {
-    .header-inner { grid-template-columns: 1fr auto 1fr; }
-    .brand span { display: inline; }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .site-header { background: var(--surface-solid); }
-    .site-header::before { display: none; }
+  .overlay { position: absolute; inset: 0 0 auto; }
+  .overlay::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -3rem; background: linear-gradient(var(--sky-scrim) 45%, transparent); pointer-events: none; }
+  .overlay { --sky-scrim: color-mix(in oklab, oklch(15% 0.03 270 / 0.78) var(--dark), oklch(100% 0 0 / 0.42)); }
+  @media (min-width: 48rem) {
+    nav a { padding-inline: 1.1rem; font-size: 1rem; }
   }
 </style>

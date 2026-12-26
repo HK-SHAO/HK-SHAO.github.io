@@ -8,11 +8,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul class="friend-list">
+<ul>
   {items.map(({ name, href, avatar }) => (
     <li>
-      <a class="pressable" href={href} target="_blank" rel="noreferrer">
-        <img class="shape-round" src={avatar} alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      <a class="pressable" href={href} rel="noreferrer">
+        <img src={avatar.src} alt="" width="64" height="64" loading="lazy" decoding="async" />
         {name}
       </a>
     </li>
@@ -20,10 +20,13 @@ const { items } = Astro.props;
 </ul>
 
 <style>
-  .friend-list { display: grid; grid-template-columns: 1fr; gap: 0.35rem; padding: 0; margin: 0; list-style: none; }
-  a { display: flex; align-items: center; gap: 0.85rem; min-height: var(--tap); padding-inline: 0.15rem; color: var(--ink); font-size: var(--text-ui); font-weight: 560; }
-  img { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; object-fit: cover; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
-  @media (min-width: 40.0625rem) {
-    .friend-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; padding: 0; margin: 0; list-style: none; }
+  a { display: flex; align-items: center; gap: 0.9rem; min-height: 4rem; font-weight: 600; overflow-wrap: anywhere; }
+  img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; background: var(--recess); }
+  @media (hover: hover) and (pointer: fine) { a:hover { color: var(--accent); } }
+  @media (min-width: 48rem) {
+    ul { grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; }
+    a { gap: 1.25rem; font-size: 1.125rem; }
+    img { width: 4rem; height: 4rem; }
   }
 </style>

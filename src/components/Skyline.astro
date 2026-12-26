@@ -1,0 +1,96 @@
+---
+import { getImage } from "astro:assets";
+import day from "../assets/home/wall-day.webp";
+import dayTall from "../assets/home/wall-day-tall.webp";
+import night from "../assets/home/wall-night.webp";
+import nightTall from "../assets/home/wall-night-tall.webp";
+import Cat from "./Cat.astro";
+
+const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const frames = [
+  { when: "(width < 48rem)", widths: [780, 1080, 1440] },
+  { when: "(width >= 48rem)", widths: [1440, 2160, 2880] },
+];
+const skies = await Promise.all(
+  [
+    { theme: "light", shots: [dayTall, day] },
+    { theme: "dark", shots: [nightTall, night] },
+  ].map(async ({ theme, shots }) => ({
+    theme,
+    sources: await Promise.all(
+      frames.map(async ({ when, widths }, index) => ({
+        when,
+        srcset: (await getImage({ src: shots[index]!, widths, format: "webp", quality: 80 })).srcSet.attribute,
+      })),
+    ),
+  })),
+);
+---
+
+<div class="skyline">
+  <div class="wall" role="img" aria-label="一面立在泳池里的红墙，凿穿了“烧风”两个字。光从笔画里穿过，落在水底，水面上漂着一只套泳圈的小黄鸭。">
+    {skies.map(({ theme, sources }) => (
+      <picture data-sky={theme}>
+        {sources.map(({ when, srcset }) => (
+          <source srcset={srcset} sizes="100vw" type="image/webp" media={`(prefers-color-scheme: ${theme}) and ${when}`} data-when={when} />
+        ))}
+        <img src={EMPTY} width={day.width} height={day.height} alt="" decoding="async" fetchpriority="high" />
+      </picture>
+    ))}
+  </div>
+  <div class="page-shell"><Cat /></div>
+</div>
+<script is:inline>
+  {
+    const root = document.documentElement;
+    const skies = [...document.querySelectorAll("[data-sky]")];
+    const point = (sky, on) => {
+      for (const source of sky.querySelectorAll("source")) source.media = on ? source.dataset.when : "not all";
+    };
+    const load = async (sky) => {
+      if (sky.dataset.state !== "idle") return;
+      sky.dataset.state = "loading";
+      const image = sky.querySelector("img");
+      image.fetchPriority = "auto";
+      point(sky, true);
+      await image.decode().catch(() => {});
+      sky.dataset.state = "ready";
+    };
+    for (const sky of skies) {
+      const shown = sky.dataset.sky === root.dataset.themeResolved;
+      point(sky, shown);
+      sky.dataset.state = shown ? "ready" : "idle";
+    }
+    const loadAll = () => skies.forEach(load);
+    addEventListener("themechange", loadAll, { once: true });
+    addEventListener(
+      "load",
+      () => {
+        if (!navigator.connection?.saveData) (window.requestIdleCallback ?? setTimeout)(loadAll);
+      },
+      { once: true },
+    );
+  }
+</script>
+
+<style>
+  .skyline { position: relative; }
+  .wall { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; max-height: 88svh; background: var(--recess); }
+  picture { position: absolute; inset: 0 0 auto; }
+  img { width: 100%; }
+  [data-sky="dark"] { opacity: var(--night); }
+  [data-state] img { transition: opacity var(--calm) var(--ease); }
+  :is([data-state="idle"], [data-state="loading"]) img { opacity: 0; }
+  .page-shell { position: absolute; inset: auto 0 -0.6rem; display: flex; justify-content: flex-end; pointer-events: none; }
+  .page-shell :global(.cat) { width: 6rem; pointer-events: auto; }
+  @media (width >= 48rem) {
+    .wall { aspect-ratio: 1.7; max-height: 80svh; min-height: 36vw; }
+    picture { top: -11vw; }
+    .page-shell { bottom: -1rem; }
+    .page-shell :global(.cat) { width: 9rem; }
+  }
+  @media (width >= 72rem) {
+    .wall { aspect-ratio: 2.05; }
+    .page-shell :global(.cat) { width: 11rem; }
+  }
+</style>

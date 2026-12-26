@@ -68,12 +68,8 @@ const { label, shell } = Astro.props;
   }
 
   @media (max-width: 36rem) {
-    nav {
-      inline-size: 100%;
-    }
-
-    .site-home {
-      margin-inline-start: auto;
+    nav :global(a[href*="#"]) {
+      display: none;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 interface Props {
-  id?: string;
+  id: string;
 }
 
 const { id } = Astro.props;
@@ -12,7 +12,9 @@ const { id } = Astro.props;
 </div>
 
 <style>
-  .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
-  h2 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.25rem); font-weight: 600; letter-spacing: -0.03em; }
-  .section-heading > :global(:is(a, span)) { color: var(--muted); font-size: var(--text-sm); }
+  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  h2 { margin: 0; font-size: var(--text-section); line-height: 1.3; }
+  .section-heading > :global(a) { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--muted); font-size: var(--text-ui); }
+  .section-heading > :global(a:hover) { color: var(--accent); }
+  @media (min-width: 48rem) { .section-heading { margin-bottom: 1.75rem; } }
 </style>

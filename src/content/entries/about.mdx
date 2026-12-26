@@ -5,25 +5,14 @@ updatedAt: 2026-09-15
 tags: [Page, About]
 ---
 
-import LinkRow from "../../components/mdx/LinkRow.astro";
 import Timeline from "../../components/mdx/Timeline.astro";
-import { roles } from "../../data/profile";
-
-我是烧风，产品人，做平台，也做工具。
+import { milestones } from "../../data/profile";
 
 ## 现在
 
-AI Agent RD & 业余时间写图形、声音与游戏相关的工具，代码开源，多数能直接在浏览器里打开。
+做 AI Agent 的研发。业余时间写图形、声音与游戏相关的工具，代码开源，多数能直接在浏览器里打开。
 
-## 关注
-
-- Deeplearning、AI Agent & Harness
-- HPC、Compiler、PL Theory
-- Gaming、Graphics、HCI
-
-## 经历
-
-<Timeline items={roles} />
+一直在关注深度学习与 Agent Harness、高性能计算、编译器与编程语言理论，还有游戏、图形和人机交互。
 
 ## 过去
 
@@ -33,9 +22,8 @@ AI Agent RD & 业余时间写图形、声音与游戏相关的工具，代码开
 
 毕业入职腾讯，2025 年转到字节。
 
-<LinkRow items={[
-  { label: "GitHub", href: "https://github.com/HK-SHAO" },
-  { label: "Google Scholar", href: "https://scholar.google.com/citations?user=h5y9AhQAAAAJ" },
-  { label: "哔哩哔哩", href: "https://space.bilibili.com/24046148" },
-  { label: "Shadertoy", href: "https://www.shadertoy.com/user/shaofun" },
-]} />
+## 经历
+
+<Timeline items={milestones} />
+
+论文记录在 [Google Scholar](https://scholar.google.com/citations?user=h5y9AhQAAAAJ)，着色器在 [Shadertoy](https://www.shadertoy.com/user/shaofun)。每一段经历见[简历](/resume/)，常去的地方见[友链](/links/)。

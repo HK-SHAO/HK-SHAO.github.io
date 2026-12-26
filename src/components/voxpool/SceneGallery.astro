@@ -26,7 +26,7 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
 <section class="vp-shell" id="sky" aria-labelledby="sky-title">
   <header>
     <h2 class="vp-title" id="sky-title">天空水城的昼夜</h2>
-    <p>在水渠里抬头看云。打开「场景」里的「天空」，把时间调到深夜，调低云量找银河。</p>
+    <p>在水渠里抬头看云。太阳、月亮、星星和云都按真实时间移动。想马上看到银河，就打开「场景」里的「天空」，把时间调到深夜，再调低云量。</p>
   </header>
   <div class="pair">
     {skies.map(({ image, time, cover, alt }) => (
@@ -44,11 +44,11 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
   <div class="vp-shell">
     <header>
       <h2 class="vp-title" id="backrooms-title">探入后室</h2>
-      <p>从竖井跳到下层，选中手电筒照亮走廊。换到别的物品，看看哪扇门后还亮着。</p>
+      <p>从竖井跳到下层，先看清走廊尽头是什么。生存模式里的史莱姆会追着你跑，拿手电筒照它，它就往后缩。</p>
     </header>
     <label>
       <Image src={dark} alt="" {...wide} />
-      <Image src={lit} alt="打开手电筒，圆形光斑照亮前方的门洞。关掉后，只剩左侧房间透出的黄光。" {...wide} />
+      <Image src={lit} alt="打开手电筒，圆形光斑照出堵在走廊里的史莱姆。关掉后，只剩它的黑影和右侧门洞透出的黄光。" {...wide} />
       <span>手电筒<input type="checkbox" role="switch" aria-label="手电筒" checked /></span>
     </label>
   </div>
@@ -66,11 +66,11 @@ const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 
   #backrooms { background: #101316; color: var(--vp-paper); --vp-muted: #c7cdd3; margin-block-start: var(--vp-space); padding-block-end: var(--vp-space); }
   label { display: grid; position: relative; cursor: pointer; }
   label img { grid-area: 1 / 1; }
-  label img + img { transition: opacity .2s var(--vp-ease); }
+  label img + img { transition: opacity var(--quick) var(--ease); }
   label:has(input:not(:checked)) img + img { opacity: 0; }
   span { position: absolute; inset: auto clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem) auto; display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem; background: #101316e6; color: white; font-size: .94rem; border-radius: 2rem; }
-  input { appearance: none; cursor: pointer; margin: 0; width: 2.75rem; padding: .2rem; border-radius: 2rem; background: #67727a; transition: background .2s var(--vp-ease); }
-  input::before { content: ""; display: block; background: white; width: 1.15rem; aspect-ratio: 1; border-radius: 50%; transition: transform .2s var(--vp-ease); }
+  input { appearance: none; cursor: pointer; margin: 0; width: 2.75rem; padding: .2rem; border-radius: 2rem; background: #67727a; transition: background var(--quick) var(--ease); }
+  input::before { content: ""; display: block; background: white; width: 1.15rem; aspect-ratio: 1; border-radius: 50%; transition: transform var(--quick) var(--ease); }
   input:checked { background: #ffda66; }
   input:checked::before { transform: translateX(1.2rem); background: #101316; }
   input:focus-visible { outline-color: white; }

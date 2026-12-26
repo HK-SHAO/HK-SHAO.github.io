@@ -10,11 +10,17 @@ export const isle = {
   paper: "/isle/whitepaper/",
 } as const;
 
+export const musicbox = { id: "musicbox", home: "/musicbox/" } as const;
+
+export const featuredWorks: string[] = [voxpool.id, isle.id, musicbox.id];
+
 export const workPath = (id: string) => `/works/${id}/`;
 
 export const workRedirects: Record<string, string> = {
   [workPath(voxpool.id)]: voxpool.home,
   [workPath(isle.id)]: isle.home,
-  [workPath("musicbox")]: "/musicbox/",
+  [workPath(musicbox.id)]: musicbox.home,
   "/voxpool/capybara/": voxpool.home,
 };
+
+export const workHref = (id: string) => workRedirects[workPath(id)] ?? workPath(id);

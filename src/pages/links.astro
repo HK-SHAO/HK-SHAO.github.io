@@ -2,40 +2,28 @@
 import FriendList from "../components/FriendList.astro";
 import Giscus from "../components/Giscus.astro";
 import PageIntro from "../components/PageIntro.astro";
-import { friends, rings } from "../data/friends";
+import { communities, friends } from "../data/friends";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const me = {
-  name: "烧风",
-  link: "https://shao.fun/",
-  avatar: "https://github.com/HK-SHAO.png",
-};
 ---
 
-<BaseLayout title="友链" description="烧风的友链">
-  <article class="page-shell links-page">
+<BaseLayout title="友链" description="烧风的朋友和常去的社区">
+  <div class="page-shell">
     <PageIntro title="友链" />
     <FriendList items={friends} />
-    <section class="links-group" aria-labelledby="rings-title">
-      <h2 id="rings-title">链接</h2>
-      <FriendList items={rings} />
+    <section aria-labelledby="communities-title">
+      <h2 id="communities-title">社区</h2>
+      <FriendList items={communities} />
     </section>
-    <section class="links-exchange" aria-labelledby="exchange-title">
-      <h2 id="exchange-title">交换</h2>
-      <pre class="shape-round"><code>{`- name: ${me.name}
-  link: ${me.link}
-  avatar: ${me.avatar}`}</code></pre>
+    <section aria-labelledby="exchange-title">
+      <h2 id="exchange-title">交换友链</h2>
+      <p>在下面留言，写上你的名字和网址。</p>
     </section>
     <Giscus />
-  </article>
+  </div>
 </BaseLayout>
 
 <style>
-  .links-page { padding-bottom: 4rem; }
-  .links-group, .links-exchange { margin-top: 3rem; }
-  h2 { margin-bottom: 1rem; font-size: var(--text-heading); font-weight: 600; letter-spacing: -0.02em; }
-  pre { overflow-x: auto; padding: var(--space-inset); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; }
-  @media (min-width: 40.0625rem) {
-    .links-page { padding-bottom: var(--space-section); }
-  }
+  section { margin-top: var(--space-4); }
+  h2 { margin-bottom: 1rem; font-size: 1.375rem; }
+  p { margin: 0; color: var(--muted); }
 </style>

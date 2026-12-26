@@ -58,7 +58,7 @@ const maps = [
   label { position: relative; cursor: pointer; font-size: .875rem; text-align: center; color: var(--vp-muted); }
   input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
   img { inline-size: 100%; background: #d6e6ed; }
-  label img { margin-block-end: .4rem; transition: opacity .25s var(--vp-ease); }
+  label img { margin-block-end: .4rem; transition: opacity var(--quick) var(--ease); }
   label:hover img { opacity: .78; }
   label:has(:focus-visible) { outline: .15rem solid var(--vp-ink); outline-offset: .35rem; }
   label:has(:checked) { color: var(--vp-accent); font-weight: 700; }

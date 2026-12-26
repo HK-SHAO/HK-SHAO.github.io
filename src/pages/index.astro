@@ -1,15 +1,16 @@
 ---
-import Icon from "../components/Icon.astro";
-import Button from "../components/Button.astro";
-import ProjectList from "../components/ProjectList.astro";
+import Contacts from "../components/Contacts.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import avatar from "../assets/avatar.svg";
-import { profile } from "../data/profile";
+import Skyline from "../components/Skyline.astro";
+import WorkTile from "../components/WorkTile.astro";
+import YearList from "../components/YearList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../site.config";
-import { getWorks } from "../utils/content";
+import { getFeatured, getPosts } from "../utils/content";
 
-const recentProjects = (await getWorks()).slice(0, 4);
+const works = await getFeatured();
+const featured = [...works.slice(1), ...works.slice(0, 1)];
+const posts = (await getPosts()).slice(0, 3);
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -17,47 +18,40 @@ const personSchema = {
   alternateName: site.alias,
   url: site.url,
   image: `${site.url}/icon-512.png`,
-  sameAs: [site.profiles.github, site.profiles.bilibili],
+  sameAs: Object.values(site.profiles),
 };
 ---
 
-<BaseLayout>
+<BaseLayout overlay>
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </Fragment>
-  <section class="hero page-shell">
-    <div class="hero-copy">
-      <p class="eyebrow">{profile.alias}</p>
-      <h1>{profile.name}</h1>
-      <p class="hero-summary">{profile.summary}</p>
-      <div class="hero-links">
-        <Button href="/works/">作品</Button>
-        <Button href={site.profiles.github} variant="quiet" external><Icon name="github" />GitHub</Button>
-      </div>
-    </div>
-    <img class="hero-avatar" src={avatar.src} width={avatar.width} height={avatar.height} alt="烧风的头像" loading="eager" fetchpriority="high" decoding="async" />
+  <Skyline />
+  <section class="intro page-shell">
+    <h1><span class="visually-hidden">烧风，</span>在浏览器里造泳池、音乐盒，<br />和一座说英语的小岛。</h1>
+    <Contacts />
   </section>
-  <section class="section page-shell" aria-labelledby="recent-title">
-    <SectionHeading id="recent-title">最近更新<a slot="aside" href="/works/">全部作品</a></SectionHeading>
-    <ProjectList items={recentProjects} />
+  <section class="page-shell" aria-labelledby="works-title">
+    <SectionHeading id="works-title">作品<a slot="aside" href="/works/">全部作品</a></SectionHeading>
+    <div class="works">
+      {featured.map((work, index) => <WorkTile work={work} size={index === 0 ? "wide" : "half"} />)}
+    </div>
+  </section>
+  <section class="page-shell posts" aria-labelledby="posts-title">
+    <SectionHeading id="posts-title">文章<a slot="aside" href="/blog/">全部文章</a></SectionHeading>
+    <YearList items={posts} href={(id) => `/blog/${id}/`} heading="h3" />
   </section>
 </BaseLayout>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1fr; gap: 0.75rem; text-align: center; align-content: center; padding-block: clamp(2.5rem, 8vw, 6rem); min-block-size: min(64svh, 35rem); }
-  .hero-copy { order: 2; }
-  .hero-avatar { order: 1; justify-self: center; width: 9rem; filter: var(--filter-avatar); }
-  h1 { margin-bottom: 1rem; font-size: var(--text-display); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
-  .hero-summary { max-width: 28rem; margin-inline: auto; margin-bottom: 2rem; color: var(--muted); font-size: clamp(1.0625rem, 4.5vw, 1.25rem); text-wrap: balance; }
-  .hero-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; }
-  @media (min-width: 40.0625rem) {
-    .hero { grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); align-items: center; gap: clamp(2rem, 7vw, 6rem); text-align: start; }
-    .hero-copy, .hero-avatar { order: initial; }
-    .hero-avatar { width: min(100%, 16rem); }
-    .hero-summary { margin-inline: 0; }
-    .hero-links { justify-content: flex-start; }
-  }
-  @media (min-width: 55.0625rem) {
-    .hero { grid-template-columns: minmax(0, 1fr) minmax(14rem, 25rem); }
+  .intro { padding-block: 2.25rem var(--space-4); }
+  h1 { margin-bottom: 1.5rem; font-size: min(var(--text-statement), (100vw - 2 * var(--gutter)) / 13.6); line-height: 1.4; white-space: nowrap; }
+  .works { display: grid; gap: var(--space-4) 1.5rem; }
+  .posts { margin-top: var(--space-5); }
+  @media (min-width: 48rem) {
+    .intro { padding-block: 3.5rem var(--space-5); }
+    h1 { margin-bottom: 2rem; line-height: 1.35; }
+    .works { grid-template-columns: 1fr 1fr; }
+    .works > :global(:first-child) { grid-column: 1 / -1; }
   }
 </style>
