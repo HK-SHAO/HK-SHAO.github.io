@@ -29,6 +29,7 @@ const personSchema = {
   <Skyline />
   <section class="intro page-shell">
     <h1><span class="visually-hidden">烧风，</span>在浏览器里造泳池、音乐盒，<br />和一座说英语的小岛。</h1>
+    <p class="news"><a href="/isle/#hardware">美丽岛的专属硬件，即将在 B 站众筹</a></p>
     <Contacts />
   </section>
   <section class="page-shell" aria-labelledby="works-title">
@@ -46,6 +47,9 @@ const personSchema = {
 <style>
   .intro { padding-block: 2.25rem var(--space-4); }
   h1 { margin-bottom: 1.5rem; font-size: min(var(--text-statement), (100vw - 2 * var(--gutter)) / 13.6); line-height: 1.4; white-space: nowrap; }
+  .news { margin-block: -0.5rem 1.5rem; }
+  .news a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 550; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+  @media (hover: hover) and (pointer: fine) { .news a:hover { color: var(--accent); } }
   .works { display: grid; gap: var(--space-4) 1.5rem; }
   .posts { margin-top: var(--space-5); }
   @media (min-width: 48rem) {

@@ -11,10 +11,12 @@
   --sun: oklch(87% 0.147 86);
   --rust: oklch(48% 0.136 34);
   --poster: #f1482f;
+  --dusk: oklch(22% 0.055 275);
   --accent: var(--rust);
   --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
   --gutter: max(clamp(1.15rem, 5vw, 4rem), var(--safe-inline));
   --space: clamp(3rem, 6vw, 5.5rem);
+  --gap: clamp(1.125rem, 2.2vw, 2rem);
   background: var(--paper);
 }
 

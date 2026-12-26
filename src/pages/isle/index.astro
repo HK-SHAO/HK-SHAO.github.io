@@ -6,13 +6,16 @@ import harborTall from "../../assets/isle/harbor-tall.webp";
 import counter from "../../assets/isle/counter.webp";
 import plaza from "../../assets/isle/square-dusk.webp";
 import night from "../../assets/isle/night.webp";
-import dialogue from "../../assets/isle/dialogue.webp";
-import recall from "../../assets/isle/recall.webp";
+import dialogue from "../../assets/isle/panel-dialogue.webp";
+import recall from "../../assets/isle/panel-recall.webp";
+import parcel from "../../assets/isle/parcel.webp";
 import mistake from "../../assets/isle/mistake.webp";
 import map from "../../assets/isle/map.webp";
+import Film from "../../components/isle/Film.astro";
 import GameShot from "../../components/isle/GameShot.astro";
 import IsleLayout from "../../layouts/IsleLayout.astro";
-import { islePlayUrl } from "../../utils/isle-brand";
+import { site } from "../../site.config";
+import { isleFilm, islePlayUrl } from "../../utils/isle-brand";
 
 const portrait = await getImage({ src: harborTall, widths: [640, 960, 1440], format: "webp", quality: 88 });
 const moments = [
@@ -38,7 +41,7 @@ const moments = [
     text: "今晚先住旅舍。明天去移民局办工作许可，找份工作，攒钱租间公寓。成为公民后，还能竞选市长和总统。",
   },
 ];
-const half = "(min-width: 82rem) 576px, (min-width: 48rem) 44vw, 90vw";
+const half = "(min-width: 82rem) 420px, (min-width: 48rem) 33vw, 80vw";
 ---
 
 <IsleLayout>
@@ -52,7 +55,24 @@ const half = "(min-width: 82rem) 576px, (min-width: 48rem) 44vw, 90vw";
         <h1 id="title"><span style={`--mark: url("${title.src}")`}>美丽岛</span></h1>
         <p>用英语过日子的小镇游戏</p>
       </div>
-      <a class="play pressable" href={islePlayUrl}>登岛</a>
+      <div class="actions">
+        <a class="play pressable" href={islePlayUrl}>登岛</a>
+        <a class="play watch pressable" href="#film" aria-label={`看视频，${isleFilm.spoken}`}>
+          <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M10 7 26 16 10 25Z" fill="currentColor" /></svg>看视频
+        </a>
+      </div>
+    </section>
+
+    <section id="film" class="chapter isle-shell" aria-labelledby="film-title">
+      <header>
+        <h2 id="film-title">两分钟，<span>看完我在岛上的日子</span></h2>
+        <p>第一句英语就说错，面试时说自己缺钱，最后还当上了岛主。</p>
+      </header>
+      <Film />
+      <div class="after">
+        <a class="play pressable" href={islePlayUrl}>轮到你了，登岛</a>
+        <a class="quiet" href={isleFilm.href}>去 B 站点赞、投币</a>
+      </div>
     </section>
 
     <section id="life" class="chapter isle-shell" aria-labelledby="life-title">
@@ -98,7 +118,14 @@ const half = "(min-width: 82rem) 576px, (min-width: 48rem) 44vw, 90vw";
       </div>
     </section>
 
-    <Image class="map" src={map} alt="从空中看汐港，金色的路从码头通向镇上的十个地点" widths={[960,1440,1920,2551]} sizes="100vw" quality={82} />
+    <section id="hardware" class="hardware" aria-labelledby="hardware-title">
+      <Image src={parcel} alt="黄昏的栈桥尽头，Mina 和 Mei 掀开一只木箱，箱里的金光照亮了两人的脸" widths={[960,1440,1920,2560,3200]} sizes="(min-width: 48rem) 100vw, 178vw" quality={86} />
+      <div class="isle-shell">
+        <h2 id="hardware-title">美丽岛<br />要上岸了</h2>
+        <p>一款专属硬件，即将在 B 站众筹。<br />先关注烧风，开始时就能看到。</p>
+        <a class="play pressable" href={site.profiles.bilibili}>去 B 站关注</a>
+      </div>
+    </section>
 
     <section class="chapter isle-shell guide" id="guide" aria-labelledby="guide-title">
       <div>
@@ -128,62 +155,86 @@ const half = "(min-width: 82rem) 576px, (min-width: 48rem) 44vw, 90vw";
         </div>
       </dl>
     </section>
+
+    <Image class="map" src={map} alt="从空中看汐港，金色的路从码头通向镇上的十个地点" widths={[960,1440,1920,2551]} sizes="100vw" quality={82} />
   </main>
 </IsleLayout>
 
 <style>
   .hero { position: relative; display: grid; justify-items: center; }
-  .hero picture, .invitation, .hero .play { grid-area: 1 / 1; }
+  .hero picture, .invitation, .actions { grid-area: 1 / 1; }
   .hero picture { width: 100%; }
   .hero img { width: 100%; aspect-ratio: 1440 / 1852; object-fit: cover; }
   .invitation { width: 58vw; margin-top: 7vw; text-align: center; }
   h1 span { display: block; aspect-ratio: 304 / 90; font-size: 0; mask: var(--mark) center / contain no-repeat; background: var(--ink); }
-  .invitation p { margin-top: .5rem; color: var(--ink); font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
-  .play { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding-inline: 2.75rem; border-radius: 2rem; background: var(--ink); color: var(--paper); font-size: 1.125rem; font-weight: 700; text-decoration: none; }
-  .hero .play { align-self: end; margin-bottom: -1.75rem; }
-  .play:hover { background: var(--rust); }
-  .guide .play { margin-top: 1.5rem; }
-  .chapter { padding-block: var(--space); display: grid; gap: clamp(1.5rem,3vw,2.75rem); }
-  h2 { font-size: clamp(2rem,3.45vw,3.25rem); }
-  header { display: grid; align-items: center; gap: .8rem 2rem; }
-  header p { max-width: 35em; font-size: clamp(1rem,1.35vw,1.125rem); }
-  .moments,.pairs { display: grid; gap: 2rem clamp(1.125rem,2.2vw,2rem); }
-  h3,dt { font-size: clamp(1.15rem,1.65vw,1.375rem); font-weight: 650; }
-  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75em; margin-block: 1.15rem .5rem; }
-  time { color: var(--rust); font-family: Georgia,serif; font-weight: 500; font-style: italic; font-variant-numeric: tabular-nums; }
+  .invitation p { margin-top: 0.5rem; color: var(--ink); font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
+  .play { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 3.5rem; padding-inline: 2.25rem; border-radius: 2rem; background: var(--ink); color: var(--paper); font-size: 1.125rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .play:hover { background: var(--rust); color: var(--paper); }
+  .play.watch { padding-inline: 1.1rem 1.5rem; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
+  .play.watch:hover { color: var(--rust); }
+  .actions { display: flex; gap: 0.75rem; align-self: end; margin-bottom: -1.75rem; }
+
+  .chapter { display: grid; gap: clamp(1.5rem, 3vw, 2.75rem) var(--gap); padding-block: var(--space); }
+  h2 span { display: inline-block; }
+  h2 { font-size: clamp(2rem, 3.45vw, 3.25rem); }
+  header { display: grid; align-items: end; gap: 0.8rem var(--gap); }
+  header p, .lead { max-width: 35em; font-size: clamp(1rem, 1.35vw, 1.125rem); }
+  .moments, .pairs { display: grid; gap: 2rem var(--gap); }
+  h3, dt { font-size: clamp(1.15rem, 1.65vw, 1.375rem); font-weight: 650; }
+  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75em; margin-block: 1.15rem 0.5rem; }
+  .moments time { color: var(--rust); font-family: Georgia, serif; font-weight: 500; font-style: italic; font-variant-numeric: tabular-nums; }
+
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+  .quiet { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration-color: var(--rust); }
+  .quiet:hover { color: var(--rust); }
+
   .mistake { overflow: hidden; background: var(--poster); }
   .mistake header { padding-top: var(--space); }
   .mistake h2, .mistake p { color: var(--paper); }
-  .mistake h2 { font-size: clamp(2.375rem, 5.2vw, 4.75rem); line-height: 1.25; }
-  .mistake header p { justify-self: start; font-size: 1.25rem; font-weight: 600; }
+  .mistake h2, .hardware h2 { font-size: clamp(2.375rem, 5.2vw, 4.75rem); line-height: 1.25; }
+  .mistake header p { font-size: 1.25rem; font-weight: 600; }
   .mistake img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 1; object-fit: cover; object-position: 50% 52%; mask: linear-gradient(90deg, transparent, #000 12% 92%, transparent), linear-gradient(transparent, #000 8% 94%, transparent); mask-composite: intersect; }
-  .lead { max-width: 38em; font-size: clamp(1rem, 1.35vw, 1.125rem); }
-  .pairs :global(.shot) { overflow: hidden; background: var(--tide); }
+  .pairs :global(.shot) { padding: 1.25rem; }
+
+  .hardware { background: var(--dusk); }
+  .hardware img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 92% 50%; }
+  .hardware .isle-shell { padding-block: 2rem var(--space); }
+  .hardware h2, .hardware p { color: var(--paper); }
+  .hardware p { margin-block: 1rem 1.75rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+  .hardware .play { background: var(--sun); color: var(--ink); }
+  .hardware .play:hover { background: var(--paper); }
+
   .map { width: 100%; aspect-ratio: 1.47; object-fit: cover; }
   del { color: var(--rust); }
-  ins { color: var(--sea); font-weight: 700; text-underline-offset: .14em; }
+  ins { color: var(--sea); font-weight: 700; text-underline-offset: 0.14em; }
   .guide { align-items: start; }
+  .guide .play { margin-top: 1.5rem; }
   dl > div { padding-block: 1.35rem; border-top: 1px solid var(--rule); }
   dl > div:last-child { padding-bottom: 0; }
-  dt { font-size: 1.125rem; margin-bottom: .3rem; }
+  dt { margin-bottom: 0.3rem; font-size: 1.125rem; }
   @media (forced-colors: active), print {
     h1 span { mask: none; font-size: 2.5rem; aspect-ratio: auto; }
   }
-  @media(min-width:48rem) {
-    .chapter > header { grid-template-columns: 1fr 1.3fr; }
-    .hero picture { width: 100%; }
-  .hero img { aspect-ratio: 16 / 9; max-height: max(100svh - 6rem, 46vw); object-position: 50% 15%; }
-    .hero .play { justify-self: end; margin: 0 max(var(--gutter), (100vw - 74rem) / 2) 2rem; }
+  @media (width >= 48rem) {
+    .hero img { aspect-ratio: 16 / 9; max-height: max(100svh - 6rem, 46vw); object-position: 50% 15%; }
     .invitation { width: min(24vw, 40svh); margin-top: min(3.6vw, 5svh); }
     .invitation p { margin-top: 1rem; font-size: clamp(1.125rem, 1.7vw, 1.5rem); }
+    .actions { justify-self: end; margin: 0 max(var(--gutter), (100% - 74rem) / 2) 2rem; }
+    /* Everything below the hero stands on the same three columns. */
+    .chapter > header, .moments, .guide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .chapter > header p, .guide dl { grid-column: span 2; }
+    #film > header { grid-template-columns: 1fr; }
     .mistake .isle-shell { display: grid; grid-template-columns: 4fr 6fr; align-items: center; }
     .mistake header { padding: 0; }
     .mistake img { width: 100%; margin: 0; }
-    .map { aspect-ratio: 2.4; object-position: 50% 62%; }
-    header p { justify-self: end; }
-    .moments { grid-template-columns: repeat(3,minmax(0,1fr)); }
     .pairs { grid-template-columns: 1fr 1fr; }
-    .guide { grid-template-columns: 1fr 2fr; }
+    .pairs :global(.shot) { padding: 6.5% 13%; }
+    .hardware { display: grid; }
+    .hardware > * { grid-area: 1 / 1; }
+    .hardware::before { content: ""; z-index: 1; grid-area: 1 / 1; background: linear-gradient(90deg, var(--dusk), transparent 60%); opacity: 0.8; }
+    .hardware img { aspect-ratio: 2.2; min-height: 34rem; object-position: 60% 62%; }
+    .hardware .isle-shell { z-index: 1; align-self: center; padding-block: var(--space); }
+    .map { aspect-ratio: 2.4; object-position: 50% 62%; }
     .guide > div { position: sticky; top: 2rem; }
   }
 </style>

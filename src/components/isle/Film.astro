@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import cover from "../../assets/isle/film.webp";
+import { isleFilm as film } from "../../utils/isle-brand";
+---
+
+<a class="film" href={film.href} data-film={film.player} aria-label={`看视频《${film.title}》，${film.spoken}`}>
+  <span class="cover"><Image src={cover} alt="" widths={[640, 960, 1440, 1920]} sizes="(min-width: 82rem) 1184px, 100vw" quality={84} /></span>
+  <span class="start pressable">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M11 7.5 25 16 11 24.5Z" fill="currentColor" /></svg>
+    <time datetime={film.iso}>{film.length}</time>
+  </span>
+</a>
+
+<script>
+  // With a mouse the film plays here. On a phone the link opens Bilibili, where it plays in full quality.
+  for (const film of document.querySelectorAll<HTMLAnchorElement>("[data-film]"))
+    film.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.className = "film-player";
+      player.src = film.dataset.film ?? "";
+      player.title = film.getAttribute("aria-label") ?? "";
+      player.allow = "autoplay; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "no-referrer";
+      film.replaceWith(player);
+      player.focus({ preventScroll: true });
+    });
+</script>
+
+<style>
+  .film { position: relative; display: block; }
+  .cover, :global(.film-player) { display: block; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--calm) var(--ease); }
+  .start { position: absolute; bottom: -1.5rem; left: var(--gutter); display: inline-flex; align-items: center; gap: 0.35rem; height: 3rem; padding-inline: 0.85rem 1.25rem; border-radius: 2rem; background: var(--sun); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .film:hover .start { background: var(--rust); color: var(--paper); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .film:hover img { transform: scale(1.015); }
+  }
+  @media (width < 48rem) {
+    .film { width: 100vw; margin: 0 calc(-1 * var(--gutter)) 1.5rem; }
+  }
+  @media (width >= 48rem) {
+    .start { bottom: var(--gap); left: var(--gap); height: 3.5rem; padding-inline: 1rem 1.5rem; font-size: 1.125rem; }
+  }
+</style>
