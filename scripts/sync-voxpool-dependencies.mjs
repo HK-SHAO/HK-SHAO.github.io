@@ -221,9 +221,15 @@ export function graph(checkout, ref = "HEAD") {
     else if (/\.(?:css|html|webmanifest)$/.test(file)) browserReferences(file, read(file), reference);
   }
   if (missing.size) throw new Error("Unresolved local references\n" + [...missing].join("\n"));
-  const list = [...nodes.keys()].sort();
+  const sdkSuffix = "-platform-sdk";
+  const platforms = Object.keys(declared)
+    .filter((name) => name.endsWith(sdkSuffix))
+    .map((name) => name.slice(0, -sdkSuffix.length));
+  const isPublic = (id) => !platforms.some((platform) => id.includes(platform));
+  const list = [...nodes.keys()].filter(isPublic).sort();
   const ids = new Map(list.map((node, index) => [node, index]));
   const edges = [...links.values()]
+    .filter(([from, to]) => isPublic(from) && isPublic(to))
     .map(([from, to, kind]) => [ids.get(from), ids.get(to), kind])
     .sort(([a, b, c], [x, y, z]) => a - x || b - y || (c < z ? -1 : c > z ? 1 : 0));
   if (edges.some(([from, to]) => from === undefined || to === undefined))
