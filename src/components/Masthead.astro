@@ -1,0 +1,81 @@
+---
+import Poolside from "./Poolside.astro";
+
+interface Props {
+  title?: string;
+  poster?: boolean;
+  tall?: boolean;
+  stacked?: boolean;
+  cat?: boolean;
+}
+
+const { title, poster = false, tall = false, stacked = false, cat = false } = Astro.props;
+const media = (await Astro.slots.render("media"))?.trim();
+---
+
+<header class:list={["masthead", { duo: media, poster, tall }]}>
+  {media ? (
+    <>
+      <div class="tile padded title">
+        <slot name="title">
+          <h1>{title}</h1>
+        </slot>
+        <slot />
+      </div>
+      <Fragment set:html={media} />
+    </>
+  ) : (
+    <Poolside cat={cat} stacked={stacked}>
+      <div class="padded title">
+        <slot name="title">
+          <h1>{title}</h1>
+        </slot>
+        <slot />
+      </div>
+    </Poolside>
+  )}
+</header>
+
+<style>
+  .masthead:not(.duo) {
+    view-transition-name: masthead;
+  }
+  .masthead {
+    --duo: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 17rem;
+    padding-top: calc(var(--bar-clear) + 1.5rem);
+  }
+  .tile.title {
+    background: var(--tint);
+  }
+  h1 {
+    font-size: var(--text-page);
+  }
+  .poster h1 {
+    margin-inline-start: -0.04em;
+    font-size: var(--text-poster);
+    line-height: 1;
+  }
+  .title > :global(.lead) {
+    max-width: 34em;
+    margin-top: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .title {
+      min-height: clamp(24rem, 36vw, 38rem);
+    }
+    .masthead:not(.duo) .title {
+      min-height: clamp(18rem, 23vw, 26rem);
+      width: 62%;
+    }
+    .masthead.tall:not(.duo) .title {
+      min-height: clamp(21rem, 31vw, 34rem);
+    }
+  }
+</style>

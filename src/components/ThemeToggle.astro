@@ -1,30 +1,111 @@
 ---
 import Icon from "./Icon.astro";
+
+interface Props {
+  locale: "zh" | "en";
+}
+
+const labels = {
+  zh: { dark: "开灯，换成白天", light: "关灯，换成夜晚" },
+  en: { dark: "Lights on, switch to day", light: "Lights off, switch to night" },
+}[Astro.props.locale];
 ---
 
-<button class="theme-toggle pressable" type="button" data-theme-toggle>
-  <span class="sun"><Icon name="sun" /></span>
-  <span class="moon"><Icon name="moon" /></span>
+<button
+  class="theme-toggle pressable"
+  type="button"
+  data-theme-toggle
+  data-label-dark={labels.dark}
+  data-label-light={labels.light}
+>
+  <span class="sun">
+    <Icon name="sun" />
+  </span>
+  <span class="moon">
+    <Icon name="moon" />
+  </span>
 </button>
 
 <script>
+  const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   if (button) {
-    const label = () => {
-      const night = document.documentElement.dataset.themeResolved === "dark";
-      button.setAttribute("aria-label", night ? "开灯，换成白天" : "关灯，换成夜晚");
-    };
+    const night = () => root.dataset.themeResolved === "dark";
+    const label = () =>
+      button.setAttribute("aria-label", (night() ? button.dataset.labelDark : button.dataset.labelLight) ?? "");
+    const toggle = () => dispatchEvent(new Event("themetoggle"));
     label();
     addEventListener("themechange", label);
-    button.addEventListener("click", () => dispatchEvent(new Event("themetoggle")));
+    button.addEventListener("click", () => {
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        toggle();
+        return;
+      }
+      const update = async () => {
+        toggle();
+        await Promise.all(
+          [...document.querySelectorAll<HTMLImageElement>("[data-sky] img")]
+            .filter((image) => image.checkVisibility())
+            .map((image) => image.decode().catch(() => {})),
+        );
+      };
+      try {
+        document.startViewTransition({ update, types: ["theme"] });
+      } catch {
+        toggle();
+      }
+    });
   }
 </script>
 
 <style>
-  .theme-toggle { display: grid; width: var(--tap); height: var(--tap); margin-inline-end: -0.7rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; place-items: center; }
-  span { grid-area: 1 / 1; }
-  .sun { opacity: calc(1 - var(--night)); transform: rotate(calc(var(--night) * 90deg)) scale(calc(1 - var(--night) * 0.5)); }
-  .moon { opacity: var(--night); transform: rotate(calc(var(--night) * 90deg - 90deg)) scale(calc(0.5 + var(--night) * 0.5)); }
-  .theme-toggle :global(svg) { display: block; width: 1.35rem; height: 1.35rem; }
-  @media (scripting: none) { .theme-toggle { visibility: hidden; } }
+  .theme-toggle {
+    display: grid;
+    flex: none;
+    width: calc(var(--bar) - 0.5rem);
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius) - var(--grout) - 0.25rem);
+    background: none;
+    place-items: center;
+  }
+  span {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--calm) var(--ease),
+      rotate var(--calm) var(--ease),
+      scale var(--calm) var(--ease);
+  }
+  .sun {
+    rotate: 0deg;
+  }
+  .moon {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
+  :global([data-theme-resolved="dark"]) .sun {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.5;
+  }
+  :global([data-theme-resolved="dark"]) .moon {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+  .theme-toggle:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+      background: var(--line);
+    }
+  }
+  @media (scripting: none) {
+    .theme-toggle {
+      display: none;
+    }
+  }
 </style>

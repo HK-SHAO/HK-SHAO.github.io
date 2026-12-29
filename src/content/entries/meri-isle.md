@@ -6,5 +6,3 @@ cover: ../../assets/isle/harbor.webp
 tags: [Work, Game, Language Learning]
 website: https://isle.shao.fun
 ---
-
-[在汐港过一天](/isle/) · [技术白皮书](/isle/whitepaper/)

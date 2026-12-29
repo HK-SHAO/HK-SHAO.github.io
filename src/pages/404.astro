@@ -1,20 +1,29 @@
 ---
-import Cat from "../components/Cat.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Masthead from "../components/Masthead.astro";
+import Page from "../layouts/Page.astro";
 ---
 
-<BaseLayout title="未找到" description="页面不存在" noindex>
-  <div class="page-shell">
-    <div class="portrait"><Cat /></div>
-    <h1>这里什么也没有</h1>
-    <p>页面可能搬走了。<a href="/">回首页</a>，或者看看<a href="/works/">作品</a>。</p>
-  </div>
-</BaseLayout>
+<Page title="未找到" description="页面不存在" noindex>
+  <Masthead cat title="这里什么也没有" tall stacked>
+    <p>
+      页面可能搬走了。<a href="/">回首页</a>，或者看看<a href="/works/">作品</a>。
+    </p>
+  </Masthead>
+</Page>
 
 <style>
-  .page-shell { padding-top: var(--space-5); }
-  .portrait { width: 9rem; margin-bottom: 2rem; }
-  h1 { margin-bottom: 0.75rem; font-size: var(--text-article); line-height: 1.3; }
-  p { margin: 0; color: var(--muted); font-size: var(--text-body); }
-  a { display: inline-block; padding-block: 0.6rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; }
+  p {
+    margin-top: 0.75rem;
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    text-decoration-color: var(--accent);
+  }
+  @media (min-width: 48rem) {
+    :global(main .masthead.tall .title.title) {
+      min-height: max(22rem, 100svh - 29rem);
+    }
+  }
 </style>

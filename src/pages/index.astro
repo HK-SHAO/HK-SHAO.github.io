@@ -1,10 +1,12 @@
 ---
 import Contacts from "../components/Contacts.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import FeaturedWorks from "../components/FeaturedWorks.astro";
+import Icon from "../components/Icon.astro";
+import Poolside from "../components/Poolside.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Skyline from "../components/Skyline.astro";
-import WorkTile from "../components/WorkTile.astro";
 import YearList from "../components/YearList.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Page from "../layouts/Page.astro";
 import { site } from "../site.config";
 import { getFeatured, getPosts } from "../utils/content";
 
@@ -22,40 +24,81 @@ const personSchema = {
 };
 ---
 
-<BaseLayout overlay>
-  <Fragment slot="head">
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-  </Fragment>
+<Page contacts={false}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   <Skyline />
-  <section class="intro page-shell">
-    <h1><span class="visually-hidden">烧风，</span>在浏览器里造泳池、音乐盒，<br />和一座说英语的小岛。</h1>
-    <p class="news"><a href="/isle/#hardware">美丽岛的专属硬件，即将在 B 站众筹</a></p>
-    <Contacts />
-  </section>
-  <section class="page-shell" aria-labelledby="works-title">
-    <SectionHeading id="works-title">作品<a slot="aside" href="/works/">全部作品</a></SectionHeading>
-    <div class="works">
-      {featured.map((work, index) => <WorkTile work={work} size={index === 0 ? "wide" : "half"} />)}
+  <Poolside cat stacked>
+    <div class="padded statement">
+      <h1>
+        <span class="visually-hidden">烧风，</span>在浏览器里造泳池、音乐盒，
+        <br />
+        和一座说英语的小岛。
+      </h1>
+      <a class="news pressable" href="/isle/#hardware">
+        美丽岛的专属硬件，即将在 B 站众筹
+        <Icon name="arrow" />
+      </a>
     </div>
+  </Poolside>
+  <Contacts />
+  <section aria-labelledby="works-title">
+    <SectionHead id="works-title">作品<a class="quiet-link" slot="aside" href="/works/">
+        全部作品
+      </a>
+    </SectionHead>
+    <FeaturedWorks works={featured} />
   </section>
-  <section class="page-shell posts" aria-labelledby="posts-title">
-    <SectionHeading id="posts-title">文章<a slot="aside" href="/blog/">全部文章</a></SectionHeading>
+  <section aria-labelledby="posts-title">
+    <SectionHead id="posts-title">文章<a class="quiet-link" slot="aside" href="/blog/">
+        全部文章
+      </a>
+    </SectionHead>
     <YearList items={posts} href={(id) => `/blog/${id}/`} heading="h3" />
   </section>
-</BaseLayout>
+</Page>
 
 <style>
-  .intro { padding-block: 2.25rem var(--space-4); }
-  h1 { margin-bottom: 1.5rem; font-size: min(var(--text-statement), (100vw - 2 * var(--gutter)) / 13.6); line-height: 1.4; white-space: nowrap; }
-  .news { margin-block: -0.5rem 1.5rem; }
-  .news a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 550; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
-  @media (hover: hover) and (pointer: fine) { .news a:hover { color: var(--accent); } }
-  .works { display: grid; gap: var(--space-4) 1.5rem; }
-  .posts { margin-top: var(--space-5); }
+  .statement {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    gap: 2.5rem;
+    position: relative;
+  }
+  h1 {
+    font-size: min(var(--text-page), (100vw - 2 * var(--edge) - 2 * var(--pad)) / 13.2);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .news {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: var(--tap);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-inner);
+    background: var(--coral);
+    color: var(--on-coral);
+    font-size: var(--text-ui);
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .news:hover {
+      background: #ff8069;
+    }
+  }
   @media (min-width: 48rem) {
-    .intro { padding-block: 3.5rem var(--space-5); }
-    h1 { margin-bottom: 2rem; line-height: 1.35; }
-    .works { grid-template-columns: 1fr 1fr; }
-    .works > :global(:first-child) { grid-column: 1 / -1; }
+    .statement {
+      min-height: clamp(20rem, 32vw, 34rem);
+    }
+    h1 {
+      font-size: min(var(--text-page), 4.55vw);
+    }
+    .news {
+      font-size: 1rem;
+    }
   }
 </style>

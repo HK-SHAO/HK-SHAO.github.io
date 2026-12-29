@@ -22,6 +22,7 @@ export const workRedirects: Record<string, string> = {
   [workPath(isle.id)]: isle.home,
   [workPath(musicbox.id)]: musicbox.home,
   "/voxpool/capybara/": voxpool.home,
+  "/blog/voxpool/": voxpool.home,
 };
 
 export const workHref = (id: string) => workRedirects[workPath(id)] ?? workPath(id);

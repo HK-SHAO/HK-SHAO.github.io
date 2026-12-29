@@ -1,0 +1,131 @@
+---
+import type { CollectionEntry } from "astro:content";
+import katex from "katex/dist/katex.min.css?url";
+import Actions from "../components/Actions.astro";
+import Button from "../components/Button.astro";
+import Comments from "../components/Comments.astro";
+import type { Heading } from "../components/Contents.astro";
+import Cover from "../components/Cover.astro";
+import Icon from "../components/Icon.astro";
+import LicenseNotice from "../components/LicenseNotice.astro";
+import Masthead from "../components/Masthead.astro";
+import Prose from "../components/Prose.astro";
+import Reading from "../components/Reading.astro";
+import { site } from "../site.config";
+import { PAGE_TAG, RESERVED_TAGS, WORK_TAG } from "../utils/tags";
+import Page from "./Page.astro";
+
+interface Props {
+  entry: CollectionEntry<"entries">;
+  headings?: Heading[];
+}
+
+const { entry, headings = [] } = Astro.props;
+const {
+  title,
+  description,
+  publishedAt,
+  updatedAt,
+  tags,
+  cover,
+  thumbnail,
+  license,
+  comment,
+  commentTerm,
+  visibility,
+  website,
+  source,
+} = entry.data;
+const date = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long" });
+const isWork = tags.includes(WORK_TAG);
+const isPage = tags.includes(PAGE_TAG);
+const visibleTags = tags.filter((tag) => !RESERVED_TAGS.has(tag));
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const picture = cover ?? thumbnail;
+const socialImage = picture && { src: picture.src, width: picture.width, height: picture.height };
+const hasMath = /\$[^$]+\$/.test(entry.body ?? "");
+const schema = isPage
+  ? {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      name: title,
+      description,
+      url: canonical,
+      dateModified: updatedAt?.toISOString(),
+      mainEntity: {
+        "@type": "Person",
+        name: site.name,
+        alternateName: site.alias,
+        url: site.url,
+        sameAs: Object.values(site.profiles),
+      },
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": isWork ? "CreativeWork" : "BlogPosting",
+      name: title,
+      headline: title,
+      description,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      datePublished: publishedAt?.toISOString(),
+      dateModified: (updatedAt ?? publishedAt)?.toISOString(),
+      keywords: visibleTags,
+      author: { "@type": "Person", name: site.name, alternateName: site.alias, url: site.url },
+      image: new URL(socialImage?.src ?? "/icon-512.png", site.url).toString(),
+    };
+---
+
+<Page
+  title={title}
+  description={description}
+  image={socialImage}
+  type={isPage ? "website" : "article"}
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
+  tags={visibleTags}
+  noindex={visibility !== "public"}
+>
+  {hasMath && <link slot="head" rel="stylesheet" href={katex} />}
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Masthead title={title}>
+    <p class="lead">{description}</p>
+    <p class="dates">
+      {publishedAt && <time datetime={publishedAt.toISOString()}>{date.format(publishedAt)}</time>}
+      {updatedAt && updatedAt > (publishedAt ?? 0) && (
+        <time datetime={updatedAt.toISOString()}>{date.format(updatedAt)}更新</time>
+      )}
+    </p>
+    {(website || source) && (
+      <Actions>
+        {website && <Button href={website}>打开作品<Icon name="external" /></Button>}
+        {source && <Button href={source} tone={website ? "quiet" : undefined}>查看源码<Icon name="external" /></Button>}
+      </Actions>
+    )}
+    {cover && <Cover slot="media" image={cover} morph={entry.id} />}
+  </Masthead>
+  <Reading headings={headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== "footnote-label")}>
+    <article aria-label={title}>
+      <Prose>
+        <slot />
+      </Prose>
+    </article>
+    <LicenseNotice content={license.content} code={license.code} />
+  </Reading>
+  {comment !== false && <Comments term={commentTerm} />}
+</Page>
+
+<style>
+  .dates + :global(.actions) {
+    margin-top: 1.5rem;
+  }
+  .dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.75rem;
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+</style>

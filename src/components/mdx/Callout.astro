@@ -8,18 +8,36 @@ interface Props {
 const { title, tone = "note", compact = false } = Astro.props;
 ---
 
-<aside class:list={["mdx-callout", `mdx-callout-${tone}`, compact && "mdx-callout-compact"]}>
+<aside class:list={["callout", tone, { compact }]}>
   {title && <strong>{title}</strong>}
-  <div><slot /></div>
+  <div>
+    <slot />
+  </div>
 </aside>
 
 <style>
-  .mdx-callout { margin-block: 2rem; padding: 1.25rem; background: var(--recess); }
-  .mdx-callout-warm { background: color-mix(in oklch, var(--accent) 8%, var(--paper)); }
-  .mdx-callout-compact { color: var(--muted); font-size: var(--text-ui); line-height: 1.7; }
-  strong { display: block; margin-bottom: 0.35rem; }
-  .mdx-callout :global(> div > :last-child),
-  .mdx-callout :global(p:last-child) { margin-bottom: 0; }
-  .mdx-callout-compact :global(p) { margin-block: 0.15rem; }
-  @media (min-width: 48rem) { .mdx-callout { padding: 1.5rem; } }
+  .callout {
+    margin-block: 2rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-inner);
+    background: var(--well);
+  }
+  .warm {
+    background: var(--coral-soft);
+  }
+  .compact {
+    font-size: var(--text-ui);
+    line-height: 1.7;
+  }
+  strong {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .callout :global(> div > :last-child),
+  .callout :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .compact :global(p) {
+    margin-block: 0.15rem;
+  }
 </style>

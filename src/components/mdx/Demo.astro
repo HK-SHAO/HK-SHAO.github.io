@@ -14,12 +14,20 @@ interface Props {
 const { src, title, label, open = false, ratio = "16 / 9", scale = 1 } = Astro.props;
 ---
 
-<details class="mdx-demo" {...(open ? { open: true } : {})} style={`--ratio: ${ratio}; --scale: ${scale}`}>
+<details class="demo" {...(open ? { open: true } : {})} style={`--ratio: ${ratio}; --scale: ${scale}`}>
   <summary>
     <Caret />
     <span>{label}</span>
-    <a class="open pressable" href={src} target="_blank" rel="noreferrer" title="新窗口打开" aria-label={`${title}，新窗口打开`} data-demo-open>
-      <Icon name="arrow" />
+    <a
+      class="open pressable"
+      href={src}
+      target="_blank"
+      rel="noreferrer"
+      title="新窗口打开"
+      aria-label={`${title}，新窗口打开`}
+      data-demo-open
+    >
+      <Icon name="external" />
     </a>
   </summary>
   <div class="stage">
@@ -36,12 +44,47 @@ const { src, title, label, open = false, ratio = "16 / 9", scale = 1 } = Astro.p
 </script>
 
 <style>
-  .mdx-demo { margin-block: 2rem; }
-  summary { display: flex; align-items: center; gap: 0.5em; min-height: var(--tap); list-style: none; font-size: var(--text-ui); font-weight: 600; }
-  summary::-webkit-details-marker { display: none; }
-  summary > span { flex: 1; }
-  .open { display: grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); margin-inline-end: -0.75rem; color: var(--muted); }
-  .stage { aspect-ratio: var(--ratio); overflow: hidden; background: var(--recess); }
-  iframe { display: block; width: calc(100% * var(--scale)); height: calc(100% * var(--scale)); border: 0; transform: scale(calc(1 / var(--scale))); transform-origin: 0 0; }
-  @media (hover: hover) and (pointer: fine) { .open:hover { color: var(--accent); } }
+  .demo {
+    overflow: clip;
+    margin-block: 2rem;
+    border-radius: var(--radius-inner);
+    background: var(--well);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 3.5rem;
+    padding-inline: 1.25rem 0.35rem;
+    font-size: var(--text-ui);
+    font-weight: 650;
+  }
+  summary > span {
+    flex: 1;
+  }
+  .open {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--tap);
+    height: var(--tap);
+    color: var(--muted);
+  }
+  .stage {
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+  }
+  iframe {
+    display: block;
+    width: calc(100% * var(--scale));
+    height: calc(100% * var(--scale));
+    border: 0;
+    transform: scale(calc(1 / var(--scale)));
+    transform-origin: 0 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .open:hover {
+      color: var(--accent);
+    }
+  }
 </style>

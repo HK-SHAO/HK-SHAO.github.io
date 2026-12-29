@@ -1,33 +1,89 @@
 ---
+import type { Brand } from "../brands/brand";
 import { site } from "../site.config";
 import Contacts from "./Contacts.astro";
 
-const introduced = ["/", "/about/"].includes(Astro.url.pathname);
+interface Props {
+  brand: Brand;
+  contacts: boolean;
+}
+
+const { brand, contacts } = Astro.props;
 ---
 
-<footer class="site-footer">
-  <div class="page-shell">
-    {!introduced && <Contacts />}
-    <div class="meta">
-      <p>
-        <span>© {new Date().getFullYear()} {site.name} {site.alias}</span>
-        <a href={`https://icp.gov.moe/?keyword=${site.icp}`} target="_blank" rel="noreferrer">萌ICP备{site.icp}号</a>
-      </p>
-      <p>
-        <a href="/links/">友链</a>
-        <a href="/license/">版权</a>
-        <a href="/rss.xml">RSS</a>
-      </p>
-    </div>
+<footer>
+  {contacts && <Contacts />}
+  <div class="tile meta">
+    <p>
+      {brand.footer.note ? (
+        <span>{brand.footer.note}</span>
+      ) : (
+        brand.id === "site" && (
+          <>
+            <span>
+              © {new Date().getFullYear()} {site.name} {site.alias}
+            </span>
+            <a href={`https://icp.gov.moe/?keyword=${site.icp}`} target="_blank" rel="noreferrer">
+              萌ICP备{site.icp}号
+            </a>
+          </>
+        )
+      )}
+    </p>
+    <p>
+      {brand.footer.links.map(({ href, label, hreflang }) => (
+        <a href={href} hreflang={hreflang}>
+          {label}
+        </a>
+      ))}
+    </p>
   </div>
 </footer>
 
 <style>
-  .site-footer { margin-top: var(--space-5); padding-bottom: calc(var(--space-3) + var(--safe-bottom)); }
-  .page-shell::before { content: ""; display: block; height: 1px; margin-bottom: var(--space-3); background: var(--line); }
-  .meta, .meta p { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; }
-  .meta { justify-content: space-between; color: var(--muted); font-size: var(--text-meta); }
-  .meta :is(a, span) { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .meta p:last-child a { min-width: var(--tap); }
-  .meta a:hover { color: var(--accent); }
+  footer {
+    display: grid;
+    gap: var(--grout);
+    width: 100%;
+    max-width: var(--wall);
+    margin-inline: auto;
+    padding: var(--grout) var(--edge) calc(var(--grout) + var(--safe-bottom));
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding: 0.75rem var(--pad);
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  p:empty {
+    display: none;
+  }
+  :is(a, span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  a {
+    min-width: 1.75rem;
+    text-decoration: none;
+    transition: color var(--quick) var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--accent);
+    }
+  }
+  @media print {
+    footer {
+      display: none;
+    }
+  }
 </style>

@@ -1,15 +1,13 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageIntro from "../../components/PageIntro.astro";
+import Masthead from "../../components/Masthead.astro";
 import YearList from "../../components/YearList.astro";
+import Page from "../../layouts/Page.astro";
 import { getPosts } from "../../utils/content";
 
 const posts = await getPosts();
 ---
 
-<BaseLayout title="文章" description="烧风的文章">
-  <div class="page-shell">
-    <PageIntro title="文章" />
-    <YearList items={posts} href={(id) => `/blog/${id}/`} />
-  </div>
-</BaseLayout>
+<Page title="文章" description="烧风的文章">
+  <Masthead title="文章" poster />
+  <YearList items={posts} href={(id) => `/blog/${id}/`} />
+</Page>

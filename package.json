@@ -22,6 +22,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
+    "sharp": "0.35.6",
     "shiki": "^4.8.2",
     "typescript": "^6.0.3",
     "vite-plus": "catalog:"
@@ -29,5 +30,5 @@
   "engines": {
     "node": "^24.24.0 || ^26.15.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.31.0"
 }

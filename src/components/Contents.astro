@@ -1,0 +1,113 @@
+---
+import Caret from "./Caret.astro";
+
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+  label: string;
+}
+
+const { headings, label } = Astro.props;
+---
+
+<nav aria-label={label} data-contents>
+  <details>
+    <summary>
+      <Caret />
+      目录
+    </summary>
+    <ol class="entries">
+      {headings.map(({ depth, slug, text }) => (
+        <li data-depth={depth}>
+          <a href={`#${slug}`}>{text}</a>
+        </li>
+      ))}
+    </ol>
+  </details>
+  <script is:inline>
+    {
+      const nav = document.currentScript.parentElement;
+      const details = nav.querySelector("details");
+      const wide = matchMedia("(min-width: 72rem)");
+      const sync = () => (details.open = wide.matches);
+      sync();
+      wide.addEventListener("change", sync);
+      addEventListener("DOMContentLoaded", () => {
+        const links = new Map(
+          [...nav.querySelectorAll("a")].map((link) => [decodeURIComponent(link.hash.slice(1)), link]),
+        );
+        const targets = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
+        let marked;
+        const mark = () => {
+          const current = targets.findLast((target) => target.getBoundingClientRect().top < innerHeight / 3);
+          const link = current && links.get(current.id);
+          if (link === marked) return;
+          marked?.removeAttribute("aria-current");
+          link?.setAttribute("aria-current", "true");
+          if (wide.matches && link) details.scrollTop = link.offsetTop - details.clientHeight / 2;
+          marked = link;
+        };
+        const observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66%" });
+        for (const target of targets) observer.observe(target);
+      });
+    }
+  </script>
+</nav>
+
+<style>
+  nav {
+    color: var(--muted);
+    font-size: var(--text-ui);
+    line-height: 1.5;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    min-height: var(--tap);
+    font-weight: 650;
+  }
+  [data-depth="3"] {
+    padding-inline-start: 1.1em;
+  }
+  a {
+    display: block;
+    padding-block: 0.65rem;
+    text-decoration: none;
+    transition: color var(--quick) var(--ease);
+  }
+  a[aria-current] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(summary, a):hover {
+      color: var(--ink);
+    }
+  }
+  @media (min-width: 72rem) {
+    nav {
+      position: sticky;
+      top: calc(var(--bar-clear) + 1.5rem);
+      font-size: var(--text-meta);
+    }
+    details {
+      max-height: calc(100vh - var(--bar-clear) - 3rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+    }
+    details[open] summary {
+      display: none;
+    }
+    a {
+      padding-block: 0.32rem;
+    }
+  }
+</style>

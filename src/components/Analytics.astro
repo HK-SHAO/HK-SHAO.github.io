@@ -2,14 +2,19 @@
 import { site } from "../site.config";
 ---
 
-{
-  import.meta.env.PROD && (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics}`} />
-      <script
-        is:inline
-        set:html={`window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${site.analytics}");`}
-      />
-    </>
-  )
-}
+{import.meta.env.PROD && (
+  <script is:inline define:vars={{ id: site.analytics }}>
+    window.dataLayer = [];
+    window.gtag = function () {
+      dataLayer.push(arguments);
+    };
+    gtag("js", new Date());
+    gtag("config", id);
+    const load = () => {
+      const script = document.createElement("script");
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      document.head.append(script);
+    };
+    addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(load), { once: true });
+  </script>
+)}

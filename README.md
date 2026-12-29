@@ -29,6 +29,25 @@ vp run build
 vpx scripts/sync-voxpool-dependencies.mjs /path/to/voxpool HEAD
 ```
 
+- 从 VOXPOOL 源码同步标志与分享图。
+
+```sh
+vp node scripts/sync-voxpool-brand.mjs /path/to/voxpool
+```
+
+- 头像矢量图在 `public/icon.svg`，改动后重新导出各尺寸图标。
+
+```sh
+vp node scripts/render-icons.mjs
+```
+
+- 标题用梦源黑体与梦源宋体的子集。构建提示缺字时，用本机字体重新裁切，再构建一次。
+
+```sh
+uv run scripts/subset-fonts.py ~/Library/Fonts
+vp fmt src/styles/fonts.css
+```
+
 ## 版权
 
 原创文章与图片采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)，示例与站点代码采用 [MIT](./LICENSE)。单篇声明及第三方许可优先。

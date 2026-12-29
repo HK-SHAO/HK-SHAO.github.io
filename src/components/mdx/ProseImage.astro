@@ -1,0 +1,31 @@
+---
+import type { ImageMetadata } from "astro";
+import Picture from "../Picture.astro";
+
+interface Props {
+  src: ImageMetadata | string;
+  alt?: string;
+  title?: string;
+}
+
+const { src, alt = "", title } = Astro.props;
+---
+
+{typeof src === "string" || src.format === "svg" || src.format === "gif" ? (
+  <img
+    src={typeof src === "string" ? src : src.src}
+    alt={alt}
+    title={title}
+    loading="lazy"
+    decoding="async"
+    {...(typeof src === "string" ? {} : { width: src.width, height: src.height })}
+  />
+) : (
+  <Picture
+    image={src}
+    alt={alt}
+    title={title}
+    widths={[480, 800, 1300, src.width]}
+    sizes="(min-width: 48rem) 40.5rem, 100vw"
+  />
+)}

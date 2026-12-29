@@ -9,8 +9,8 @@ export const site = {
   analytics: "G-BV3YSXZYJX",
   icp: "20222718",
   themeColor: {
-    light: "#f7f8fa",
-    dark: "#14161c",
+    light: "#d5e8e7",
+    dark: "#061319",
   },
   profiles: {
     github: "https://github.com/HK-SHAO",

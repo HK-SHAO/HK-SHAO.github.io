@@ -1,0 +1,71 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "width" | "height" | "loading"> {
+  image: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  portrait?: ImageMetadata;
+  portraitWidths?: number[];
+  loading?: "eager" | "lazy";
+  priority?: boolean | undefined;
+}
+
+const FORMATS = { avif: 60, webp: 82 } as const;
+const NARROW = "(max-width: 47.99rem)";
+
+const {
+  image,
+  alt,
+  widths,
+  sizes,
+  portrait,
+  portraitWidths = [640, 960, 1440],
+  priority = false,
+  loading = priority ? "eager" : "lazy",
+  ...attributes
+} = Astro.props;
+const render = (src: ImageMetadata, sources: number[], format: keyof typeof FORMATS) => {
+  const fitting = sources.filter((width) => width <= src.width);
+  return getImage({ src, widths: fitting, width: fitting.at(-1) ?? src.width, format, quality: FORMATS[format] });
+};
+const [avif, webp, tallAvif, tallWebp] = await Promise.all([
+  render(image, widths, "avif"),
+  render(image, widths, "webp"),
+  portrait && render(portrait, portraitWidths, "avif"),
+  portrait && render(portrait, portraitWidths, "webp"),
+]);
+---
+
+<picture>
+  {[tallAvif, tallWebp].map(
+    (tall) =>
+      tall &&
+      portrait && (
+        <source
+          media={NARROW}
+          type={`image/${tall.options.format}`}
+          srcset={tall.srcSet.attribute}
+          sizes="100vw"
+          width={portrait.width}
+          height={portrait.height}
+        />
+      ),
+  )}
+  <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+  <img
+    src={webp.src}
+    srcset={webp.srcSet.attribute}
+    sizes={sizes}
+    width={image.width}
+    height={image.height}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    fetchpriority={priority ? "high" : undefined}
+    {...attributes}
+  />
+</picture>

@@ -1,4 +1,6 @@
 ---
+import Button from "../Button.astro";
+
 interface LinkItem {
   label: string;
   href: string;
@@ -11,13 +13,19 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav class="mdx-link-row" aria-label="相关链接">
-  {items.map(({ label, href }) => <a class="pressable" href={href} rel="noreferrer">{label}</a>)}
+<nav aria-label="相关链接">
+  {items.map(({ label, href }, index) => (
+    <Button href={href} tone={index > 0 ? "quiet" : undefined} rel="noreferrer">
+      {label}
+    </Button>
+  ))}
 </nav>
 
 <style>
-  .mdx-link-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 2rem; }
-  a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 1.25rem; background: var(--recess); font-size: var(--text-ui); font-weight: 600; text-decoration: none; }
-  a:first-child { background: var(--ink); color: var(--paper); }
-  @media (hover: hover) and (pointer: fine) { a:not(:first-child):hover { color: var(--accent); } }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grout);
+    margin-block: 2rem;
+  }
 </style>

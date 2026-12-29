@@ -2,6 +2,7 @@
 title: 这个站点的构建
 description: 静态生成的个人站：内容一套 MDX，主题与构建脚本分开。
 publishedAt: 2026-09-15
+updatedAt: 2026-12-30
 tags: [Astro, Vite+, Static Site]
 visibility: unlisted
 ---
@@ -10,7 +11,7 @@ visibility: unlisted
 
 ## 为什么是静态
 
-构建产物交给 CDN，目前发布在 Cloudflare Pages。构建用 Astro 与 Vite+，依赖用 pnpm。没有要维护的服务端状态。
+构建产物发布在 GitHub Pages，由 Cloudflare 分发。构建用 Astro 与 Vite+，依赖用 pnpm。没有要维护的服务端状态。
 
 ## 内容怎么组织
 
@@ -34,13 +35,15 @@ visibility: public
 
 ## 排版与公式
 
-设计令牌在 `src/styles/tokens.css`。`global.css` 只放重置、页面壳与交互原子。组件、页面、文章排版各自带着样式。字体用系统自带的，不下载网页字体。页面是一面中性的墙，颜色交给图片。
+设计令牌在 `src/styles/tokens.css`。`base.css` 只放重置、砖缝网格与交互原子。组件、页面、文章排版各自带着样式。正文用系统字体，标题用梦源黑体与梦源宋体的子集，构建时检查缺字。页面是一面瓷砖墙，每块内容占一块砖。
 
 公式在构建时用 KaTeX 编成 HTML，文章布局带上 KaTeX CSS，页面不跑 KaTeX 的 JavaScript。代码高亮在构建时走 Shiki。
 
 ## 图片与文章同目录
 
 带图的文章是一个目录：`index.mdx` 加上它自己的 `media/`。引用写相对路径。删除一篇就是删除一个目录。
+
+构建时把图片转成 AVIF 与 WebP，浏览器按屏幕宽度取用。
 
 ## 运行时第三方
 

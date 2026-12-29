@@ -1,0 +1,38 @@
+---
+interface Props {
+  id?: string;
+  labelledby?: string;
+}
+
+const { id, labelledby } = Astro.props;
+---
+
+<section class="duo split" id={id} aria-labelledby={labelledby}>
+  <div class="tile padded copy">
+    <slot />
+  </div>
+  <slot name="media" />
+</section>
+
+<style>
+  .split {
+    --duo: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 1.25rem;
+    padding-block: calc(var(--pad) * 1.5);
+  }
+  .copy > :global(p) {
+    max-width: 32em;
+    color: var(--muted);
+  }
+  .split > :global(.tile > picture > img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

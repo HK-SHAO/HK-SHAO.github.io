@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Picture from "./Picture.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -13,21 +13,27 @@ const { items, href, heading: Heading = "h2", dense = false } = Astro.props;
 const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
 ---
 
-<div class:list={["years", { dense }]}>
+<div class:list={["tile", "years", { dense }]}>
   {[...years].map(([year, entries]) => (
     <section aria-label={year ? `${year} 年` : undefined}>
-      <span class="year" aria-hidden="true">{year}</span>
-      <ul>
+      <span class="year display" aria-hidden="true">
+        {year}
+      </span>
+      <ul class="entries">
         {entries.map(({ id, data }) => {
           const picture = dense ? undefined : (data.thumbnail ?? data.cover);
           return (
             <li>
               <a href={href(id)}>
                 <div>
-                  <Heading>{data.title}</Heading>
+                  <Heading class="display">{data.title}</Heading>
                   <p>{data.description}</p>
                 </div>
-                {picture && <Image src={picture} alt="" widths={[220, 440, 660].filter((width) => width <= picture.width)} sizes="(min-width: 48rem) 192px, 104px" quality={80} />}
+                {picture && (
+                  <span class="picture" style={`view-transition-name: cover-${id}`}>
+                    <Picture image={picture} alt="" widths={[220, 440, 660]} sizes="(min-width: 48rem) 224px, 96px" />
+                  </span>
+                )}
               </a>
             </li>
           );
@@ -38,29 +44,104 @@ const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
 </div>
 
 <style>
-  section { display: grid; }
-  section + section { margin-top: var(--space-3); }
-  .year { color: var(--muted); font-size: var(--text-ui); font-variant-numeric: tabular-nums; line-height: 1.4; }
-  ul { padding: 0; margin: 0; list-style: none; }
-  a { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; padding-block: 0.85rem; }
-  a :global(img) { flex: none; width: 6.5rem; aspect-ratio: 4 / 3; object-fit: cover; }
-  :is(h2, h3) { margin: 0 0 0.3rem; font-size: 1.25rem; line-height: 1.45; }
-  p { max-width: 38em; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
-  .dense :is(h2, h3) { font-size: var(--text-body); }
-  .dense p { font-size: var(--text-ui); }
+  .years {
+    --inset: calc(var(--pad) - 0.5rem);
+    padding: 0.5rem;
+  }
+  section {
+    display: grid;
+  }
+  section + section {
+    border-top: 1px solid var(--line);
+  }
+  .year {
+    padding: 1.25rem var(--inset) 0;
+    color: var(--accent);
+    font-size: var(--text-item);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1rem var(--inset);
+    border-radius: calc(var(--radius) - 0.5rem);
+    text-decoration: none;
+    transition: background-color var(--quick) var(--ease);
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  .picture {
+    flex: none;
+    overflow: clip;
+    width: 6rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-inner);
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :is(h2, h3) {
+    font-size: var(--text-title);
+    text-wrap: pretty;
+  }
+  p {
+    max-width: 38em;
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .dense :is(h2, h3) {
+    font-size: var(--text-item);
+  }
+  a:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  a:active {
+    background: var(--well);
+  }
   @media (hover: hover) and (pointer: fine) {
-    a:hover :is(h2, h3) { color: var(--accent); }
+    a:hover {
+      background: var(--well);
+    }
   }
   @media (min-width: 48rem) {
-    section { grid-template-columns: 1fr 3fr; }
-    section + section { margin-top: 2.5rem; }
-    .year { padding-top: 1.15rem; font-size: 1.25rem; }
-    a { padding-block: 1rem; }
-    a :global(img) { width: 12rem; aspect-ratio: 3 / 2; }
-    :is(h2, h3) { font-size: 1.625rem; }
-    p { font-size: 1.0625rem; }
-    .dense .year { padding-top: 0.75rem; font-size: 1rem; }
-    .dense a { padding-block: 0.75rem; }
-    .dense :is(h2, h3) { font-size: 1.1875rem; }
+    section {
+      grid-template-columns: 1fr 5fr;
+    }
+    .year {
+      padding-top: 1.85rem;
+      font-size: var(--text-title);
+    }
+    a {
+      padding-block: 1.6rem;
+    }
+    .picture {
+      width: 14rem;
+      aspect-ratio: 16 / 10;
+    }
+    .dense .year {
+      padding-top: 1.15rem;
+      font-size: var(--text-item);
+    }
+    .dense a {
+      padding-block: 1.1rem;
+    }
+    .dense a div {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 2rem;
+      align-items: baseline;
+    }
+    .dense p {
+      margin: 0;
+    }
   }
 </style>

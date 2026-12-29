@@ -11,13 +11,39 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<dl class="metric-grid">
-  {items.map(({ value, label }) => <div><dt>{value}</dt><dd>{label}</dd></div>)}
+<dl>
+  {items.map(({ value, label }) => (
+    <div>
+      <dt>{value}</dt>
+      <dd>{label}</dd>
+    </div>
+  ))}
 </dl>
 
 <style>
-  .metric-grid { display: grid; gap: 1.5rem; margin-block: 2rem; }
-  dt { font-size: 1.375rem; font-weight: 600; line-height: 1.5; }
-  dd { margin: 0; color: var(--muted); font-size: var(--text-ui); line-height: 1.65; }
-  @media (min-width: 40rem) { .metric-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  dl {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 2rem;
+  }
+  div {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-inner);
+    background: var(--well);
+  }
+  dt {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  dd {
+    color: var(--muted);
+    font-size: var(--text-ui);
+    line-height: 1.65;
+  }
+  @media (min-width: 40rem) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 </style>

@@ -1,9 +1,9 @@
 ---
 import Bilibili from "../assets/icons/bilibili.svg";
-import Xiaohongshu from "../assets/icons/xiaohongshu.svg";
 import Douyin from "../assets/icons/douyin.svg";
-import QQ from "../assets/icons/qq.svg";
 import GitHub from "../assets/icons/github.svg";
+import QQ from "../assets/icons/qq.svg";
+import Xiaohongshu from "../assets/icons/xiaohongshu.svg";
 import { contactsFor, type Contact } from "../site.config";
 
 interface Props {
@@ -13,31 +13,43 @@ interface Props {
 
 const { locale = "zh", items = contactsFor(locale) } = Astro.props;
 const english = locale === "en";
-const copyLabel = (label: string) => english ? `Copy ${label} ID` : `${label}，复制账号`;
+const copyLabel = (label: string) => (english ? `Copy ${label} ID` : `${label}，复制账号`);
 const copyError = english ? "Couldn’t copy. Select and copy the ID below." : "没能自动复制，请手动复制下方号码。";
 const icons = { bilibili: Bilibili, xiaohongshu: Xiaohongshu, douyin: Douyin, qq: QQ, github: GitHub };
 const copyable = items.flatMap((item) => ("copy" in item ? [`${item.label} ${item.copy}`] : []));
 ---
 
-<div class="contacts" data-contacts data-error={copyError}>
-  <ul>
+<div data-contacts data-error={copyError}>
+  <ul class="contacts">
     {items.map((item) => {
-      const Icon = icons[item.id];
+      const Mark = icons[item.id];
       return (
         <li>
           {"href" in item ? (
-            <a class="pressable" href={item.href} rel="me noreferrer"><Icon class:list={["icon", item.id]} width="24" height="24" fill="currentColor" aria-hidden="true" />{item.label}</a>
+            <a class="tile pressable" href={item.href} rel="me noreferrer">
+              <Mark class:list={["icon", item.id]} width="24" height="24" fill="currentColor" aria-hidden="true" />
+              {item.label}
+            </a>
           ) : (
-            <button class="pressable" type="button" data-copy={item.copy} data-copied={item.copied} aria-label={copyLabel(item.label)}>
-              <Icon class:list={["icon", item.id]} width="24" height="24" fill="currentColor" aria-hidden="true" />{item.label}
+            <button
+              class="tile pressable"
+              type="button"
+              data-copy={item.copy}
+              data-copied={item.copied}
+              aria-label={copyLabel(item.label)}
+            >
+              <Mark class:list={["icon", item.id]} width="24" height="24" fill="currentColor" aria-hidden="true" />
+              {item.label}
             </button>
           )}
         </li>
       );
     })}
   </ul>
-  <p role="status"></p>
-  <noscript><p>{copyable.join("　")}</p></noscript>
+  <p class="toast" role="status"></p>
+  <noscript>
+    <p class="tile padded">{copyable.join("　")}</p>
+  </noscript>
 </div>
 
 <script>
@@ -65,25 +77,89 @@ const copyable = items.flatMap((item) => ("copy" in item ? [`${item.label} ${ite
 </script>
 
 <style>
-  ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; max-width: 24rem; padding: 0; margin: 0 -0.25rem; list-style: none; }
-  a, button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; min-width: var(--tap); min-height: 3.5rem; padding: 0 0.25rem; border: 0; background: none; color: inherit; font: inherit; font-size: var(--text-meta); text-decoration: none; line-height: 1.3; white-space: nowrap; cursor: pointer; }
-  @media (max-width: 23rem) {
-    ul:lang(en) { gap: 0; margin-inline: 0; }
-    :is(a, button):lang(en) { padding-inline: 0; }
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+    gap: var(--grout);
   }
-  .icon.xiaohongshu { scale: 0.84; }
-  .icon.qq { scale: 0.92; }
-  p { width: fit-content; min-height: 2rem; padding: 0.3rem 0.85rem; margin: 0.5rem 0 0; border-radius: 1rem; font-size: var(--text-meta); line-height: 1.4rem; }
-  p:not(:empty) { background: var(--ink); color: var(--paper); animation: rise var(--quick) var(--ease); }
-  p :global(span) { display: block; user-select: all; }
-  @keyframes rise { from { opacity: 0; transform: translateY(-0.4rem) scale(0.97); } }
-  noscript p { margin-top: -2rem; }
-  @media (scripting: none) { button { display: none; } }
+  li {
+    display: grid;
+  }
+  .tile {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.45rem;
+    min-height: 5.5rem;
+    padding: 0;
+    border: 0;
+    font-size: var(--text-meta);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .icon.xiaohongshu {
+    scale: 0.84;
+  }
+  .icon.qq {
+    scale: 0.92;
+  }
+  .toast {
+    position: fixed;
+    z-index: 15;
+    inset: auto 0 calc(var(--grout) * 3 + var(--safe-bottom));
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin-inline: auto;
+    padding: 0.85rem 1.4rem;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: 1.5;
+    transition:
+      opacity var(--quick) var(--ease),
+      translate var(--quick) var(--ease);
+  }
+  .toast:empty {
+    opacity: 0;
+    translate: 0 0.75rem;
+    pointer-events: none;
+  }
+  .toast :global(span) {
+    display: block;
+    user-select: all;
+  }
+  noscript p {
+    margin-top: var(--grout);
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  @media (scripting: none) {
+    li:has(button) {
+      display: none;
+    }
+  }
   @media (hover: hover) and (pointer: fine) {
-    :is(a, button):hover { color: var(--accent); }
+    .tile:hover {
+      background: var(--tint);
+    }
   }
   @media (min-width: 48rem) {
-    ul { justify-content: flex-start; gap: 1.75rem; max-width: none; margin-inline: 0; }
-    a, button { flex-direction: row; gap: 0.55rem; min-height: var(--tap); padding: 0; font-size: var(--text-ui); }
+    .tile {
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 6rem;
+      font-size: 1rem;
+    }
   }
 </style>

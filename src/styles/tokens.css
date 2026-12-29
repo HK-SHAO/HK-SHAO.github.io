@@ -1,77 +1,192 @@
+@import "./fonts.css";
+
 @font-face {
   font-family: "CJK Punctuation";
   src: local("PingFangSC-Regular"), local("PingFang SC");
   unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026;
 }
 
-/* 0 by day, 1 by night. Every themed colour, the sky and the switch follow this one value. */
-@property --night {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 :root {
   color-scheme: light dark;
-  --night: 0;
-  --dark: calc(var(--night) * 100%);
-  transition: --night var(--calm) var(--ease);
-  --paper: color-mix(in oklab, #14161c var(--dark), #f7f8fa);
-  --recess: color-mix(in oklab, oklch(26% 0.016 265) var(--dark), oklch(94.4% 0.005 255));
-  --ink: color-mix(in oklab, oklch(93% 0.006 255) var(--dark), oklch(23% 0.018 260));
-  --muted: color-mix(in oklab, oklch(73% 0.014 260) var(--dark), oklch(47% 0.018 260));
-  --line: color-mix(in oklab, oklch(34% 0.016 265) var(--dark), oklch(88.5% 0.006 255));
-  --accent: color-mix(in oklab, oklch(74% 0.14 26) var(--dark), oklch(51% 0.18 24));
+
+  --ground: light-dark(#d5e8e7, #061319);
+  --surface: light-dark(#f8fdfc, #0e232c);
+  --well: light-dark(#e8f3f2, #091a21);
+  --tint: light-dark(#c0ebe4, #1f4253);
+  --tint-deep: light-dark(#9fdbe7, #2b5262);
+  --ink: light-dark(#0f2a35, #e8f4f5);
+  --muted: light-dark(#456069, #a2b7be);
+  --accent: light-dark(#bd2f1a, #ff917e);
+  --line: light-dark(rgb(15 42 53 / 13%), rgb(232 244 245 / 13%));
+  --glass: light-dark(rgb(248 253 252 / 74%), rgb(8 28 36 / 68%));
+  --glass-rim: light-dark(rgb(255 255 255 / 70%), rgb(214 250 255 / 16%));
+  --chip: light-dark(rgb(248 253 252 / 84%), rgb(14 35 44 / 84%));
+  --button: var(--ink);
+  --button-hover: light-dark(#174c5f, #c3e7ee);
+  --on-button: var(--surface);
+
+  --bed: light-dark(#0f5576, #0d4460);
+  --wall-face: light-dark(#bde6e1, #1b3a49);
+  --sunlight: light-dark(#dcf5ee, #26495a);
+  --deck: light-dark(#fffaf0, #a9c1c6);
+  --deck-edge: light-dark(#e3e4da, #7c979f);
+  --water-1: light-dark(#1b97c1, #0a5f85);
+  --water-2: light-dark(#2fb3d3, #0f7ba3);
+  --water-4: light-dark(#8fe6ea, #48b4cd);
+  --coral: #ff5f48;
+  --coral-soft: light-dark(#f9e7e3, #302b30);
+  --on-coral: #0f2a35;
+  --sun: #ffda66;
+  --bright: #fff;
+  --bright-hover: #c4f4ff;
+
   --font:
     "CJK Punctuation", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", MiSans,
     "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Dream Han Sans", var(--font);
   --font-mono:
     ui-monospace, "SF Mono", Menlo, Consolas, "JetBrains Mono", "PingFang SC", "Noto Sans Mono CJK SC", monospace;
+  --tracking: -0.01em;
+
+  --text-meta: 0.8125rem;
+  --text-ui: 0.9375rem;
   --text-body: 1.0625rem;
   --text-item: 1.1875rem;
-  --text-section: 1.5rem;
-  --text-article: 1.875rem;
-  --text-page: 2.25rem;
-  --text-statement: 1.75rem;
-  --leading-body: 1.82;
-  --page: 75rem;
+  --text-title: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --text-section: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --text-page: clamp(2.125rem, 1.4rem + 3.2vw, 4.25rem);
+  --text-poster: clamp(5rem, 24vw, 7.5rem);
+
+  --grout: 0.375rem;
+  --radius: 1.125rem;
+  --radius-inner: 0.75rem;
+  --pad: 1.25rem;
+  --edge: max(var(--grout), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --space: 4rem;
+  --tap: 2.75rem;
+  --bar: 3.25rem;
+  --bar-clear: calc(var(--bar) + 2 * var(--grout) + var(--safe-top));
+  --wall: 100rem;
   --reading: 40.5rem;
-  --gutter: max(1.25rem, var(--safe-inline));
-  --header: 3.75rem;
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 3rem;
-  --space-5: 5rem;
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --quick: 240ms;
+  --calm: 560ms;
 }
 
-@media (prefers-color-scheme: dark) {
+@supports (animation-timing-function: linear(0, 1)) {
   :root {
-    --night: 1;
+    /* Critically damped: speed and acceleration both start and end at zero. */
+    --ease: linear(
+      0,
+      0.0103 4%,
+      0.0597 8%,
+      0.1477 12%,
+      0.259 16%,
+      0.3777 20%,
+      0.4922 24%,
+      0.5952 28%,
+      0.6837 32%,
+      0.7729 37%,
+      0.8405 42%,
+      0.8981 48%,
+      0.9414 55%,
+      0.9699 63%,
+      0.9866 72%,
+      0.9961 84%,
+      1
+    );
+  }
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --radius: 1.75rem;
+    --radius-inner: 1.125rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-meta: 0.875rem;
+    --text-body: 1.125rem;
+    --text-item: 1.375rem;
+    --text-poster: clamp(8rem, 17vw, 17rem);
+    --grout: 0.5rem;
+    --pad: clamp(1.75rem, 2.6vw, 2.75rem);
+    --space: clamp(5rem, 8vw, 8rem);
+  }
+  @supports (corner-shape: squircle) {
+    :root {
+      --radius: 2.25rem;
+    }
   }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --night: 0;
 }
-
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --night: 1;
 }
 
-@media (min-width: 48rem) {
-  :root {
-    --text-body: 1.125rem;
-    --text-item: 1.375rem;
-    --text-section: 2rem;
-    --text-article: 3rem;
-    --text-page: 4rem;
-    --text-statement: 2.75rem;
-    --gutter: max(2.5rem, var(--safe-inline));
-    --header: 4.5rem;
-    --space-4: 4rem;
-    --space-5: 8rem;
+:root[data-brand="isle"] {
+  color-scheme: light;
+  --ground: #f0e4c8;
+  --surface: #fffaf0;
+  --well: #f6ecd6;
+  --tint: #d6eee3;
+  --tint-deep: #b7dfd2;
+  --ink: #06303b;
+  --muted: #44595a;
+  --accent: #98381c;
+  --line: rgb(6 48 59 / 13%);
+  --glass: rgb(255 250 240 / 76%);
+  --chip: rgb(255 250 240 / 84%);
+  --glass-rim: rgb(255 255 255 / 70%);
+  --sun: #ffcf5c;
+  --bright: var(--sun);
+  --bright-hover: #fff0c2;
+  --font-display: "Dream Han Serif", Georgia, "Songti SC", serif;
+  --tracking: 0;
+}
+
+:root[data-brand="musicbox"] {
+  color-scheme: dark;
+  --ground: #0b0604;
+  --surface: #1c110d;
+  --well: #271812;
+  --tint: #2f1c14;
+  --tint-deep: #452a1c;
+  --ink: #f8efde;
+  --muted: #d1bfb0;
+  --accent: #e9c694;
+  --line: rgb(248 239 222 / 13%);
+  --glass: rgb(38 24 18 / 72%);
+  --chip: rgb(28 17 13 / 84%);
+  --glass-rim: rgb(248 239 222 / 16%);
+  --button: #e9c694;
+  --button-hover: #f3dbb5;
+  --on-button: #30221c;
+  --font-display: "Dream Han Serif", "Songti SC", serif;
+  --tracking: 0;
+}
+
+@media (prefers-contrast: more) {
+  :root:root {
+    --muted: var(--ink);
+    --line: var(--ink);
+    --glass: var(--surface);
+    --chip: var(--surface);
+    --glass-rim: var(--ink);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:root {
+    --glass: var(--surface);
+    --chip: var(--surface);
   }
 }

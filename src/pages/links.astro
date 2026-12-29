@@ -1,29 +1,21 @@
 ---
+import Comments from "../components/Comments.astro";
 import FriendList from "../components/FriendList.astro";
-import Giscus from "../components/Giscus.astro";
-import PageIntro from "../components/PageIntro.astro";
+import Masthead from "../components/Masthead.astro";
+import SectionHead from "../components/SectionHead.astro";
 import { communities, friends } from "../data/friends";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Page from "../layouts/Page.astro";
 ---
 
-<BaseLayout title="友链" description="烧风的朋友和常去的社区">
-  <div class="page-shell">
-    <PageIntro title="友链" />
-    <FriendList items={friends} />
-    <section aria-labelledby="communities-title">
-      <h2 id="communities-title">社区</h2>
-      <FriendList items={communities} />
-    </section>
-    <section aria-labelledby="exchange-title">
-      <h2 id="exchange-title">交换友链</h2>
-      <p>在下面留言，写上你的名字和网址。</p>
-    </section>
-    <Giscus />
-  </div>
-</BaseLayout>
-
-<style>
-  section { margin-top: var(--space-4); }
-  h2 { margin-bottom: 1rem; font-size: 1.375rem; }
-  p { margin: 0; color: var(--muted); }
-</style>
+<Page title="友链" description="烧风的朋友和常去的社区">
+  <Masthead title="友链" poster />
+  <FriendList items={friends} />
+  <section aria-labelledby="communities-title">
+    <SectionHead id="communities-title">社区</SectionHead>
+    <FriendList items={communities} />
+  </section>
+  <section aria-labelledby="exchange-title">
+    <SectionHead id="exchange-title">交换友链<p slot="aside">在下面留言，写上你的名字和网址。</p></SectionHead>
+    <Comments />
+  </section>
+</Page>

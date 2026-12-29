@@ -10,7 +10,6 @@ const { light, dark } = site.themeColor;
 
 <script is:inline>
   {
-    // The only owner of the theme. Send "themetoggle" to switch; "themechange" follows every resolved change.
     const root = document.documentElement;
     const media = matchMedia("(prefers-color-scheme: dark)");
     const colors = Array.from(document.querySelectorAll("meta[name='theme-color']"));

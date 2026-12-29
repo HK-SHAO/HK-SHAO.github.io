@@ -1,16 +1,22 @@
 ---
-import { getImage, Image } from "astro:assets";
+import Picture from "../../components/Picture.astro";
 import audition from "../../assets/musicbox/audition.mp3?url";
 import closed from "../../assets/musicbox/closed.webp";
-import hero from "../../assets/musicbox/hero.webp";
 import heroTall from "../../assets/musicbox/hero-tall.webp";
+import hero from "../../assets/musicbox/hero.webp";
 import mechanism from "../../assets/musicbox/mechanism.webp";
-import MusicBoxLayout from "../../layouts/MusicBoxLayout.astro";
-import { musicboxLinks as links } from "../../utils/musicbox-links";
+import { musicboxBrand, musicboxLinks as links, musicboxSocial } from "../../brands/musicbox";
+import Actions from "../../components/Actions.astro";
+import Button from "../../components/Button.astro";
+import Page from "../../layouts/Page.astro";
+import { musicbox } from "../../utils/work-routes";
 
-const portrait = await getImage({ src: heroTall, widths: [780, 1110, 1440], format: "webp", quality: 84 });
 const controls = [
-  { name: "上弦", instruction: "按住盒身右侧钥匙的一端，拖动钥匙上弦。拨杆在「开始」位置时，发条就会带动滚筒。", key: "W" },
+  {
+    name: "上弦",
+    instruction: "按住盒身右侧钥匙的一端，拖动钥匙上弦。拨杆在「开始」位置时，发条就会带动滚筒。",
+    key: "W",
+  },
   { name: "开盒", instruction: "轻点木盖就能看见机芯。点玻璃罩可以将它抬起，露出控制演奏的拨杆。", key: "L" },
   { name: "选曲", instruction: "点抽屉拉手或盒盖内侧的曲目卡。选定曲目后，机芯就会换上对应的滚筒。", key: "T" },
 ];
@@ -23,101 +29,135 @@ const selections = [
 ];
 ---
 
-<MusicBoxLayout
+<Page
+  brand={musicboxBrand}
   title="音乐盒 Music Box · 烧风 HK-SHAO"
   description="一只可以在浏览器里上弦的音乐盒。转动钥匙，听黄铜滚筒拨响钢制音梳，也可以从曲目卡选一首，看机芯换上另一只滚筒。"
+  image={musicboxSocial}
 >
-  <main id="main" tabindex="-1">
-    <section class="mb-hero" aria-labelledby="musicbox-title" data-musicbox-preview>
-      <picture>
-        <source media="(max-width: 55.99rem)" srcset={portrait.srcSet.attribute} sizes="100vw" width={heroTall.width} height={heroTall.height} />
-        <Image src={hero} alt="深红木盒的盒盖已经打开，盖内是曲目卡，黄铜滚筒和钢制音梳在玻璃罩下。" widths={[1200, 1800, 2700]} sizes="100vw" format="webp" quality={84} priority />
-      </picture>
-      <div class="mb-shell mb-hero-copy">
-        <h1 id="musicbox-title">音乐盒</h1>
-        <p class="mb-lead">转动钥匙，听第一声响起。</p>
-        <div class="mb-actions">
-          {links.web && <a class="mb-button pressable" href={links.web} data-preview-start>打开音乐盒</a>}
-          <a class:list={[links.web ? "mb-link" : "mb-button"]} href={links.toy}>在 B 站打开</a>
-        </div>
-        {links.web && <p class="mb-preview-status" role="status" data-preview-status></p>}
-      </div>
-      {links.web && <button class="mb-preview-exit" type="button" data-preview-exit>退出试玩</button>}
-    </section>
-    {
-      links.web && (
-        <p class="mb-shell mb-preview-footer">
-          <a class="mb-link" href={links.web}>全屏打开</a>
-          <a class="mb-link" href={links.toy}>去 B 站，把听过的曲子记入榜单</a>
-        </p>
-      )
-    }
-
-    <section class="mb-shell mb-listen" id="listen" aria-labelledby="listen-title" data-audition>
-      <button class="mb-play pressable" type="button" aria-label="试听《友谊地久天长》" hidden>
-        <svg viewBox="0 0 96 96" aria-hidden="true">
-          <circle cx="48" cy="48" r="46" />
-          <circle class="mb-progress" cx="48" cy="48" r="46" pathLength="1" />
-          <path class="mb-play-mark" d="M39 31 67 48 39 65Z" />
-          <path class="mb-pause-mark" d="M36 32h8v32h-8zM52 32h8v32h-8z" />
-        </svg>
-      </button>
-      <div>
-        <h2 id="listen-title">友谊地久天长</h2>
-        <p>苏格兰传统曲调，17 秒</p>
-      </div>
-      <audio controls preload="none" src={audition}></audio>
-    </section>
-
-    <section class="mb-movement" aria-labelledby="movement-title">
-      <Image src={mechanism} alt="钢制音梳与横置的黄铜滚筒相对，滚筒右侧是发条盒。" widths={[780, 1440, 2160, 2880]} sizes="100vw" format="webp" quality={84} />
-      <div class="mb-shell">
-        <h2 id="movement-title">一圈，一首曲子</h2>
-        <div>
-          <p class="mb-copy">每只滚筒转一圈就能奏完一首曲子。发条快用尽时，滚筒会慢下来。等机芯停稳，已经拨响的梳齿还会振动片刻。</p>
-          <a class="mb-link" href={links.notes}>细看机芯</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="mb-shell mb-controls" id="controls" aria-labelledby="controls-title">
-      <Image src={closed} alt="合上的盒盖饰有黄铜里拉琴，盒身右侧露出上弦钥匙。" widths={[780, 1200, 2000]} sizes="(min-width: 56rem) 58vw, 100vw" format="webp" quality={84} />
-      <div>
-        <h2 id="controls-title">上弦与选曲</h2>
-        <dl class="mb-controls-list">
-          {
-            controls.map(({ name, instruction, key }) => (
-              <div>
-                <dt>{name}<kbd>{key}</kbd></dt>
-                <dd>{instruction}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <p class="mb-view-tip">拖动桌面可以换个角度观察。滚动滚轮或用双指捏合就能拉近看机芯。</p>
-      </div>
-    </section>
-
-    <div class="mb-paper">
-      <section class="mb-shell mb-repertoire" aria-labelledby="repertoire-title">
-        <div>
-          <h2 id="repertoire-title">曲目</h2>
-          <p>一共 30 首。曲目卡上既有熟悉的古典乐，也有 VOXPOOL 的原创曲目。</p>
-        </div>
-        <ul class="mb-tunes">
-          {
-            selections.map(({ title, composer }) => (
-              <li>
-                <span>{title}</span>
-                <span>{composer}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+  <section class="tile stage" aria-labelledby="musicbox-title" data-musicbox-preview>
+    <div class="cover" style={`view-transition-name: cover-${musicbox.id}`}>
+      <Picture
+        image={hero}
+        portrait={heroTall}
+        portraitWidths={[780, 1110, 1440]}
+        alt="深红木盒的盒盖已经打开，盖内是曲目卡，黄铜滚筒和钢制音梳在玻璃罩下。"
+        widths={[1200, 1800, 2700]}
+        sizes="100vw"
+        priority
+      />
     </div>
-  </main>
-</MusicBoxLayout>
+    <div class="padded opening">
+      <h1 id="musicbox-title">音乐盒</h1>
+      <div>
+        <p class="display">转动钥匙，听第一声响起。</p>
+        <Actions>
+          {links.web && <Button href={links.web} data-preview-start>打开音乐盒</Button>}
+          {links.web ? (
+            <a class="quiet-link" href={links.toy}>
+              在 B 站打开
+            </a>
+          ) : (
+            <Button href={links.toy}>在 B 站打开</Button>
+          )}
+        </Actions>
+        {links.web && <p class="status" role="status" data-preview-status></p>}
+      </div>
+    </div>
+    {links.web && (
+      <button class="exit float" type="button" data-preview-exit>
+        退出试玩
+      </button>
+    )}
+  </section>
+  {links.web && (
+    <p class="tile elsewhere">
+      <a class="quiet-link" href={links.web}>
+        全屏打开
+      </a>
+      <a class="quiet-link" href={links.toy}>
+        去 B 站，把听过的曲子记入榜单
+      </a>
+    </p>
+  )}
+
+  <section class="tile padded player" id="listen" aria-labelledby="listen-title" data-audition>
+    <button class="pressable" type="button" aria-label="试听《友谊地久天长》" hidden>
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <circle cx="48" cy="48" r="45" />
+        <circle class="progress" cx="48" cy="48" r="45" pathLength="1" />
+        <path class="play-mark" d="M39 31 67 48 39 65Z" />
+        <path class="pause-mark" d="M36 32h8v32h-8zM52 32h8v32h-8z" />
+      </svg>
+    </button>
+    <div>
+      <h2 id="listen-title">友谊地久天长</h2>
+      <p>苏格兰传统曲调，17 秒</p>
+    </div>
+    <audio controls preload="none" src={audition}></audio>
+  </section>
+
+  <section class="movement" aria-labelledby="movement-title">
+    <div class="tile">
+      <Picture
+        image={mechanism}
+        alt="钢制音梳与横置的黄铜滚筒相对，滚筒右侧是发条盒。"
+        widths={[780, 1440, 2160, 2880]}
+        sizes="100vw"
+      />
+    </div>
+    <div class="tile padded turn">
+      <h2 id="movement-title">一圈，一首曲子</h2>
+      <div>
+        <p>每只滚筒转一圈就能奏完一首曲子。发条快用尽时，滚筒会慢下来。等机芯停稳，已经拨响的梳齿还会振动片刻。</p>
+        <a class="quiet-link" href={links.notes}>
+          细看机芯
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="duo controls" id="controls" aria-labelledby="controls-title">
+    <div class="tile">
+      <Picture
+        image={closed}
+        alt="合上的盒盖饰有黄铜里拉琴，盒身右侧露出上弦钥匙。"
+        widths={[780, 1200, 2000]}
+        sizes="(min-width: 48rem) 58vw, 100vw"
+      />
+    </div>
+    <div class="tile padded">
+      <h2 id="controls-title">上弦与选曲</h2>
+      <dl>
+        {controls.map(({ name, instruction, key }) => (
+          <div>
+            <dt class="display">
+              {name}
+              <kbd>{key}</kbd>
+            </dt>
+            <dd>{instruction}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>拖动桌面可以换个角度观察。滚动滚轮或用双指捏合就能拉近看机芯。</p>
+    </div>
+  </section>
+
+  <section class="tile padded repertoire" aria-labelledby="repertoire-title">
+    <div>
+      <h2 id="repertoire-title">曲目</h2>
+      <p>一共 30 首。曲目卡上既有熟悉的古典乐，也有 VOXPOOL 的原创曲目。</p>
+    </div>
+    <ul class="tunes">
+      {selections.map(({ title, composer }) => (
+        <li>
+          <span class="display">{title}</span>
+          <span>{composer}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>
 
 <script>
   const FAIL_AFTER = 15000;
@@ -148,7 +188,7 @@ const selections = [
       stage.setAttribute("aria-busy", "true");
 
       const frame = document.createElement("iframe");
-      frame.className = "mb-preview-frame";
+      frame.className = "preview-frame";
       frame.title = "音乐盒 · 互动体验";
       frame.inert = true;
       frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
@@ -223,3 +263,234 @@ const selections = [
     addEventListener("pagehide", () => audio.pause());
   }
 </script>
+
+<style>
+  .stage {
+    display: grid;
+  }
+  .stage > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .opening {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: calc(var(--bar-clear) + 1rem);
+  }
+  h1 {
+    font-size: var(--text-poster);
+    line-height: 1;
+    margin-inline-start: -0.04em;
+  }
+  .opening p.display {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-title);
+    line-height: 1.4;
+  }
+  .quiet-link {
+    color: var(--accent);
+  }
+  .status:not(:empty) {
+    margin-top: 0.7rem;
+    font-size: var(--text-ui);
+  }
+  .exit {
+    display: none;
+  }
+  .elsewhere {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    padding: 0.5rem var(--pad);
+  }
+  .stage[data-playing] {
+    height: min(100svh - 2 * var(--grout), 60rem);
+  }
+  .stage[data-playing] > :not(iframe, .exit) {
+    display: none;
+  }
+  .stage[data-playing] + .elsewhere {
+    display: flex;
+  }
+  .stage[data-playing] .exit {
+    position: absolute;
+    z-index: 1;
+    inset: auto auto var(--grout) var(--grout);
+    display: block;
+    min-height: var(--bar);
+    padding-inline: 1.25rem;
+    border: 0;
+    border-radius: calc(var(--radius) - var(--grout));
+    background: var(--glass);
+    color: var(--accent);
+    font: 650 var(--text-ui) var(--font);
+    -webkit-backdrop-filter: blur(1rem);
+    backdrop-filter: blur(1rem);
+  }
+  .stage :global(.preview-frame) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .stage[data-playing] :global(.preview-frame) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .player {
+    display: flex;
+    align-items: center;
+    gap: var(--pad);
+  }
+  .player p {
+    margin-top: 0.35rem;
+    color: var(--muted);
+  }
+  .player button {
+    flex: none;
+    width: clamp(5.5rem, 11vw, 10rem);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: var(--tint);
+    color: var(--accent);
+  }
+  .player button[hidden],
+  audio:not([controls]) {
+    display: none;
+  }
+  svg {
+    width: 100%;
+    fill: currentColor;
+  }
+  circle {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 3;
+  }
+  .progress {
+    stroke: currentColor;
+    stroke-dasharray: var(--played, 0) 1;
+    rotate: -90deg;
+    transform-origin: center;
+  }
+  button[data-playing] .play-mark,
+  button:not([data-playing]) .pause-mark {
+    display: none;
+  }
+
+  .controls {
+    --duo: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .movement {
+    display: grid;
+    gap: var(--grout);
+  }
+  .movement img,
+  .controls img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .movement img {
+    max-height: 90svh;
+    object-position: 50% 60%;
+  }
+  .turn,
+  .repertoire {
+    display: grid;
+    gap: 1rem 3rem;
+    padding-block: calc(var(--pad) * 1.4);
+  }
+  :is(.turn, .repertoire, .controls) p {
+    color: var(--muted);
+  }
+
+  dl {
+    margin-block: 1.75rem 1.25rem;
+  }
+  dl > div {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-item);
+  }
+  dt kbd {
+    font-weight: 400;
+  }
+  dd {
+    margin-top: 0.25rem;
+    color: var(--muted);
+  }
+  .controls p {
+    font-size: var(--text-ui);
+  }
+
+  .repertoire {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .repertoire p {
+    max-width: 26em;
+    margin-top: 0.75rem;
+  }
+  .repertoire p,
+  .tunes li > :last-child {
+    color: #665044;
+  }
+  .tunes li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-block: 0.9rem;
+  }
+  .tunes li + li {
+    border-top: 1px solid #cdbcaa;
+  }
+  .tunes .display {
+    font-size: var(--text-title);
+    line-height: 1.35;
+  }
+  .tunes li > :last-child {
+    font-size: var(--text-ui);
+  }
+
+  @media (min-width: 48rem) {
+    h1 {
+      font-size: clamp(7rem, 14.5vw, 14.5rem);
+    }
+    .stage {
+      min-height: min(56rem, 100svh - 2 * var(--grout));
+    }
+    .stage .cover {
+      position: absolute;
+      inset: 0;
+    }
+    .opening {
+      padding-bottom: calc(var(--pad) * 1.4);
+    }
+    .turn,
+    .repertoire {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

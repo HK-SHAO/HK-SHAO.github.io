@@ -1,46 +1,202 @@
 ---
 import { Image } from "astro:assets";
-import { navigation } from "../site.config";
-import avatar from "../assets/avatar.png";
+import type { Brand } from "../brands/brand";
+import Icon from "./Icon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
-  overlay?: boolean;
+  brand: Brand;
+  themed: boolean;
 }
 
-const { overlay = false } = Astro.props;
-const pathname = Astro.url.pathname;
+const { brand, themed } = Astro.props;
+const { pathname } = Astro.url;
+const current = (href: string) => {
+  if (pathname === href) return "page";
+  return href !== "/" && href !== brand.home && pathname.startsWith(href) ? "true" : undefined;
+};
 ---
 
-<header class:list={["site-header", { overlay }]}>
-  <div class="page-shell">
-    <a class="brand" href="/" aria-label="烧风，首页" aria-current={pathname === "/" ? "page" : undefined}>
-      <Image src={avatar} width={36} height={36} densities={[1, 2, 3]} loading="eager" alt="" />
-    </a>
-    <nav aria-label="主导航">
-      {navigation.map(({ href, label }) => (
-        <a href={href} aria-current={pathname.startsWith(href) ? "page" : undefined}>{label}</a>
-      ))}
-    </nav>
-    <ThemeToggle />
-  </div>
+<header class="site-header" style="view-transition-name: header">
+  <a
+    class="glass float brand pressable"
+    href={brand.home}
+    aria-label={brand.homeLabel}
+    aria-current={current(brand.home)}
+  >
+    {brand.marks.map(({ src, width, height, round }) =>
+      typeof src === "string" ? (
+        <img class:list={{ round }} src={src} width={width} height={height} alt="" />
+      ) : (
+        <Image
+          class:list={{ round }}
+          src={src}
+          width={width}
+          height={height}
+          densities={[1, 2, 3]}
+          loading="eager"
+          alt=""
+        />
+      ),
+    )}
+    {brand.wordmark && <span>{brand.wordmark}</span>}
+  </a>
+  <nav class="glass float" aria-label={brand.name}>
+    {brand.nav.map(({ href, label, lang, hreflang, note, icon, minor }) => (
+      <a
+        class:list={["pressable", { minor }]}
+        href={href}
+        lang={lang}
+        hreflang={hreflang}
+        aria-current={icon === "globe" ? undefined : current(href)}
+      >
+        {icon === "globe" && <Icon name="globe" />}
+        {label}
+        {note && (
+          <>
+            <small aria-hidden="true">{note}</small>
+            <span class="visually-hidden"> (in Chinese)</span>
+          </>
+        )}
+        {icon === "external" && <Icon name="external" />}
+      </a>
+    ))}
+    {themed && <ThemeToggle locale={brand.lang === "en" ? "en" : "zh"} />}
+  </nav>
 </header>
 
 <style>
-  .site-header { position: relative; z-index: 2; padding-top: var(--safe-top); }
-  .page-shell { display: flex; align-items: center; min-height: var(--header); }
-  .brand { display: grid; width: var(--tap); height: var(--tap); margin-inline-end: auto; align-items: center; }
-  .brand :global(img) { border-radius: 50%; }
-  nav { display: flex; }
-  nav a { display: flex; align-items: center; min-height: var(--tap); padding-inline: 0.85rem; font-size: var(--text-ui); font-weight: 500; text-underline-offset: 0.45em; text-decoration-thickness: 2px; }
-  nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); }
-  @media (hover: hover) and (pointer: fine) {
-    nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .site-header {
+    position: absolute;
+    z-index: 10;
+    inset-inline: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--grout);
+    width: 100%;
+    max-width: var(--wall);
+    margin-inline: auto;
+    padding: calc(2 * var(--grout) + var(--safe-top)) calc(var(--edge) + var(--grout)) 0;
+    font-size: var(--text-ui);
+    font-weight: 600;
+    pointer-events: none;
+    transition: translate var(--calm) var(--ease);
   }
-  .overlay { position: absolute; inset: 0 0 auto; }
-  .overlay::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -3rem; background: linear-gradient(var(--sky-scrim) 45%, transparent); pointer-events: none; }
-  .overlay { --sky-scrim: color-mix(in oklab, oklch(15% 0.03 270 / 0.78) var(--dark), oklch(100% 0 0 / 0.42)); }
+  .glass {
+    display: flex;
+    align-items: center;
+    height: var(--bar);
+    border-radius: calc(var(--radius) - var(--grout));
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(1rem) saturate(1.6);
+    backdrop-filter: blur(1rem) saturate(1.6);
+    pointer-events: auto;
+  }
+  .brand {
+    flex: none;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand:has(span),
+  .brand:has(img + img) {
+    padding-inline-end: 0.9rem;
+  }
+  .brand span {
+    font-weight: 700;
+  }
+  .round {
+    border-radius: 50%;
+    corner-shape: round;
+  }
+  nav {
+    min-width: 0;
+    padding: 0.25rem;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    height: 100%;
+    padding-inline: 0.8rem;
+    border-radius: calc(var(--radius) - var(--grout) - 0.25rem);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav a[aria-current] {
+    background: var(--line);
+  }
+  nav :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  small {
+    font: 0.72em var(--font-mono);
+    opacity: 0.8;
+  }
+  a:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      background: var(--line);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .site-header {
+      font-size: 0.875rem;
+    }
+    nav a {
+      padding-inline: 0.6rem;
+    }
+  }
+  @media (max-width: 26rem) {
+    .site-header :is(.minor, small) {
+      display: none;
+    }
+  }
+  @media (max-width: 23rem) {
+    nav a {
+      padding-inline: 0.45rem;
+    }
+    nav a :global(svg),
+    .brand img + img {
+      display: none;
+    }
+    .site-header .brand:has(img + img) {
+      padding-inline-end: 0.5rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    .site-header .brand:not(:has(img + img)) span {
+      display: none;
+    }
+    .site-header .brand:not(:has(img + img)) {
+      padding-inline: 0.5rem;
+    }
+  }
   @media (min-width: 48rem) {
-    nav a { padding-inline: 1.1rem; font-size: 1rem; }
+    .site-header {
+      position: fixed;
+    }
+    nav a {
+      padding-inline: 1.1rem;
+    }
+  }
+  @supports (container-type: scroll-state) {
+    .site-header {
+      position: fixed;
+    }
+    @container scroll-state(scrolled: block-end) {
+      .site-header:not(:has(:focus-visible)) {
+        translate: 0 -120%;
+      }
+    }
+  }
+  @media print {
+    .site-header {
+      display: none;
+    }
   }
 </style>

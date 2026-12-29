@@ -1,0 +1,51 @@
+---
+import type { ImageMetadata } from "astro";
+import Picture from "./Picture.astro";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  label: string;
+  widths: number[];
+  sizes: string;
+  ratio?: string;
+  class?: string;
+}
+
+const { image, alt, label, widths, sizes, ratio, class: name } = Astro.props;
+---
+
+<figure class:list={["tile", "shot", name]}>
+  <a href={image.src} aria-label={label}>
+    <Picture image={image} alt={alt} widths={widths} sizes={sizes} style={ratio && `aspect-ratio: ${ratio}`} />
+  </a>
+  <slot />
+</figure>
+
+<style>
+  .shot {
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    display: block;
+    overflow: clip;
+    cursor: zoom-in;
+  }
+  img {
+    width: 100%;
+    object-fit: cover;
+    transition: scale var(--calm) var(--ease);
+  }
+  a:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  .shot > :global(:is(figcaption, .caption)) {
+    padding: 1.1rem var(--pad) 1.35rem;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a:hover img {
+      scale: 1.02;
+    }
+  }
+</style>

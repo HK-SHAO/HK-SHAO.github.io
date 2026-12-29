@@ -1,0 +1,145 @@
+---
+import Cat from "./Cat.astro";
+
+interface Props {
+  cat?: boolean;
+  stacked?: boolean;
+}
+
+const { cat = false, stacked = false } = Astro.props;
+---
+
+<div class:list={["tile", "poolside", { stacked }]}>
+  <div class="wall-face">
+    <svg class="sunlight" viewBox="0 0 520 300" aria-hidden="true">
+      <path d="M112 0h176l-52 140H60zM304 0h176l-52 140H252zM54 156h176l-52 144H0zM246 156h176l-52 144H192z" />
+    </svg>
+    <div class="words">
+      <slot />
+    </div>
+  </div>
+  <div class="deck"></div>
+  <div class="water">
+    {cat && (
+      <div class="reflection">
+        <Cat reflected />
+      </div>
+    )}
+    <svg class="ripples" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <pattern id="ripple" width="960" height="112" patternUnits="userSpaceOnUse">
+          <path d="M53 6q19-1.1 39 0q-19 1.1-39 0zM174 6q27-1.1 54 0q-27 1.1-54 0zM293 9q26-1.1 53 0q-26 1.1-53 0zM433 9q18-1.1 36 0q-18 1.1-36 0zM572 7q33-1.1 65 0q-33 1.1-65 0zM755 9q29-1.1 57 0q-29 1.1-57 0zM893 6q24-1.1 48 0q-24 1.1-48 0zM115 22q33-1.7 66 0q-33 1.7-66 0zM318 22q34-1.7 68 0q-34 1.7-68 0zM466 23q42-1.7 84 0q-42 1.7-84 0zM589 21q41-1.7 82 0q-41 1.7-82 0zM789 24q31-1.7 62 0q-31 1.7-62 0zM51 24q34-1.7 68 0q-34 1.7-68 0zM73 41q69-2.4 139 0q-69 2.4-139 0zM251 45q60-2.4 120 0q-60 2.4-120 0zM425 46q67-2.4 133 0q-67 2.4-133 0zM627 45q41-2.4 81 0q-41 2.4-81 0zM825 40q42-2.4 84 0q-42 2.4-84 0zM167 69q92-3.3 183 0q-92 3.3-183 0zM419 68q66-3.3 132 0q-66 3.3-132 0zM636 69q81-3.3 162 0q-81 3.3-162 0zM122 68q102-3.3 204 0q-102 3.3-204 0zM29 99q108-4.2 216 0q-108 4.2-216 0zM234 95q117-4.2 233 0q-117 4.2-233 0zM449 96q106-4.2 212 0q-106 4.2-212 0zM698 93q71-4.2 142 0q-71 4.2-142 0z" />
+        </pattern>
+      </defs>
+      <rect x="-960" height="100%" fill="url(#ripple)" />
+    </svg>
+  </div>
+  {cat && (
+    <div class="figure">
+      <Cat />
+    </div>
+  )}
+</div>
+
+<script>
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) target.classList.toggle("away", !isIntersecting);
+  });
+  for (const pool of document.querySelectorAll(".poolside")) seen.observe(pool);
+</script>
+
+<style>
+  .poolside {
+    --water: 3.75rem;
+    --ledge: 0.7rem;
+    --top: 1.6rem;
+    --cat: min(9.25rem, 36vw);
+    --inset: 0.75rem;
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    background: var(--wall-face);
+  }
+  .wall-face {
+    position: relative;
+    display: grid;
+  }
+  .sunlight {
+    position: absolute;
+    right: -6%;
+    bottom: 9%;
+    height: 46%;
+    fill: var(--sunlight);
+  }
+  .words {
+    position: relative;
+    display: grid;
+    min-width: 0;
+  }
+  @media (max-width: 47.99rem) {
+    .stacked {
+      --cat: 12rem;
+    }
+    .stacked .words {
+      padding-bottom: 12rem;
+    }
+  }
+  .deck {
+    height: calc(var(--top) + var(--ledge));
+    background: linear-gradient(var(--deck) var(--top), var(--deck-edge) 0);
+  }
+  .water {
+    position: relative;
+    overflow: hidden;
+    height: var(--water);
+    background: linear-gradient(var(--water-1), var(--water-2) 1.5rem);
+  }
+  .ripples {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    fill: var(--water-4);
+    background: linear-gradient(transparent, var(--water-2) 110%);
+  }
+  .ripples rect {
+    width: calc(100% + 1920px);
+  }
+  .figure,
+  .reflection {
+    position: absolute;
+    right: var(--inset);
+    width: var(--cat);
+  }
+  .figure {
+    bottom: calc(var(--water) + var(--ledge) + var(--top) * 0.22);
+  }
+  .reflection {
+    top: calc(var(--ledge) * 0.8);
+  }
+  @media (min-width: 48rem) {
+    .poolside {
+      --water: clamp(4.5rem, 7vw, 7rem);
+      --ledge: 1rem;
+      --top: clamp(2rem, 3vw, 3rem);
+      --cat: clamp(13rem, 21vw, 21rem);
+      --inset: 9%;
+    }
+    .sunlight {
+      right: 5%;
+      bottom: 8%;
+      height: calc(92% - var(--bar-clear));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ripples rect {
+      animation: drift 16s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+    }
+    .away :global(*) {
+      animation-play-state: paused !important;
+    }
+    @keyframes drift {
+      to {
+        transform: translateX(9rem);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+import WorkTile from "./WorkTile.astro";
+
+interface Props {
+  works: CollectionEntry<"entries">[];
+  heading?: "h2" | "h3";
+  priority?: boolean;
+}
+
+const { works, heading = "h3", priority = false } = Astro.props;
+---
+
+<div class="duo featured">
+  {works.map((work, index) => (
+    <WorkTile work={work} heading={heading} priority={priority && index === 0} size={index === 0 ? "lead" : "side"} />
+  ))}
+</div>
+
+<style>
+  .featured {
+    --duo: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  @media (min-width: 48rem) {
+    .featured > :global(.lead) {
+      grid-area: 1 / 1 / span 2;
+      aspect-ratio: auto;
+    }
+    .featured :global(.lead h2),
+    .featured :global(.lead h3) {
+      font-size: var(--text-section);
+    }
+  }
+</style>

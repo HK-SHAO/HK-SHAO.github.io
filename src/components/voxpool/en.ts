@@ -10,7 +10,6 @@ export const en = {
     "Build a voxel pool in your browser. Explore 12 maps, adjust the sunlight and photograph reflections on the water.",
   cover: "VOXPOOL, a red and yellow glass marble suspended in a blue swimming pool",
   skip: "Skip to content",
-  guide: "Guide",
   paper: "White paper",
   author: "HK-SHAO",
   hero: {
@@ -18,7 +17,6 @@ export const en = {
     intro: "Build a pool, block by block.",
     launch: "Play in browser",
     film: "My Pool",
-    watch: "Watch My Pool on Bilibili, 1 minute 34 seconds",
     requires: "Requires WebGPU",
     toy: "Try Bilibili Toy",
   },
@@ -56,12 +54,6 @@ export const en = {
       cornell: { name: "Cornell Box", note: "Light bouncing off the walls tints the white pillars." },
       backrooms: { name: "Backrooms", note: "Grab a flashlight and find the shaft to the lower level." },
     },
-  },
-  studio: {
-    title: "Build a diving platform",
-    body: "Build out over the pool in Oculus with 16 blocks. Climb the eight steps for a view straight through the moon gate.",
-    link: "See the steps (in Chinese)",
-    alt: "Two flights of white tile steps lead up to a red diving platform over the pool in Oculus",
   },
   objects: {
     title: "Sink or float?",
@@ -102,11 +94,11 @@ export const en = {
   poster: {
     title: "Plunge",
     enlarge: "View the Plunge poster at full size",
+    watch: "Watch the splash",
     alt: "VOXPOOL poster showing colorful metal balls rolling down white tile steps into the pool",
     body: "108 hollow metal balls roll down the steps, hit the water and bob back up. From the waterline, you can see the skylight and the pool floor in a single reflection.",
     render: "VOXPOOL rendered this image at 3,600 × 4,800 pixels with 64 samples per pixel.",
     save: "Save poster",
-    watch: "Watch the splash",
   },
   community: {
     title: "Come say hello",

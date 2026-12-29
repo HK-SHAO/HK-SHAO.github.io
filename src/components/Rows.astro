@@ -1,0 +1,31 @@
+<dl class="rows">
+  <slot />
+</dl>
+
+<style is:global>
+  .rows > div {
+    display: grid;
+    gap: 0.3rem 2rem;
+    padding-block: 1.25rem;
+  }
+  .rows > div + div {
+    border-top: 1px solid var(--line);
+  }
+  .rows > div:first-child {
+    padding-top: 0;
+  }
+  .rows > div:last-child {
+    padding-bottom: 0;
+  }
+  .rows dt {
+    font-weight: 700;
+  }
+  .rows dd {
+    color: var(--muted);
+  }
+  @media (min-width: 62rem) {
+    .rows > div {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+</style>

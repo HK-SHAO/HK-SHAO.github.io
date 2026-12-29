@@ -16,16 +16,48 @@ const { items } = Astro.props;
   {items.map(({ period, title, detail }) => (
     <li>
       <time>{period}</time>
-      <div><strong>{title}</strong>{detail && <p>{detail}</p>}</div>
+      <div>
+        <strong>{title}</strong>
+        {detail && <p>{detail}</p>}
+      </div>
     </li>
   ))}
 </ol>
 
 <style>
-  .timeline { padding: 0; margin-block: 0 2rem; list-style: none; }
-  li { display: grid; gap: 0.1rem; padding-block: 0.7rem; line-height: 1.6; }
-  time { color: var(--muted); font-size: var(--text-meta); font-variant-numeric: tabular-nums; }
-  strong { font-weight: 600; }
-  p { margin: 0.1rem 0 0; color: var(--muted); font-size: var(--text-ui); }
-  @media (min-width: 40rem) { li { grid-template-columns: 10.5rem 1fr; gap: 1.5rem; } time { line-height: calc(1.6 * var(--text-body)); } }
+  .timeline {
+    margin-block: 0 2rem;
+  }
+  li {
+    display: grid;
+    gap: 0.1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.6;
+  }
+  li + li {
+    margin-top: 0;
+  }
+  time {
+    color: var(--muted);
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  strong {
+    font-weight: 650;
+  }
+  p {
+    margin: 0.1rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-ui);
+  }
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: 10.5rem 1fr;
+      gap: 1.5rem;
+    }
+    time {
+      line-height: calc(1.6 * var(--text-body));
+    }
+  }
 </style>

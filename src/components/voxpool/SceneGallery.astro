@@ -1,10 +1,12 @@
 ---
-import { Image } from "astro:assets";
-import poolside from "../../assets/voxpool/objects.webp";
-import daylight from "../../assets/voxpool/daylight.webp";
-import stars from "../../assets/voxpool/stars.webp";
-import lit from "../../assets/voxpool/lit.webp";
+import Picture from "../Picture.astro";
 import dark from "../../assets/voxpool/dark.webp";
+import daylight from "../../assets/voxpool/daylight.webp";
+import lit from "../../assets/voxpool/lit.webp";
+import poolside from "../../assets/voxpool/objects.webp";
+import stars from "../../assets/voxpool/stars.webp";
+import SectionHead from "../SectionHead.astro";
+import Shot from "../Shot.astro";
 import { copy, type Locale } from "./i18n";
 
 interface Props {
@@ -16,73 +18,133 @@ const skies = [
   { image: daylight, time: "09:20", cover: "60%", alt: sky.daylight },
   { image: stars, time: "23:40", cover: "4%", alt: sky.stars },
 ];
-const wide = { widths: [480, 800, 1280, 1920, 2560], sizes: "(min-width: 92rem) 83rem, 90vw", quality: 90 };
+const wide = { widths: [640, 1080, 1600, 2560], sizes: "(min-width: 100rem) 1584px, 100vw" };
 ---
 
-<section class="vp-shell" id="objects" aria-labelledby="objects-title">
-  <header class="vp-heading">
-    <h2 class="vp-title" id="objects-title">{objects.title}</h2>
-    <p>{objects.body}</p>
-  </header>
-  <a href={poolside.src} aria-label={objects.enlarge}>
-    <Image src={poolside} alt={objects.alt} {...wide} />
-  </a>
+<section id="objects" aria-labelledby="objects-title">
+  <SectionHead id="objects-title">
+    {objects.title}
+    <p slot="aside">{objects.body}</p>
+  </SectionHead>
+  <Shot image={poolside} alt={objects.alt} label={objects.enlarge} ratio="2 / 1" {...wide} />
 </section>
 
-<section class="vp-shell" id="sky" aria-labelledby="sky-title">
-  <header class="vp-heading">
-    <h2 class="vp-title" id="sky-title">{sky.title}</h2>
-    <p>{sky.body}</p>
-  </header>
-  <div class="pair">
+<section id="sky" aria-labelledby="sky-title">
+  <SectionHead id="sky-title">
+    {sky.title}
+    <p slot="aside">{sky.body}</p>
+  </SectionHead>
+  <div class="wall">
     {skies.map(({ image, time, cover, alt }) => (
-      <figure>
-        <a href={image.src} aria-label={sky.enlarge(time)}>
-          <Image src={image} alt={alt} widths={[480, 800, 1280, 1920]} sizes="(min-width: 92rem) 41rem, (min-width: 42rem) 44vw, 90vw" quality={92} />
-        </a>
-        <figcaption><time>{time}</time>{sky.clouds(cover)}</figcaption>
-      </figure>
+      <Shot
+        class="half"
+        image={image}
+        alt={alt}
+        label={sky.enlarge(time)}
+        widths={[480, 800, 1280, 1920]}
+        sizes="(min-width: 48rem) 50vw, 100vw"
+      >
+        <figcaption>
+          <time class="display">{time}</time>
+          {sky.clouds(cover)}
+        </figcaption>
+      </Shot>
     ))}
   </div>
 </section>
 
 <section id="backrooms" aria-labelledby="backrooms-title">
-  <div class="vp-shell">
-    <header class="vp-heading">
-      <h2 class="vp-title" id="backrooms-title">{backrooms.title}</h2>
-      <p>{backrooms.body}</p>
-    </header>
-    <label>
-      <Image src={dark} alt="" {...wide} />
-      <Image src={lit} alt={backrooms.alt} {...wide} />
-      <span>{backrooms.flashlight}<input type="checkbox" role="switch" aria-label={backrooms.flashlight} checked /></span>
-    </label>
-  </div>
+  <SectionHead id="backrooms-title">
+    {backrooms.title}
+    <p slot="aside">{backrooms.body}</p>
+  </SectionHead>
+  <label class="tile torch">
+    <Picture image={dark} alt="" {...wide} />
+    <Picture image={lit} alt={backrooms.alt} {...wide} />
+    <span class="float">
+      {backrooms.flashlight}
+      <input type="checkbox" role="switch" aria-label={backrooms.flashlight} checked />
+    </span>
+  </label>
 </section>
 
 <style>
-  section { padding-block-start: var(--vp-space); }
-  a { display: block; cursor: zoom-in; }
-  img { width: 100%; }
-  .pair { display: grid; gap: 1.5rem; }
-  figcaption { display: flex; gap: 1.25rem; align-items: center; margin-top: .75rem; font-size: .94rem; color: var(--vp-muted); }
-  time { font: 600 1.1rem var(--vp-mono); color: var(--vp-ink); }
-  #backrooms { background: #101316; color: var(--vp-paper); --vp-muted: #c7cdd3; margin-block-start: var(--vp-space); padding-block-end: var(--vp-space); }
-  label { display: grid; position: relative; cursor: pointer; }
-  label img { grid-area: 1 / 1; }
-  label img + img { transition: opacity var(--quick) var(--ease); }
-  label:has(input:not(:checked)) img + img { opacity: 0; }
-  span { position: absolute; inset: auto clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem) auto; display: flex; align-items: center; gap: .75rem; padding: .65rem 1rem; background: #101316e6; color: white; font-size: .94rem; border-radius: 2rem; }
-  input { appearance: none; cursor: pointer; margin: 0; width: 2.75rem; padding: .2rem; border-radius: 2rem; background: #67727a; transition: background var(--quick) var(--ease); }
-  input::before { content: ""; display: block; background: white; width: 1.15rem; aspect-ratio: 1; border-radius: 50%; transition: transform var(--quick) var(--ease); }
-  input:checked { background: #ffda66; }
-  input:checked::before { transform: translateX(1.2rem); background: #101316; }
-  input:focus-visible { outline-color: white; }
-  @media (min-width: 42rem) {
-    .pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  section {
+    scroll-margin-top: -2rem;
   }
-  @media (max-width: 41.999rem) {
-    span { position: static; background: none; justify-content: space-between; padding: 1rem 0 0; }
-    #backrooms { padding-block-end: calc(var(--vp-space) - 1rem); }
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    color: var(--muted);
+  }
+  time {
+    color: var(--ink);
+    font-size: var(--text-title);
+    line-height: 1.2;
+  }
+  .torch {
+    display: grid;
+    background: #101316;
+  }
+  .torch :is(img, span) {
+    grid-area: 1 / 1;
+  }
+  .torch img {
+    width: 100%;
+    min-height: 24rem;
+    object-fit: cover;
+  }
+  .torch :global(picture + picture) img {
+    transition: opacity var(--calm) var(--ease);
+  }
+  .torch:has(input:not(:checked)) :global(picture + picture) img {
+    opacity: 0;
+  }
+  .torch span {
+    --glass-rim: rgb(255 255 255 / 20%);
+    position: relative;
+    display: flex;
+    place-self: end;
+    align-items: center;
+    gap: 0.9rem;
+    margin: var(--grout);
+    padding: 0.75rem 1.1rem;
+    border-radius: calc(var(--radius) - var(--grout));
+    background: rgb(8 12 14 / 72%);
+    color: white;
+    font-weight: 650;
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
+  }
+  input {
+    appearance: none;
+    width: 3.25rem;
+    padding: 0.2rem;
+    border-radius: 1rem;
+    corner-shape: round;
+    background: #66727a;
+    cursor: pointer;
+    transition: background var(--quick) var(--ease);
+  }
+  input::before {
+    content: "";
+    display: block;
+    width: 1.4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    corner-shape: round;
+    background: white;
+    transition: translate var(--quick) var(--ease);
+  }
+  input:checked {
+    background: var(--sun);
+  }
+  input:checked::before {
+    background: #101316;
+    translate: 1.45rem;
+  }
+  input:focus-visible {
+    outline-color: white;
   }
 </style>

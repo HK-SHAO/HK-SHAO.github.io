@@ -10,16 +10,21 @@ const src = `https://player.bilibili.com/player.html?bvid=${bvid}&p=${page}&high
 ---
 
 <div class="bilibili-embed">
-  <iframe
-    src={src}
-    title={title}
-    allowfullscreen
-    loading="lazy"
-    referrerpolicy="no-referrer"
-  ></iframe>
+  <iframe src={src} title={title} allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
 </div>
 
 <style>
-  .bilibili-embed { margin-block: var(--bilibili-margin, 2rem); aspect-ratio: 16 / 9; background: var(--recess, #102820); }
-  iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .bilibili-embed {
+    overflow: clip;
+    margin-block: 2rem;
+    border-radius: var(--radius-inner);
+    aspect-ratio: 16 / 9;
+    background: var(--well);
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
 </style>

@@ -1,52 +1,190 @@
-<div class="prose"><slot /></div>
+<div class="prose">
+  <slot />
+</div>
 
 <style is:global>
-  .prose { font-size: var(--text-body); line-height: var(--leading-body); }
-  .prose :where(h2, h3) { scroll-margin-top: 1.5rem; }
-  .prose h2 { margin-block: 3.25rem 1rem; font-size: 1.375rem; line-height: 1.45; }
-  .prose h3 { margin-block: 2.25rem 0.75rem; font-size: 1.125rem; line-height: 1.5; }
-  .prose > :first-child { margin-top: 0; }
-  .prose :where(p, ul, ol, blockquote, pre) { margin-block: 0 1.5rem; }
-  .prose :where(ul, ol) { padding-inline-start: 1.4rem; }
-  .prose li + li { margin-top: 0.4rem; }
-  .prose li::marker { color: var(--muted); }
-  .prose li > :last-child { margin-bottom: 0; }
-  .prose a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-  .prose :where(a, code) { overflow-wrap: anywhere; }
-  .prose blockquote { margin-inline: 0; padding-inline-start: 1.25rem; border-inline-start: 2px solid var(--line); color: var(--muted); }
-  .prose blockquote > :last-child { margin-bottom: 0; }
-  .prose code { padding: 0.12em 0.32em; background: var(--recess); font-family: var(--font-mono); font-size: 0.875em; text-autospace: no-autospace; }
-  .prose pre { overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-block: 1.25rem; font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.7; }
-  .prose .astro-code, .prose .astro-code span { color: color-mix(in oklab, var(--shiki-dark) var(--dark), var(--shiki-light)); }
-  .prose .astro-code { background: var(--recess); }
-  .prose pre code { display: grid; min-width: 100%; width: max-content; padding: 0; background: none; font-size: inherit; }
-  .prose pre .line { padding-inline: var(--gutter); }
-  .prose pre .line.highlighted { background: color-mix(in oklch, var(--accent) 12%, transparent); }
-  .prose img { margin-block: 2rem; }
-  .prose img { background: oklch(100% 0 0 / var(--night)); }
-  .prose hr { margin-block: 3rem; border: 0; border-top: 1px solid var(--line); }
-  .prose table { display: block; width: 100%; margin-block: 2rem; overflow-x: auto; border-collapse: collapse; font-size: var(--text-ui); font-variant-numeric: lining-nums tabular-nums; }
-  .prose :where(th, td) { padding: 0.65rem 1.25rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: start; }
-  .prose th { font-weight: 600; white-space: nowrap; }
-  .prose summary { cursor: pointer; }
-  .prose kbd { padding: 0.1em 0.4em; background: var(--recess); font-family: var(--font-mono); font-size: 0.82em; }
-  .prose .katex-display { margin-block: 1.25rem; padding-block: 0.5rem; overflow: auto hidden; }
-  .prose .katex { font-size: 1.08em; text-autospace: no-autospace; }
-  .prose .math-tail { white-space: nowrap; }
-  .prose .math-tail .katex { white-space: normal; }
-  @media (max-width: 47.99rem) {
-    .prose .katex-display { margin-inline: calc(-1 * var(--gutter)); }
-    .prose .katex-display .katex { font-size: 0.94em; }
+  .prose {
+    width: 100%;
+    max-width: var(--reading);
+    margin-inline: auto;
+    font-size: var(--text-body);
+    line-height: 1.85;
   }
-  .prose .katex svg { max-width: none; }
-  .prose .footnotes { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-meta); line-height: 1.7; }
-  .prose .footnotes :is(h2, h3, hr) { display: none; }
-  .prose sup { line-height: 0; }
-  .prose sup a { padding: 0.5em 0.2em; text-decoration: none; color: var(--accent); }
-  @media (min-width: 48rem) {
-    .prose h2 { margin-block: 4rem 1.25rem; font-size: 1.625rem; }
-    .prose h3 { margin-block: 2.5rem 0.75rem; font-size: 1.25rem; }
-    .prose pre { margin-inline: 0; }
-    .prose pre .line { padding-inline: 1.5rem; }
+  .prose > :first-child,
+  .prose > section:first-child > h2 {
+    margin-top: 0;
+  }
+  .prose > :last-child {
+    margin-bottom: 0;
+  }
+  .prose h2 {
+    margin-block: 4rem 1.1rem;
+    font-size: var(--text-title);
+    line-height: 1.35;
+  }
+  .prose h3 {
+    margin-block: 2.5rem 0.75rem;
+    font-size: var(--text-item);
+    line-height: 1.45;
+  }
+  .prose :where(p, ul, ol, blockquote, pre) {
+    margin-block: 0 1.5rem;
+  }
+  .prose :where(ul, ol):not([class]) {
+    padding-inline-start: 1.4rem;
+  }
+  .prose li + li {
+    margin-top: 0.4rem;
+  }
+  .prose li::marker {
+    color: var(--accent);
+  }
+  .prose li > :last-child {
+    margin-bottom: 0;
+  }
+  .prose a {
+    text-decoration-color: var(--accent);
+  }
+  .prose :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+  .prose blockquote {
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-inline-start: 0.25rem solid var(--tint-deep);
+    color: var(--muted);
+  }
+  .prose blockquote > :last-child {
+    margin-bottom: 0;
+  }
+  .prose code {
+    padding: 0.12em 0.38em;
+    border-radius: 0.4em;
+    background: var(--well);
+    font-size: 0.875em;
+  }
+  .prose pre {
+    overflow-x: auto;
+    margin-block: 1.75rem;
+    padding-block: 1.25rem;
+    border-radius: var(--radius-inner);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .prose .astro-code,
+  .prose .astro-code span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+  }
+  .prose .astro-code {
+    background: var(--well);
+  }
+  .prose pre code {
+    display: grid;
+    width: max-content;
+    min-width: 100%;
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+  .prose pre .line {
+    padding-inline: 1.25rem;
+  }
+  .prose pre .line.highlighted {
+    background: var(--surface);
+    box-shadow: inset 0.2rem 0 var(--water-2);
+  }
+  .prose pre:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  .prose img {
+    margin-block: 2rem;
+    border-radius: var(--radius-inner);
+    background: light-dark(transparent, white);
+  }
+  .prose figure {
+    margin-block: 2rem;
+  }
+  .prose figure img {
+    width: 100%;
+    margin-block: 0;
+  }
+  .prose figcaption {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: 1.6;
+  }
+  .prose hr {
+    margin-block: 3rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .prose table {
+    display: block;
+    width: 100%;
+    margin-block: 2rem;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-ui);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .prose :where(th, td) {
+    padding: 0.65rem 1.25rem 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+  }
+  .prose th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .prose .katex-display {
+    margin-block: 1.25rem;
+    padding-block: 0.5rem;
+    overflow: auto hidden;
+  }
+  .prose .katex {
+    font-size: 1.08em;
+    text-autospace: no-autospace;
+  }
+  .prose .math-tail {
+    white-space: nowrap;
+  }
+  .prose .math-tail .katex {
+    white-space: normal;
+  }
+  .prose .katex svg {
+    max-width: none;
+  }
+  .prose .footnotes {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: 1.7;
+  }
+  .prose .footnotes :is(h2, h3, hr) {
+    display: none;
+  }
+  .prose sup {
+    line-height: 0;
+  }
+  .prose sup a {
+    padding: 0.5em 0.2em;
+    text-decoration: none;
+    color: var(--accent);
+  }
+  @media (max-width: 47.99rem) {
+    .prose .katex-display {
+      margin-inline: calc(-1 * var(--pad));
+      padding-inline: var(--pad);
+    }
+    .prose .katex-display .katex {
+      font-size: 0.94em;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .prose a:not(.button):hover {
+      color: var(--accent);
+    }
   }
 </style>

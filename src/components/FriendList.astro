@@ -8,10 +8,10 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul>
+<ul class="wall">
   {items.map(({ name, href, avatar }) => (
-    <li>
-      <a class="pressable" href={href} rel="noreferrer">
+    <li class="third">
+      <a class="tile pressable" href={href} rel="noreferrer">
         <img src={avatar.src} alt="" width="64" height="64" loading="lazy" decoding="async" />
         {name}
       </a>
@@ -20,13 +20,50 @@ const { items } = Astro.props;
 </ul>
 
 <style>
-  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; padding: 0; margin: 0; list-style: none; }
-  a { display: flex; align-items: center; gap: 0.9rem; min-height: 4rem; font-weight: 600; overflow-wrap: anywhere; }
-  img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; background: var(--recess); }
-  @media (hover: hover) and (pointer: fine) { a:hover { color: var(--accent); } }
+  ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  a {
+    display: grid;
+    justify-items: start;
+    align-content: space-between;
+    gap: 1.5rem;
+    height: 100%;
+    min-height: 10rem;
+    padding: var(--pad);
+    font: 700 var(--text-item) / 1.25 var(--font);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  img {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    corner-shape: round;
+    object-fit: cover;
+    background: var(--well);
+  }
+  a:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      background: var(--tint);
+    }
+  }
   @media (min-width: 48rem) {
-    ul { grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; }
-    a { gap: 1.25rem; font-size: 1.125rem; }
-    img { width: 4rem; height: 4rem; }
+    ul {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    a {
+      grid-auto-flow: column;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      min-height: 8rem;
+    }
+    img {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
   }
 </style>

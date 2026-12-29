@@ -1,6 +1,11 @@
-<div class="invert"><slot /></div>
+<div class="invert">
+  <slot />
+</div>
 
 <style>
-  .invert :global(img) { filter: invert(calc(var(--night) * 0.92)) hue-rotate(calc(var(--night) * 180deg)); }
-  :global(:root[data-theme-resolved="dark"]) .invert :global(img) { mix-blend-mode: lighten; }
+  :global([data-theme-resolved="dark"]) .invert :global(img) {
+    background: none;
+    filter: invert(0.92) hue-rotate(180deg);
+    mix-blend-mode: lighten;
+  }
 </style>

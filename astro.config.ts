@@ -4,13 +4,14 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import { fontCoverage } from "./src/utils/font-coverage";
 import { freshImages } from "./src/utils/fresh-images";
 import { mathTail } from "./src/utils/math-tail";
-import { theme } from "./src/utils/theme";
 import { metaLineHighlight } from "./src/utils/meta-line-highlight";
 import { lastmodFor, unlistedPaths } from "./src/utils/entries-meta";
 import { workRedirects } from "./src/utils/work-routes";
 
+const BROWSERS = ["chrome109", "edge109", "firefox115", "safari16"];
 const unlisted = new Set(unlistedPaths());
 
 export default defineConfig({
@@ -19,7 +20,7 @@ export default defineConfig({
   redirects: workRedirects,
   integrations: [
     mdx(),
-    theme(),
+    fontCoverage(),
     freshImages(),
     sitemap({
       filter: (page) => {
@@ -47,5 +48,12 @@ export default defineConfig({
   },
   build: {
     format: "directory",
+    inlineStylesheets: "always",
+  },
+  image: {
+    service: { entrypoint: "astro/assets/services/sharp", config: { avif: { effort: 3 } } },
+  },
+  vite: {
+    build: { cssTarget: BROWSERS, target: BROWSERS },
   },
 });

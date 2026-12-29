@@ -1,4 +1,4 @@
-import { voxpoolDescription, voxpoolName } from "../../utils/voxpool-brand";
+import { voxpoolDescription, voxpoolName } from "./project";
 
 export const zh = {
   lang: "zh-CN",
@@ -9,7 +9,6 @@ export const zh = {
   description: voxpoolDescription,
   cover: "体素池核 VOXPOOL，蓝色泳池里悬着一颗红黄相间的玻璃弹珠",
   skip: "跳到正文",
-  guide: "上手指南",
   paper: "白皮书",
   author: "烧风",
   hero: {
@@ -17,7 +16,6 @@ export const zh = {
     intro: "在浏览器里，用方块搭一座泳池。",
     launch: "打开网页版",
     film: "我的泳池",
-    watch: "在 B 站观看《我的泳池》，1 分 34 秒",
     requires: "需要 WebGPU",
     toy: "B 站 Toy 版（备选）",
   },
@@ -46,12 +44,6 @@ export const zh = {
       cornell: { name: "康奈尔盒", note: "两侧墙面的反光给白色方柱染上了颜色。" },
       backrooms: { name: "后室", note: "带上手电筒，找找通往下层的竖井。" },
     },
-  },
-  studio: {
-    title: "搭一座跳台",
-    body: "用 16 个方块把跳台搭到水面上方。走上八级台阶，正对着天光水院的月洞门。",
-    link: "查看搭建步骤",
-    alt: "天光水院里，两列白瓷楼梯通往伸出池岸的红色跳台",
   },
   objects: {
     title: "浮与沉",
@@ -83,11 +75,11 @@ export const zh = {
   poster: {
     title: "入水",
     enlarge: "查看《入水》海报大图",
+    watch: "看金属球入水",
     alt: "体素池核海报，彩色金属球从白瓷楼梯滚进水里",
     body: "108 颗空心金属球从楼梯上滚下来，落水后又浮出水面。把镜头降到贴近水面的位置，就能在同一颗球上看见天窗和池底。",
     render: "VOXPOOL 以 3600 × 4800 的分辨率渲染这张照片，每个像素采样 64 次。",
     save: "保存海报",
-    watch: "看金属球入水",
   },
   community: {
     title: "来玩，来聊",

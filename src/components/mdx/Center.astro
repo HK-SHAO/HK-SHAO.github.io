@@ -11,8 +11,20 @@ const { width } = Astro.props;
 </figure>
 
 <style>
-  .center { margin-block: 0 1.5rem; text-align: center; }
-  .center :global(img) { margin-inline: auto; margin-block: 0 0.4rem; width: var(--figure-w, auto); height: auto; }
-  .center :global(p) { margin-block: 0.35rem; }
-  .center > :global(:last-child) { margin-bottom: 0; }
+  .center {
+    margin-block: 0 1.5rem;
+    text-align: center;
+  }
+  .center :global(img) {
+    margin-inline: auto;
+    margin-block: 0 0.4rem;
+    width: var(--figure-w, auto);
+    height: auto;
+  }
+  .center :global(p) {
+    margin-block: 0.35rem;
+  }
+  .center > :global(:last-child) {
+    margin-bottom: 0;
+  }
 </style>

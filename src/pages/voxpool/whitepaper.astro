@@ -1,12 +1,18 @@
 ---
-import { Image } from "astro:assets";
-import VoxpoolLayout from "../../layouts/VoxpoolLayout.astro";
-import DependencyGraph from "../../components/voxpool/DependencyGraph.astro";
-import metal from "../../assets/voxpool/metal.webp";
+import Picture from "../../components/Picture.astro";
 import backrooms from "../../assets/voxpool/maps/backrooms.webp";
 import light from "../../assets/voxpool/maps/cornell.webp";
-import { voxpoolName } from "../../utils/voxpool-brand";
-import { voxpoolLinks as links } from "../../utils/voxpool-links";
+import metal from "../../assets/voxpool/metal.webp";
+import share from "../../assets/voxpool/share.jpg";
+import { voxpoolBrand, voxpoolLinks as links } from "../../brands/voxpool";
+import Caret from "../../components/Caret.astro";
+import Cover from "../../components/Cover.astro";
+import Masthead from "../../components/Masthead.astro";
+import Prose from "../../components/Prose.astro";
+import Reading from "../../components/Reading.astro";
+import Rows from "../../components/Rows.astro";
+import DependencyGraph from "../../components/voxpool/DependencyGraph.astro";
+import Page from "../../layouts/Page.astro";
 
 const sections = [
   ["architecture", "从输入到画面"],
@@ -30,174 +36,334 @@ const references = [
   { name: "React 与 React DOM", href: "https://react.dev/", use: "界面和控件状态。" },
   { name: "Astronomy Engine", href: "https://github.com/cosinekitty/astronomy", use: "太阳、月亮和星空的方向计算。" },
   { name: "FastAtmosphere", href: "https://www.shadertoy.com/view/lcfSRl", use: "大气散射与云着色，Felix Westin。" },
-  { name: "GT7 Tone Mapping", href: "https://blog.selfshadow.com/publications/s2025-shading-course/", use: "以 ICtCp 为基础的色调映射，Polyphony Digital。" },
-  { name: "LightLab LL20433-R01-S1", href: "https://github.com/mrdoob/three.js/blob/dev/examples/ies/1a936937a49c63374e6d4fbed9252b29.ies", use: "手电筒的 IES 配光数据。" },
-  { name: "Elite 22-FPL1", href: "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/13456137.pdf#page=2", use: "广角面板灯的光强分布。" },
-  { name: "Clair Nebula", href: "https://cdn.sanity.io/files/zo3u8ikx/production/3c6f0476ce13464963ca6bd1739f988639ef1f2d.ies", use: "嵌入式顶灯的 IES 配光数据。" },
-  { name: "Halton 序列", href: "https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler", use: "以固定的低差异序列积分表面传输。" },
+  {
+    name: "GT7 Tone Mapping",
+    href: "https://blog.selfshadow.com/publications/s2025-shading-course/",
+    use: "以 ICtCp 为基础的色调映射，Polyphony Digital。",
+  },
+  {
+    name: "LightLab LL20433-R01-S1",
+    href: "https://github.com/mrdoob/three.js/blob/dev/examples/ies/1a936937a49c63374e6d4fbed9252b29.ies",
+    use: "手电筒的 IES 配光数据。",
+  },
+  {
+    name: "Elite 22-FPL1",
+    href: "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/13456137.pdf#page=2",
+    use: "广角面板灯的光强分布。",
+  },
+  {
+    name: "Clair Nebula",
+    href: "https://cdn.sanity.io/files/zo3u8ikx/production/3c6f0476ce13464963ca6bd1739f988639ef1f2d.ies",
+    use: "嵌入式顶灯的 IES 配光数据。",
+  },
+  {
+    name: "Halton 序列",
+    href: "https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler",
+    use: "以固定的低差异序列积分表面传输。",
+  },
   { name: "时域抗锯齿综述", href: "https://doi.org/10.1111/cgf.14018", use: "历史重投影、累积与拒绝失效样本。" },
-  { name: "FLIP 与 HDR-FLIP", href: "https://research.nvidia.com/publication/2021-05_HDR-FLIP", use: "评估 SDR 与 HDR 参考画面的感知差异。" },
-  { name: "ColorVideoVDP", href: "https://www.cl.cam.ac.uk/research/rainbow/projects/colorvideovdp/", use: "评估连续画面的感知差异。" },
-  { name: "WAI-ARIA 键盘实践", href: "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/", use: "原生焦点、键盘操作与复合控件。" },
+  {
+    name: "FLIP 与 HDR-FLIP",
+    href: "https://research.nvidia.com/publication/2021-05_HDR-FLIP",
+    use: "评估 SDR 与 HDR 参考画面的感知差异。",
+  },
+  {
+    name: "ColorVideoVDP",
+    href: "https://www.cl.cam.ac.uk/research/rainbow/projects/colorvideovdp/",
+    use: "评估连续画面的感知差异。",
+  },
+  {
+    name: "WAI-ARIA 键盘实践",
+    href: "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+    use: "原生焦点、键盘操作与复合控件。",
+  },
 ];
 
 const inspirations = [
   { name: "丰岛美术馆", href: "https://benesse-artsite.jp/en/art/teshima-artmuseum.html", use: "天光水院" },
   { name: "Walden 7", href: "https://www.bofill.com/projects/walden-7/", use: "赤陶庭院" },
   { name: "Superstudio，《连续纪念碑》", href: "https://www.moma.org/collection/works/934", use: "天空水城" },
-  { name: "Jared Pike，Dream Pools", href: "https://www.jaredpike.art/projects/dream-pools/", use: "无人浴场的空间氛围" },
+  {
+    name: "Jared Pike，Dream Pools",
+    href: "https://www.jaredpike.art/projects/dream-pools/",
+    use: "无人浴场的空间氛围",
+  },
 ];
 
-const title = voxpoolName + " 技术白皮书";
+const brand = voxpoolBrand("zh", true);
+const title = `${brand.name} 技术白皮书`;
 const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样更新阴影、水纹和倒影，以及浏览器怎样保存每次编辑。";
 ---
 
-<VoxpoolLayout {title} {description} paper>
-  <div class="vp-shell">
-    <header>
-      <div>
-        <h1>泳池里的光</h1>
-        <p>池边多了一座红色跳台，池底就多了一道阴影。阳光照到台面上，为什么连背光的白瓷砖也会泛红？</p>
-      </div>
-      <Image src={metal} alt="红色金属球映出池壁和周围的彩球" loading="eager" widths={[640,960,1440,1920]} quality={90} sizes="(min-width: 60rem) 49vw, 92vw" />
-    </header>
-
-    <div class="grid">
-      <nav aria-label="目录">
-        {sections.map(([id, label], i) => (
-          <a href={"#" + id}><span>{String(i+1).padStart(2,"0")}</span>{label}</a>
-        ))}
-      </nav>
-      <article>
+<Page
+  brand={brand}
+  title={title}
+  description={description}
+  type="article"
+  image={{
+    src: share.src,
+    width: share.width,
+    height: share.height,
+    alt: "体素池核 VOXPOOL，蓝色泳池里悬着一颗红黄相间的玻璃弹珠",
+  }}
+  contacts={false}
+>
+  <Masthead title="泳池里的光">
+    <p class="lead">池边多了一座红色跳台，池底就多了一道阴影。阳光照到台面上，为什么连背光的白瓷砖也会泛红？</p>
+    <Cover slot="media" image={metal} alt="红色金属球映出池壁和周围的彩球" />
+  </Masthead>
+  <Reading headings={sections.map(([slug, text]) => ({ depth: 2, slug, text }))}>
+    <article aria-label={title}>
+      <Prose>
         <section id="architecture">
           <h2>从输入到画面</h2>
-          <p>在<a href={links.guide}>跳台示例</a>里，选中红色黏土，瞄准楼梯背面并按下放置键。控制器会沿视线发出一条射线，找到准星下的方块。新方块会贴在射线最先碰到的那一面。</p>
-          <p>放置成功后，渲染器会把改动的格子交给光照模块。伸出池岸的台面会挡住一部分原本照到水面的阳光。渲染器通过 WebGPU 重新计算受影响的光路，再用新的光照结果给画面着色。</p>
-          <p>React 负责素材库、世界列表和设置界面。渲染器独立推进物理模拟和画面。切换世界时，几何数据和光照结果准备好后才会一起替换，避免把上一座泳池的阴影画在新墙上。</p>
+          <p>
+            搭跳台时，选中红色黏土，瞄准楼梯背面并按下放置键。控制器会沿视线发出一条射线，找到准星下的方块。新方块会贴在射线最先碰到的那一面。
+          </p>
+          <p>
+            放置成功后，渲染器会把改动的格子交给光照模块。伸出池岸的台面会挡住一部分原本照到水面的阳光。渲染器通过
+            WebGPU 重新计算受影响的光路，再用新的光照结果给画面着色。
+          </p>
+          <p>
+            React
+            负责素材库、世界列表和设置界面。渲染器独立推进物理模拟和画面。切换世界时，几何数据和光照结果准备好后才会一起替换，避免把上一座泳池的阴影画在新墙上。
+          </p>
         </section>
         <section id="world">
           <h2>方块与楼梯</h2>
-          <p>世界的长边有 128 格，另外两边各有 16 格。天光水院沿纵深展开，圣诞草甸向两侧延伸，日隙、悬潮和湛渊则把长边竖了起来。每格用一个字节记录方块编号，所以整张地图的地形只占 32 KiB。GPU 每隔四格划分一次空间，记录每个 4 × 4 × 4 区域里哪些位置有方块或水。射线穿过空区时就可以一次跳过多格。</p>
-          <p>一格楼梯有四级，每级高 25 厘米。楼梯只挡住相邻墙面的一部分，因此渲染器会把采样点分配到露出的墙面上。如果水淹到了台阶，光线穿过每处空隙时也要区分那里是水还是空气。</p>
+          <p>
+            世界的长边有 128 格，另外两边各有 16
+            格。天光水院沿纵深展开，圣诞草甸向两侧延伸，日隙、悬潮和湛渊则把长边竖了起来。每格用一个字节记录方块编号，所以整张地图的地形只占
+            32 KiB。GPU 每隔四格划分一次空间，记录每个 4 × 4 × 4
+            区域里哪些位置有方块或水。射线穿过空区时就可以一次跳过多格。
+          </p>
+          <p>
+            一格楼梯有四级，每级高 25
+            厘米。楼梯只挡住相邻墙面的一部分，因此渲染器会把采样点分配到露出的墙面上。如果水淹到了台阶，光线穿过每处空隙时也要区分那里是水还是空气。
+          </p>
         </section>
         <section id="lighting">
           <h2>表面之间的光</h2>
-          <p>红色黏土反射的光中，红光占的比例更高。它照到台阶上，白瓷砖就会泛红。这种先经过其他表面反射才到达物体的光叫作间接光。渲染器把能相互照亮的表面连成一张图，每条连线都记录红、绿、蓝三种光能传过去多少。</p>
-          <p>建立这张图时，每个表面会沿 1,024 个方向采样。求解器先算天空和发光方块提供的光，再沿图中的连线逐轮累加反射光。残差小于 10<sup>−7</sup> 或达到 48 轮时，预计算就会结束。</p>
-          <p>改动方块后，渲染器会找出穿过这些格子的光路，重新追踪受影响的部分。只调整「自发光」强度时，表面之间的遮挡关系没有改变，就能沿用原来的连线。</p>
+          <p>
+            红色黏土反射的光中，红光占的比例更高。它照到台阶上，白瓷砖就会泛红。这种先经过其他表面反射才到达物体的光叫作间接光。渲染器把能相互照亮的表面连成一张图，每条连线都记录红、绿、蓝三种光能传过去多少。
+          </p>
+          <p>
+            建立这张图时，每个表面会沿 1,024
+            个方向采样。求解器先算天空和发光方块提供的光，再沿图中的连线逐轮累加反射光。残差小于 10<sup>−7</sup> 或达到
+            48 轮时，预计算就会结束。
+          </p>
+          <p>
+            改动方块后，渲染器会找出穿过这些格子的光路，重新追踪受影响的部分。只调整「自发光」强度时，表面之间的遮挡关系没有改变，就能沿用原来的连线。
+          </p>
         </section>
         <section id="photometry">
           <h2>手电筒与顶灯</h2>
-          <p>在<a href={links.home + "#backrooms"}>后室下层</a>打开手电筒，光斑中央最亮，边缘逐渐变暗。IES 文件记录了灯具在不同方向上的光强。渲染器根据实测数据拟合出配光曲线，按光线偏离光束中心的角度查出光强。</p>
-          <p>让手电筒垂直照向远处的墙面。距离加倍时，光斑变大，中心的直接照度降到原来的约四分之一。手电筒靠近墙面时，渲染器会限制亮度，避免出现刺眼的白斑。</p>
+          <p>
+            在<a href={links.home + "#backrooms"}>后室下层</a>打开手电筒，光斑中央最亮，边缘逐渐变暗。IES
+            文件记录了灯具在不同方向上的光强。渲染器根据实测数据拟合出配光曲线，按光线偏离光束中心的角度查出光强。
+          </p>
+          <p>
+            让手电筒垂直照向远处的墙面。距离加倍时，光斑变大，中心的直接照度降到原来的约四分之一。手电筒靠近墙面时，渲染器会限制亮度，避免出现刺眼的白斑。
+          </p>
           <figure>
-            <Image src={backrooms} alt="后室上层，嵌在天花板里的黄色顶灯沿走廊排开，墙面和地毯上明暗相间" widths={[480,800,1200,1600]} quality={90} sizes="(min-width: 58rem) 45rem, 90vw" />
+            <Picture
+              image={backrooms}
+              alt="后室上层，嵌在天花板里的黄色顶灯沿走廊排开，墙面和地毯上明暗相间"
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 48rem) 40.5rem, 100vw"
+            />
             <figcaption>后室上层。每盏顶灯由两块黄色荧光石并排嵌入天花板。</figcaption>
           </figure>
-          <p>荧光石朝下的发光面，四边都紧挨不透明方块时，光线更集中，半峰全宽约为 82°。只有三边被围住时，嵌入式和广角配光各占一半。其余情况采用约 113° 的广角配光。配光改变了光的去向，每个发光面的总光通量保持不变。</p>
+          <p>
+            荧光石朝下的发光面，四边都紧挨不透明方块时，光线更集中，半峰全宽约为
+            82°。只有三边被围住时，嵌入式和广角配光各占一半。其余情况采用约 113°
+            的广角配光。配光改变了光的去向，每个发光面的总光通量保持不变。
+          </p>
           <p>圣诞树上的灯泡有弧形表面。渲染器把发光三角形分组，按每组的面积和亮度计算出射光，照亮周围的墙面和物品。</p>
         </section>
         <section id="caustics">
           <h2>水面的反射与折射</h2>
           <figure>
-            <Image src={light} alt="康奈尔盒里，中央白柱后方的墙上有一片明亮水纹" widths={[480,800,1200,1600]} quality={90} sizes="(min-width: 58rem) 45rem, 90vw" />
+            <Picture
+              image={light}
+              alt="康奈尔盒里，中央白柱后方的墙上有一片明亮水纹"
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 48rem) 40.5rem, 100vw"
+            />
             <figcaption>康奈尔盒。白柱后面的亮纹来自水面反射的阳光。</figcaption>
           </figure>
-          <p>水波会让相邻几束阳光汇聚到一小块地方。池底和墙上那些来回游动的亮纹叫作焦散。池底接到的是穿过水面后折射的光，墙上的亮纹则来自反射。</p>
-          <p>水面的几何形状保持平坦。渲染器用随时间变化的法线表示每处波面的朝向，默认在每格水面上取 32 × 32 个样本。每个样本按入射角分配反射和透射的能量，再把光投向接收表面。</p>
-          <p>光源在天空中占有一定的角度，因此光线落到墙上会铺成一个光斑。较宽的光斑可以在分辨率较低的图层中计算，合并时保留它的宽度和能量。相机移动时，远处的水纹就能平滑地过渡。</p>
+          <p>
+            水波会让相邻几束阳光汇聚到一小块地方。池底和墙上那些来回游动的亮纹叫作焦散。池底接到的是穿过水面后折射的光，墙上的亮纹则来自反射。
+          </p>
+          <p>
+            水面的几何形状保持平坦。渲染器用随时间变化的法线表示每处波面的朝向，默认在每格水面上取 32 × 32
+            个样本。每个样本按入射角分配反射和透射的能量，再把光投向接收表面。
+          </p>
+          <p>
+            光源在天空中占有一定的角度，因此光线落到墙上会铺成一个光斑。较宽的光斑可以在分辨率较低的图层中计算，合并时保留它的宽度和能量。相机移动时，远处的水纹就能平滑地过渡。
+          </p>
         </section>
         <section id="rendering">
           <h2>一帧的计算顺序</h2>
           <ol>
-            <li><strong>确定可见表面。</strong>渲染器读取相机和物体的姿态，沿视线寻找最近的表面，记录深度和材质。</li>
-            <li><strong>计算照明。</strong>着色器把天空、表面间的反射光和水面焦散合到一起，再按材质计算镜面反射和透射。抛光金属球还能映出天空和镜头外的物体。</li>
-            <li><strong>复用前几帧的结果。</strong>渲染器把表面投回上一帧，检查位置和材质能否对上。新露出的边缘会丢弃失效样本，否则移动的球后面就会留下残影。</li>
-            <li><strong>输出画面。</strong>在场景的线性颜色空间中完成时域抗锯齿后，呈现阶段再调整曝光，把亮度映射到显示器的范围内。</li>
+            <li>
+              <strong>确定可见表面。</strong>渲染器读取相机和物体的姿态，沿视线寻找最近的表面，记录深度和材质。
+            </li>
+            <li>
+              <strong>计算照明。</strong>
+              着色器把天空、表面间的反射光和水面焦散合到一起，再按材质计算镜面反射和透射。抛光金属球还能映出天空和镜头外的物体。
+            </li>
+            <li>
+              <strong>复用前几帧的结果。</strong>
+              渲染器把表面投回上一帧，检查位置和材质能否对上。新露出的边缘会丢弃失效样本，否则移动的球后面就会留下残影。
+            </li>
+            <li>
+              <strong>输出画面。</strong>
+              在场景的线性颜色空间中完成时域抗锯齿后，呈现阶段再调整曝光，把亮度映射到显示器的范围内。
+            </li>
           </ol>
         </section>
         <section id="display">
           <h2>亮度与色彩</h2>
-          <p>照明计算使用线性 Rec.709。相机从暗廊转向天窗时，曝光和白平衡会分别适应。色调映射采用 GT7 的 ICtCp 方法，让 SDR 和 HDR 画面中的中间调保持接近。</p>
-          <p>浏览器会分别协商 HDR 和 Display P3，并实际提交画面验证配置。开启 VHS 滤镜后，渲染器先生成 4∶3 的信号，再模拟色度延迟和画面畸变。准星和截图都以最终画面为准。</p>
+          <p>
+            照明计算使用线性 Rec.709。相机从暗廊转向天窗时，曝光和白平衡会分别适应。色调映射采用 GT7 的 ICtCp 方法，让
+            SDR 和 HDR 画面中的中间调保持接近。
+          </p>
+          <p>
+            浏览器会分别协商 HDR 和 Display P3，并实际提交画面验证配置。开启 VHS 滤镜后，渲染器先生成 4∶3
+            的信号，再模拟色度延迟和画面畸变。准星和截图都以最终画面为准。
+          </p>
         </section>
         <section id="interaction">
           <h2>碰撞与声音</h2>
-          <p>金属球滚下台阶时，物理模拟每秒推进 120 步。屏幕刷新时刻常常落在两步之间，所以渲染器会在这两个姿态之间插值。画面、倒影和拾取判定都使用插值后的位置。</p>
-          <p>在糖梅舞池，树下的音乐盒循环播放《糖果仙子之舞》。AudioWorklet 负责合成琴音。开启空间音效后，绕着水池走，旋律会随音乐盒的相对位置在左右声道间移动。潜入水下，高频会衰减。</p>
-          <p>史莱姆的身体会顺着墙角和身边的物品变形。它怕光，渲染手电筒用的配光曲线也用来判断它有没有被照到，光越亮，退得越快。它更怕水，碰到就会溶解。</p>
+          <p>
+            金属球滚下台阶时，物理模拟每秒推进 120
+            步。屏幕刷新时刻常常落在两步之间，所以渲染器会在这两个姿态之间插值。画面、倒影和拾取判定都使用插值后的位置。
+          </p>
+          <p>
+            在糖梅舞池，树下的音乐盒循环播放《糖果仙子之舞》。AudioWorklet
+            负责合成琴音。开启空间音效后，绕着水池走，旋律会随音乐盒的相对位置在左右声道间移动。潜入水下，高频会衰减。
+          </p>
+          <p>
+            史莱姆的身体会顺着墙角和身边的物品变形。它怕光，渲染手电筒用的配光曲线也用来判断它有没有被照到，光越亮，退得越快。它更怕水，碰到就会溶解。
+          </p>
         </section>
         <section id="storage">
           <h2>保存与恢复</h2>
-          <p>按住放置键连续铺一排黏土，撤销时只算一次操作。编辑器在本次会话中保留最近 64 次方块操作。移动中的物体不参与撤销。</p>
-          <p>编辑后约 2.5 秒，应用会安排一次自动保存。IndexedDB 在同一笔事务中写入世界信息和场景数据。如果另一个标签页已经改过这座泳池，发生冲突的编辑会另存为副本。确认删除前，应用也会核对世界的版本。</p>
-          <p>世界只保存在当前浏览器里。网页版可以把它导出为 .vpool 文件，里面记录了地形、出生点、天空、光照和物体状态。导入时可以重新选择创造或生存模式。</p>
+          <p>
+            按住放置键连续铺一排黏土，撤销时只算一次操作。编辑器在本次会话中保留最近 64
+            次方块操作。移动中的物体不参与撤销。
+          </p>
+          <p>
+            编辑后约 2.5 秒，应用会安排一次自动保存。IndexedDB
+            在同一笔事务中写入世界信息和场景数据。如果另一个标签页已经改过这座泳池，发生冲突的编辑会另存为副本。确认删除前，应用也会核对世界的版本。
+          </p>
+          <p>
+            世界只保存在当前浏览器里。网页版可以把它导出为 .vpool
+            文件，里面记录了地形、出生点、天空、光照和物体状态。导入时可以重新选择创造或生存模式。
+          </p>
         </section>
         <section id="benchmark">
           <h2>性能测试</h2>
           <p>主页的「性能测试」使用泳池、日隙和后室三张地图。</p>
-          <dl>
-            <div><dt>性能得分</dt><dd>以 1280 × 720 渲染，按每张地图的渲染帧率计分。每秒 60 帧对应 2,000 分，总分取三项分数的几何平均。</dd></div>
-            <div><dt>1080p</dt><dd>以 1920 × 1080 渲染，按屏幕刷新节奏测量各张地图的帧率。</dd></div>
-            <div><dt>推荐设置</dt><dd>按窗口大小测试不同的渲染分辨率。以每秒 60 帧为目标时，每张地图的平均帧率和最慢一秒的帧率都要达到每秒 56 帧，95% 的帧间隔不超过 36 毫秒。</dd></div>
-          </dl>
+          <Rows>
+            <div>
+              <dt>性能得分</dt>
+              <dd>以 1280 × 720 渲染，按每张地图的渲染帧率计分。每秒 60 帧对应 2,000 分，总分取三项分数的几何平均。</dd>
+            </div>
+            <div>
+              <dt>1080p</dt>
+              <dd>以 1920 × 1080 渲染，按屏幕刷新节奏测量各张地图的帧率。</dd>
+            </div>
+            <div>
+              <dt>推荐设置</dt>
+              <dd>
+                按窗口大小测试不同的渲染分辨率。以每秒 60 帧为目标时，每张地图的平均帧率和最慢一秒的帧率都要达到每秒 56
+                帧，95% 的帧间隔不超过 36 毫秒。
+              </dd>
+            </div>
+          </Rows>
         </section>
         <section id="validation">
           <h2>画质与兼容性</h2>
-          <p>测量渲染改动时，先固定地图、镜头路径、时间、随机种子和采样数。预热后交替运行两组配置，分别检查首帧延迟和连续帧的间隔。第 95 和第 99 百分位能揭示平均帧率掩盖的偶发停顿。</p>
-          <p>静帧可以与超采样参考图对照，用 FLIP 或 HDR-FLIP 定位肉眼容易察觉的误差。水纹闪烁和移动拖影需要观看连续画面，也可以用 ColorVideoVDP 比较同一路径的视频。</p>
-          <p>发布检查使用生产构建中的 WGSL。Dawn 验证管线和资源绑定。针对 Direct3D，Naga 将着色器转换成 HLSL 后交给 DXC 编译。浏览器测试会实际加载世界并生成地图预览，以发现只有运行时才会出现的问题。</p>
+          <p>
+            测量渲染改动时，先固定地图、镜头路径、时间、随机种子和采样数。预热后交替运行两组配置，分别检查首帧延迟和连续帧的间隔。第
+            95 和第 99 百分位能揭示平均帧率掩盖的偶发停顿。
+          </p>
+          <p>
+            静帧可以与超采样参考图对照，用 FLIP 或 HDR-FLIP
+            定位肉眼容易察觉的误差。水纹闪烁和移动拖影需要观看连续画面，也可以用 ColorVideoVDP 比较同一路径的视频。
+          </p>
+          <p>
+            发布检查使用生产构建中的 WGSL。Dawn 验证管线和资源绑定。针对 Direct3D，Naga 将着色器转换成 HLSL 后交给 DXC
+            编译。浏览器测试会实际加载世界并生成地图预览，以发现只有运行时才会出现的问题。
+          </p>
         </section>
         <section id="dependencies">
           <h2>源码依赖图</h2>
           <DependencyGraph />
-          <p>想试着改动光照，可以从<a href={links.shadertoy}>泳池地图的 Shadertoy 移植版源码</a>入手。</p>
+          <p>
+            想试着改动光照，可以从<a href={links.shadertoy}>泳池地图的 Shadertoy 移植版源码</a>入手。
+          </p>
         </section>
         <section id="references">
           <h2>参考资料</h2>
-          { [ { title: "规范与算法", items: references }, { title: "空间设计", items: inspirations } ].map(group => (
+          {[
+            { title: "规范与算法", items: references },
+            { title: "空间设计", items: inspirations },
+          ].map((group) => (
             <details>
-              <summary>{group.title}</summary>
-              <ul>{group.items.map(({ name, href, use }) => (
-                <li><a href={href}>{name}</a><span>{use}</span></li>
-              ))}</ul>
+              <summary>
+                <Caret />
+                {group.title}
+              </summary>
+              <ul class="sources">
+                {group.items.map(({ name, href, use }) => (
+                  <li>
+                    <a href={href}>{name}</a>
+                    <span>{use}</span>
+                  </li>
+                ))}
+              </ul>
             </details>
           ))}
         </section>
-      </article>
-    </div>
-  </div>
-</VoxpoolLayout>
+      </Prose>
+    </article>
+  </Reading>
+</Page>
 
 <style>
-  .vp-shell { max-width: 74rem; }
-  header { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2rem, 5vw, 5rem); }
-  h1 { font-size: clamp(2.6rem, 5.3vw, 4.8rem); margin-block: .28em .42em; }
-  header p:last-child { max-width: 26em; color: var(--vp-muted); font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.85; }
-  .grid { border-top: 1px solid var(--vp-line); }
-  nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: .4rem; padding-block: 1rem; border-bottom: 1px solid var(--vp-line); }
-  nav a { display: flex; align-items: center; gap: .5em; min-height: 2.75rem; font-size: clamp(.78rem, 2vw, .925rem); text-decoration: none; }
-  nav span { color: var(--vp-accent); font: .84em var(--vp-mono); }
-  nav a:hover { text-decoration: underline; }
-  article { min-width: 0; max-width: 45rem; padding-block: 2rem var(--vp-space); font-size: clamp(1rem, 1.4vw, 1.1rem); line-height: 1.95; overflow-wrap: anywhere; counter-reset: part; }
-  section { scroll-margin-block-start: 2rem; counter-increment: part; }
-  section + section { margin-block-start: 3rem; border-top: 1px solid var(--vp-line); padding-block-start: 2.4rem; }
-  h2 { display: flex; align-items: baseline; gap: .6em; font-size: clamp(1.45rem, 3.3vw, 2.25rem); }
-  h2::before { content: counter(part, decimal-leading-zero); color: var(--vp-accent); font: .54em var(--vp-mono); }
-  section > p, ol, figure, details:first-of-type { margin-block-start: 1.25em; }
-  article a { color: var(--vp-accent); }
-  ol { padding-inline-start: 1.5em; }
-  ol li + li { margin-top: .7em; }
-  figcaption { font-size: .85rem; color: var(--vp-muted); margin-top: .5em; }
-  dl div, details li { display: grid; grid-template-columns: 5em 1fr; gap: 1rem; padding-block: .8em; border-top: 1px solid var(--vp-line); font-size: .94em; }
-  dt, summary { font-weight: 600; }
-  dd, ul { margin: 0; padding: 0; }
-  details { border-top: 1px solid var(--vp-line); }
-  summary { padding-block: .7rem; cursor: pointer; }
-  details li { grid-template-columns: 42% 1fr; color: var(--vp-muted); }
-  @media(min-width: 58rem) {
-    header { grid-template-columns: 46fr 54fr; }
-    .grid { display: grid; grid-template-columns: 13rem 1fr; gap: 6vw; }
-    nav { grid-template-columns: 1fr; position: sticky; top: 1rem; align-self: start; max-height: calc(100svh - 2rem); overflow: auto; padding-top: 1.5rem; border: 0; }
+  details {
+    border-top: 1px solid var(--line);
+  }
+  details:last-of-type {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 3.5rem;
+    font-weight: 650;
+  }
+  .sources {
+    padding-bottom: 0.75rem;
+    font-size: var(--text-ui);
+    line-height: 1.6;
+  }
+  .sources li {
+    display: grid;
+    gap: 0 1.5rem;
+    padding-block: 0.6rem;
+    color: var(--muted);
+  }
+  .sources a {
+    color: var(--ink);
+  }
+  @media (min-width: 48rem) {
+    .sources li {
+      grid-template-columns: 14rem 1fr;
+    }
   }
 </style>

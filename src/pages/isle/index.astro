@@ -1,23 +1,31 @@
 ---
-import { getImage, Image } from "astro:assets";
-import title from "../../assets/isle/title-zh.svg";
-import harbor from "../../assets/isle/harbor.webp";
-import harborTall from "../../assets/isle/harbor-tall.webp";
+import { getImage } from "astro:assets";
+import Picture from "../../components/Picture.astro";
 import counter from "../../assets/isle/counter.webp";
-import plaza from "../../assets/isle/square-dusk.webp";
+import harborTall from "../../assets/isle/harbor-tall.webp";
+import harbor from "../../assets/isle/harbor.webp";
+import map from "../../assets/isle/map.webp";
+import mistake from "../../assets/isle/mistake.webp";
 import night from "../../assets/isle/night.webp";
 import dialogue from "../../assets/isle/panel-dialogue.webp";
 import recall from "../../assets/isle/panel-recall.webp";
 import parcel from "../../assets/isle/parcel.webp";
-import mistake from "../../assets/isle/mistake.webp";
-import map from "../../assets/isle/map.webp";
+import plaza from "../../assets/isle/square-dusk.webp";
+import title from "../../assets/isle/title-zh.svg";
+import { isleBrand, isleDescription, isleFilm, isleName, islePlayUrl } from "../../brands/isle";
+import Actions from "../../components/Actions.astro";
+import Button from "../../components/Button.astro";
+import Hero from "../../components/Hero.astro";
+import Icon from "../../components/Icon.astro";
+import Rows from "../../components/Rows.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import Shot from "../../components/Shot.astro";
 import Film from "../../components/isle/Film.astro";
-import GameShot from "../../components/isle/GameShot.astro";
-import IsleLayout from "../../layouts/IsleLayout.astro";
+import Page from "../../layouts/Page.astro";
 import { site } from "../../site.config";
-import { isleFilm, islePlayUrl } from "../../utils/isle-brand";
+import { isle } from "../../utils/work-routes";
 
-const portrait = await getImage({ src: harborTall, widths: [640, 960, 1440], format: "webp", quality: 88 });
+const social = await getImage({ src: harbor, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 90 });
 const moments = [
   {
     time: "09:20",
@@ -41,200 +49,401 @@ const moments = [
     text: "今晚先住旅舍。明天去移民局办工作许可，找份工作，攒钱租间公寓。成为公民后，还能竞选市长和总统。",
   },
 ];
-const half = "(min-width: 82rem) 420px, (min-width: 48rem) 33vw, 80vw";
+const third = { widths: [480, 800, 1200], sizes: "(min-width: 100rem) 530px, (min-width: 48rem) 33vw, 100vw" };
+const half = { widths: [480, 800, 1200], sizes: "(min-width: 48rem) 40vw, 90vw" };
+const original = (alt: string) => `查看原图，${alt}`;
 ---
 
-<IsleLayout>
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="title">
-      <picture>
-        <source media="(max-width: 47.99rem)" srcset={portrait.srcSet.attribute} sizes="100vw" width={harborTall.width} height={harborTall.height} />
-        <Image src={harbor} alt="日出时的汐港，Mei 在码头上问刚下船的你：What’s your name?" priority widths={[1280,1920,2560,3200]} sizes="100vw" format="webp" quality={84} />
-      </picture>
-      <div class="invitation">
-        <h1 id="title"><span style={`--mark: url("${title.src}")`}>美丽岛</span></h1>
-        <p>用英语过日子的小镇游戏</p>
-      </div>
-      <div class="actions">
-        <a class="play pressable" href={islePlayUrl}>登岛</a>
-        <a class="play watch pressable" href="#film" aria-label={`看视频，${isleFilm.spoken}`}>
-          <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M10 7 26 16 10 25Z" fill="currentColor" /></svg>看视频
+<Page
+  brand={isleBrand()}
+  title={`${isleName} · 用英语过日子的小镇游戏`}
+  description={isleDescription}
+  image={{ src: social.src, width: 1200, height: 630, alt: "清晨的汐港，Mei 在码头上问刚下船的你叫什么名字" }}
+>
+  <Hero
+    image={harbor}
+    portrait={harborTall}
+    alt="日出时的汐港，Mei 在码头上问刚下船的你：What’s your name?"
+    position="50% 15%"
+    morph={isle.id}
+  >
+    <div class="invitation">
+      <h1>
+        <span style={`--mark: url("${title.src}")`}>美丽岛</span>
+      </h1>
+      <p>用英语过日子的小镇游戏</p>
+    </div>
+    <div class="play">
+      <Button tone="bright" href={islePlayUrl}>登岛</Button>
+      <Button tone="glass" href="#film" aria-label={`看视频，${isleFilm.spoken}`}><Icon name="play" />看视频</Button>
+    </div>
+  </Hero>
+
+  <section id="film" aria-labelledby="film-title">
+    <SectionHead id="film-title">两分钟，<span>看完我在岛上的日子</span>
+      <p slot="aside">第一句英语就说错，面试时说自己缺钱，最后还当上了岛主。</p>
+    </SectionHead>
+    <Film />
+    <div class="tile padded after">
+      <Actions>
+        <Button href={islePlayUrl}>轮到你了，登岛</Button>
+        <a class="quiet-link" href={isleFilm.href}>
+          去 B 站点赞、投币
         </a>
-      </div>
-    </section>
+      </Actions>
+    </div>
+  </section>
 
-    <section id="film" class="chapter isle-shell" aria-labelledby="film-title">
-      <header>
-        <h2 id="film-title">两分钟，<span>看完我在岛上的日子</span></h2>
-        <p>第一句英语就说错，面试时说自己缺钱，最后还当上了岛主。</p>
-      </header>
-      <Film />
-      <div class="after">
-        <a class="play pressable" href={islePlayUrl}>轮到你了，登岛</a>
-        <a class="quiet" href={isleFilm.href}>去 B 站点赞、投币</a>
-      </div>
-    </section>
-
-    <section id="life" class="chapter isle-shell" aria-labelledby="life-title">
-      <header>
-        <h2 id="life-title">在汐港过一天</h2>
-        <p>下船时，背包里只有一个苹果和一张明信片。码头上的 Mei 问你叫什么名字。这座体素小镇里的第一段英语对话，就这样开始了。</p>
-      </header>
-      <div class="moments">
-        {moments.map(({ time, title, image, alt, text }) => (
-          <article>
-            <GameShot {image} {alt} sizes="(min-width: 82rem) 380px, (min-width: 48rem) 29vw, 90vw" />
-            <h3><time datetime={time}>{time}</time>{title}</h3>
+  <section id="life" aria-labelledby="life-title">
+    <SectionHead id="life-title">在汐港过一天<p slot="aside">
+        下船时，背包里只有一个苹果和一张明信片。码头上的 Mei
+        问你叫什么名字。这座体素小镇里的第一段英语对话，就这样开始了。
+      </p>
+    </SectionHead>
+    <div class="wall">
+      {moments.map(({ time, title, image, alt, text }) => (
+        <Shot class="third" image={image} alt={alt} label={original(alt)} {...third}>
+          <figcaption class="caption">
+            <h3>
+              <time datetime={time}>{time}</time>
+              {title}
+            </h3>
             <p>{text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+          </figcaption>
+        </Shot>
+      ))}
+    </div>
+  </section>
 
-    <section aria-labelledby="practice-title">
-      <div class="mistake">
-        <div class="isle-shell">
-          <header>
-            <h2 id="practice-title">说错了，<br />也能聊下去</h2>
-            <p>Mei 听懂了，也告诉你哪个词该换。</p>
-          </header>
-          <Image src={mistake} alt="Mina 踩着换下来的 are，把 is 顶进对话气泡，拼成 My name is Mina." widths={[640,960,1280,1800]} sizes="(min-width: 48rem) 52vw, 100vw" quality={86} />
-        </div>
+  <section class="practice" aria-labelledby="practice-title">
+    <div class="tile mistake">
+      <div class="padded">
+        <h2 id="practice-title">
+          说错了，
+          <br />
+          也能聊下去
+        </h2>
+        <p>Mei 听懂了，也告诉你哪个词该换。</p>
       </div>
-      <div class="chapter isle-shell">
-        <p class="lead">先选一句回答，或点 <span lang="en">Type or speak</span> 自己打字、口述。遇到生词，点一下就能看英文释义和中文提示，听单词发音。</p>
-        <div class="pairs">
-          <article>
-            <GameShot image={dialogue} alt="Mei 问你叫什么名字，纠错提示标出了 are 和 is 的区别" sizes={half} />
-            <h3>看清改了哪个词</h3>
-            <p>试着介绍自己。说成 <span lang="en">“My name <del>are</del> Mina.”</span> 时，你会看到 <span lang="en">“My name <ins>is</ins> Mina.”</span> 和改用单数的原因。听完示范，接着聊。</p>
-          </article>
-          <article>
-            <GameShot image={recall} alt="在 Journal 里根据 Mei 的问题，凭记忆写下 My name is Mina." sizes={half} />
-            <h3>合上答案，再试一次</h3>
-            <p>在对话小结或学习日志 <span lang="en">Journal</span> 里点 <span lang="en">Practise corrections</span>，凭记忆重写最多三句，不影响得分。也可以点 <span lang="en">Record yourself</span> 录一遍，和示范对照着听。录音只留在当前页面，离开这道题就清除。</p>
-          </article>
-        </div>
-      </div>
-    </section>
+      <Picture
+        image={mistake}
+        alt="Mina 踩着换下来的 are，把 is 顶进对话气泡，拼成 My name is Mina."
+        widths={[640, 960, 1280, 1800]}
+        sizes="(min-width: 48rem) 58vw, 100vw"
+      />
+    </div>
+    <div class="wall">
+      <Shot
+        class="half panel"
+        image={dialogue}
+        alt="Mei 问你叫什么名字，纠错提示标出了 are 和 is 的区别"
+        label={original("Mei 问你叫什么名字，纠错提示标出了 are 和 is 的区别")}
+        {...half}
+      >
+        <figcaption class="caption">
+          <h3>看清改了哪个词</h3>
+          <p>
+            试着介绍自己。说成{" "}
+            <span lang="en">
+              “My name <del>are</del> Mina.”
+            </span>{" "}
+            时，你会看到{" "}
+            <span lang="en">
+              “My name <ins>is</ins> Mina.”
+            </span>{" "}
+            和改用单数的原因。听完示范，接着聊。
+          </p>
+        </figcaption>
+      </Shot>
+      <Shot
+        class="half panel"
+        image={recall}
+        alt="在 Journal 里根据 Mei 的问题，凭记忆写下 My name is Mina."
+        label={original("在 Journal 里根据 Mei 的问题，凭记忆写下 My name is Mina.")}
+        {...half}
+      >
+        <figcaption class="caption">
+          <h3>合上答案，再试一次</h3>
+          <p>
+            在对话小结或学习日志 <span lang="en">Journal</span> 里点 <span lang="en">Practise corrections</span>
+            ，凭记忆重写最多三句，不影响得分。也可以点 <span lang="en">Record yourself</span>{" "}
+            录一遍，和示范对照着听。录音只留在当前页面，离开这道题就清除。
+          </p>
+        </figcaption>
+      </Shot>
+      <p class="tile padded lead">
+        先选一句回答，或点 <span lang="en">Type or speak</span>{" "}
+        自己打字、口述。遇到生词，点一下就能看英文释义和中文提示，听单词发音。
+      </p>
+    </div>
+  </section>
 
-    <section id="hardware" class="hardware" aria-labelledby="hardware-title">
-      <Image src={parcel} alt="黄昏的栈桥尽头，Mina 和 Mei 掀开一只木箱，箱里的金光照亮了两人的脸" widths={[960,1440,1920,2560,3200]} sizes="(min-width: 48rem) 100vw, 178vw" quality={86} />
-      <div class="isle-shell">
-        <h2 id="hardware-title">美丽岛<br />要上岸了</h2>
-        <p>一款专属硬件，即将在 B 站众筹。<br />先关注烧风，开始时就能看到。</p>
-        <a class="play pressable" href={site.profiles.bilibili}>去 B 站关注</a>
-      </div>
-    </section>
+  <section id="hardware" class="tile hardware" aria-labelledby="hardware-title">
+    <Picture
+      image={parcel}
+      alt="黄昏的栈桥尽头，Mina 和 Mei 掀开一只木箱，箱里的金光照亮了两人的脸"
+      widths={[960, 1440, 1920, 2560, 3200]}
+      sizes="(min-width: 48rem) 100vw, 178vw"
+    />
+    <div class="padded">
+      <h2 id="hardware-title">
+        美丽岛
+        <br />
+        要上岸了
+      </h2>
+      <p>
+        一款专属硬件，即将在 B 站众筹。
+        <br />
+        先关注烧风，开始时就能看到。
+      </p>
+      <Button tone="bright" href={site.profiles.bilibili}>去 B 站关注</Button>
+    </div>
+  </section>
 
-    <section class="chapter isle-shell guide" id="guide" aria-labelledby="guide-title">
-      <div>
-        <h2 id="guide-title">游玩指南</h2>
-        <a class="play" href={islePlayUrl}>登岛</a>
-      </div>
-      <dl>
+  <section id="guide" class="duo guide" aria-labelledby="guide-title">
+    <div class="tile padded entry">
+      <h2 id="guide-title">游玩指南</h2>
+      <Button href={islePlayUrl}>登岛</Button>
+    </div>
+    <div class="tile padded">
+      <Rows>
         <div>
           <dt>第一次上岛</dt>
-          <dd>点 <span lang="en">Take the ferry</span>，选好名字和外形，再点 <span lang="en">Arrive</span>。到码头找 Mei，第一段对话无需配置密钥。</dd>
+          <dd>
+            点 <span lang="en">Take the ferry</span>，选好名字和外形，再点 <span lang="en">Arrive</span>。到码头找
+            Mei，第一段对话无需配置密钥。
+          </dd>
         </div>
         <div>
           <dt>走进小镇</dt>
-          <dd>点地面走路，点人、门或家具互动。拖动查看街区，双指或滚轮缩放。用键盘时，方向键或 WASD 移动，E 互动，M 打开手账。</dd>
+          <dd>
+            点地面走路，点人、门或家具互动。拖动查看街区，双指或滚轮缩放。用键盘时，方向键或 WASD 移动，E 互动，M
+            打开手账。
+          </dd>
         </div>
         <div>
           <dt>用英语办事</dt>
-          <dd>点建筑，选一项活动，角色会去找负责人。闲聊时也可以用 <span lang="en">Make a request</span> 提要求。本地对话支持常用说法，遇到识别不出的句子可以改用选项。</dd>
+          <dd>
+            点建筑，选一项活动，角色会去找负责人。闲聊时也可以用 <span lang="en">Make a request</span>{" "}
+            提要求。本地对话支持常用说法，遇到识别不出的句子可以改用选项。
+          </dd>
         </div>
         <div>
           <dt>自由对话</dt>
-          <dd>点自己的角色打开手账，在 <span lang="en">Settings → AI conversations</span> 填入自己的 DeepSeek 密钥。打开 <span lang="en">Play offline</span> 可暂停联网服务，继续本地对话。口述需要设备支持和麦克风权限。</dd>
+          <dd>
+            点自己的角色打开手账，在 <span lang="en">Settings → AI conversations</span> 填入自己的 DeepSeek 密钥。打开{" "}
+            <span lang="en">Play offline</span> 可暂停联网服务，继续本地对话。口述需要设备支持和麦克风权限。
+          </dd>
         </div>
         <div>
           <dt>保存和换设备</dt>
-          <dd>进度保存在本机。换设备前，在 <span lang="en">Settings</span> 里选 <span lang="en">Export backup</span> 导出文件，再用 <span lang="en">Restore backup</span> 恢复。游戏大版本更新后，旧存档和旧备份可能无法读取。</dd>
+          <dd>
+            进度保存在本机。换设备前，在 <span lang="en">Settings</span> 里选 <span lang="en">Export backup</span>{" "}
+            导出文件，再用 <span lang="en">Restore backup</span> 恢复。游戏大版本更新后，旧存档和旧备份可能无法读取。
+          </dd>
         </div>
-      </dl>
-    </section>
+      </Rows>
+    </div>
+  </section>
 
-    <Image class="map" src={map} alt="从空中看汐港，金色的路从码头通向镇上的十个地点" widths={[960,1440,1920,2551]} sizes="100vw" quality={82} />
-  </main>
-</IsleLayout>
+  <div class="tile map">
+    <Picture
+      image={map}
+      alt="从空中看汐港，金色的路从码头通向镇上的十个地点"
+      widths={[960, 1440, 1920, 2551]}
+      sizes="100vw"
+    />
+  </div>
+</Page>
 
 <style>
-  .hero { position: relative; display: grid; justify-items: center; }
-  .hero picture, .invitation, .actions { grid-area: 1 / 1; }
-  .hero picture { width: 100%; }
-  .hero img { width: 100%; aspect-ratio: 1440 / 1852; object-fit: cover; }
-  .invitation { width: 58vw; margin-top: 7vw; text-align: center; }
-  h1 span { display: block; aspect-ratio: 304 / 90; font-size: 0; mask: var(--mark) center / contain no-repeat; background: var(--ink); }
-  .invitation p { margin-top: 0.5rem; color: var(--ink); font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
-  .play { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 3.5rem; padding-inline: 2.25rem; border-radius: 2rem; background: var(--ink); color: var(--paper); font-size: 1.125rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .play:hover { background: var(--rust); color: var(--paper); }
-  .play.watch { padding-inline: 1.1rem 1.5rem; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
-  .play.watch:hover { color: var(--rust); }
-  .actions { display: flex; gap: 0.75rem; align-self: end; margin-bottom: -1.75rem; }
-
-  .chapter { display: grid; gap: clamp(1.5rem, 3vw, 2.75rem) var(--gap); padding-block: var(--space); }
-  h2 span { display: inline-block; }
-  h2 { font-size: clamp(2rem, 3.45vw, 3.25rem); }
-  header { display: grid; align-items: end; gap: 0.8rem var(--gap); }
-  header p, .lead { max-width: 35em; font-size: clamp(1rem, 1.35vw, 1.125rem); }
-  .moments, .pairs { display: grid; gap: 2rem var(--gap); }
-  h3, dt { font-size: clamp(1.15rem, 1.65vw, 1.375rem); font-weight: 650; }
-  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75em; margin-block: 1.15rem 0.5rem; }
-  .moments time { color: var(--rust); font-family: Georgia, serif; font-weight: 500; font-style: italic; font-variant-numeric: tabular-nums; }
-
-  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
-  .quiet { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration-color: var(--rust); }
-  .quiet:hover { color: var(--rust); }
-
-  .mistake { overflow: hidden; background: var(--poster); }
-  .mistake header { padding-top: var(--space); }
-  .mistake h2, .mistake p { color: var(--paper); }
-  .mistake h2, .hardware h2 { font-size: clamp(2.375rem, 5.2vw, 4.75rem); line-height: 1.25; }
-  .mistake header p { font-size: 1.25rem; font-weight: 600; }
-  .mistake img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 1; object-fit: cover; object-position: 50% 52%; mask: linear-gradient(90deg, transparent, #000 12% 92%, transparent), linear-gradient(transparent, #000 8% 94%, transparent); mask-composite: intersect; }
-  .pairs :global(.shot) { padding: 1.25rem; }
-
-  .hardware { background: var(--dusk); }
-  .hardware img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 92% 50%; }
-  .hardware .isle-shell { padding-block: 2rem var(--space); }
-  .hardware h2, .hardware p { color: var(--paper); }
-  .hardware p { margin-block: 1rem 1.75rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
-  .hardware .play { background: var(--sun); color: var(--ink); }
-  .hardware .play:hover { background: var(--paper); }
-
-  .map { width: 100%; aspect-ratio: 1.47; object-fit: cover; }
-  del { color: var(--rust); }
-  ins { color: var(--sea); font-weight: 700; text-underline-offset: 0.14em; }
-  .guide { align-items: start; }
-  .guide .play { margin-top: 1.5rem; }
-  dl > div { padding-block: 1.35rem; border-top: 1px solid var(--rule); }
-  dl > div:last-child { padding-bottom: 0; }
-  dt { margin-bottom: 0.3rem; font-size: 1.125rem; }
-  @media (forced-colors: active), print {
-    h1 span { mask: none; font-size: 2.5rem; aspect-ratio: auto; }
+  .invitation {
+    position: relative;
+    justify-self: center;
+    width: 46vw;
+    margin-top: calc(var(--bar-clear) + 0.75rem);
+    text-align: center;
   }
-  @media (width >= 48rem) {
-    .hero img { aspect-ratio: 16 / 9; max-height: max(100svh - 6rem, 46vw); object-position: 50% 15%; }
-    .invitation { width: min(24vw, 40svh); margin-top: min(3.6vw, 5svh); }
-    .invitation p { margin-top: 1rem; font-size: clamp(1.125rem, 1.7vw, 1.5rem); }
-    .actions { justify-self: end; margin: 0 max(var(--gutter), (100% - 74rem) / 2) 2rem; }
-    /* Everything below the hero stands on the same three columns. */
-    .chapter > header, .moments, .guide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .chapter > header p, .guide dl { grid-column: span 2; }
-    #film > header { grid-template-columns: 1fr; }
-    .mistake .isle-shell { display: grid; grid-template-columns: 4fr 6fr; align-items: center; }
-    .mistake header { padding: 0; }
-    .mistake img { width: 100%; margin: 0; }
-    .pairs { grid-template-columns: 1fr 1fr; }
-    .pairs :global(.shot) { padding: 6.5% 13%; }
-    .hardware { display: grid; }
-    .hardware > * { grid-area: 1 / 1; }
-    .hardware::before { content: ""; z-index: 1; grid-area: 1 / 1; background: linear-gradient(90deg, var(--dusk), transparent 60%); opacity: 0.8; }
-    .hardware img { aspect-ratio: 2.2; min-height: 34rem; object-position: 60% 62%; }
-    .hardware .isle-shell { z-index: 1; align-self: center; padding-block: var(--space); }
-    .map { aspect-ratio: 2.4; object-position: 50% 62%; }
-    .guide > div { position: sticky; top: 2rem; }
+  h1 span {
+    display: block;
+    aspect-ratio: 304 / 90;
+    font-size: 0;
+    background: var(--ink);
+    mask: var(--mark) center / contain no-repeat;
+  }
+  .invitation p {
+    margin-top: 0.35rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .play {
+    position: relative;
+    place-self: end center;
+    display: flex;
+    gap: var(--grout);
+    margin-bottom: var(--pad);
+  }
+
+  h2 span {
+    display: inline-block;
+  }
+  .after {
+    margin-top: var(--grout);
+  }
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.7em;
+    margin-bottom: 0.4rem;
+  }
+  time {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .caption p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .practice {
+    display: grid;
+    gap: var(--grout);
+    margin-top: var(--space);
+  }
+  .mistake {
+    display: grid;
+    background: #ef4024;
+    color: #1f0903;
+  }
+  .mistake h2,
+  .hardware h2 {
+    font-size: var(--text-page);
+  }
+  .mistake p {
+    margin-top: 1rem;
+    font-size: var(--text-item);
+    font-weight: 650;
+  }
+  .mistake img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+  .practice :global(.panel a) {
+    padding: 1.25rem;
+    background: var(--tint);
+  }
+  .practice :global(.panel img) {
+    border-radius: 0.75rem;
+  }
+  .practice .lead {
+    grid-column: 1 / -1;
+    font-size: var(--text-item);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  del {
+    color: var(--accent);
+  }
+  ins {
+    color: #14595a;
+    font-weight: 700;
+    text-underline-offset: 0.14em;
+  }
+
+  .hardware {
+    display: grid;
+    margin-top: var(--space);
+    background: #14162e;
+    color: #fffaf0;
+  }
+  .hardware img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 92% 50%;
+  }
+  @media (max-width: 47.99rem) {
+    .hardware img {
+      -webkit-mask: linear-gradient(#000 62%, rgb(0 0 0 / 60%) 82%, transparent);
+      mask: linear-gradient(#000 62%, rgb(0 0 0 / 60%) 82%, transparent);
+    }
+  }
+  .hardware p {
+    margin-block: 1rem 1.75rem;
+  }
+
+  .guide {
+    --duo: minmax(0, 4fr) minmax(0, 8fr);
+    margin-top: var(--space);
+  }
+  .entry {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    gap: 2rem;
+    background: var(--tint);
+  }
+  .map img {
+    width: 100%;
+    aspect-ratio: 1.47;
+    object-fit: cover;
+  }
+
+  @media (forced-colors: active), print {
+    h1 span {
+      aspect-ratio: auto;
+      font-size: 2.5rem;
+      mask: none;
+    }
+  }
+  @media (min-width: 48rem) {
+    .invitation {
+      width: min(24vw, 40svh);
+      margin-top: calc(var(--bar-clear) + 1svh);
+    }
+    .invitation p {
+      margin-top: 1rem;
+      font-size: var(--text-item);
+    }
+    .play {
+      place-self: end;
+      margin-inline-end: var(--pad);
+    }
+    .mistake {
+      grid-template-columns: 4fr 6fr;
+      align-items: center;
+      background: linear-gradient(#ef4024 21%, #f2462e 35%, #f44b36 49%, #f44d38 63%, #f24932 77%, #f1482f 91%);
+    }
+    .practice :global(.panel a) {
+      display: grid;
+      flex: 1;
+      place-items: center;
+      padding: 8% 14%;
+    }
+    .hardware > *,
+    .hardware img {
+      grid-area: 1 / 1;
+    }
+    .hardware img {
+      aspect-ratio: 2.2;
+      min-height: 34rem;
+      object-position: 60% 62%;
+    }
+    .hardware .padded {
+      position: relative;
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      background: linear-gradient(90deg, #14162e, transparent 60%);
+    }
+    .map img {
+      aspect-ratio: 2.4;
+      object-position: 50% 62%;
+    }
   }
 </style>

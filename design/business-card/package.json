@@ -7,10 +7,10 @@
     "build": "node export.mjs"
   },
   "devDependencies": {
-    "playwright": "1.66.0"
+    "playwright": "1.66.1"
   },
   "engines": {
     "node": "^24.24.0 || ^26.15.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.31.0"
 }

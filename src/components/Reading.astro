@@ -1,0 +1,38 @@
+---
+import Contents, { type Heading } from "./Contents.astro";
+
+interface Props {
+  headings?: Heading[];
+  label?: string;
+}
+
+const { headings = [], label = "目录" } = Astro.props;
+---
+
+<div class:list={["tile", "reading", { indexed: headings.length >= 3 }]}>
+  {headings.length >= 3 && <Contents headings={headings} label={label} />}
+  <div class="body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .reading {
+    display: grid;
+    gap: 1.5rem;
+    padding: calc(var(--pad) * 1.4) var(--pad) calc(var(--pad) * 2);
+    overflow: visible;
+  }
+  .body {
+    min-width: 0;
+  }
+  @media (min-width: 72rem) {
+    .indexed {
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, var(--reading)) minmax(0, 1fr);
+      gap: 3rem;
+    }
+    .indexed > :global(nav) {
+      align-self: start;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProseImage from "../../components/mdx/ProseImage.astro";
+import Entry from "../../layouts/Entry.astro";
 import { getWorkRoutes } from "../../utils/content";
 
 export async function getStaticPaths() {
@@ -16,4 +17,6 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
 
-<ArticleLayout entry={entry} headings={headings}><Content /></ArticleLayout>
+<Entry entry={entry} headings={headings}>
+  <Content components={{ img: ProseImage }} />
+</Entry>

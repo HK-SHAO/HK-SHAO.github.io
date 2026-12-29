@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
-import ArticleLayout from "../layouts/ArticleLayout.astro";
+import Entry from "../layouts/Entry.astro";
 
 const entry = await getEntry("entries", "resume");
 
@@ -11,4 +11,6 @@ if (!entry || entry.data.visibility === "excluded") {
 const { Content, headings } = await render(entry);
 ---
 
-<ArticleLayout entry={entry} headings={headings}><Content /></ArticleLayout>
+<Entry entry={entry} headings={headings}>
+  <Content />
+</Entry>
