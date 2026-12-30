@@ -11,10 +11,8 @@ export type TimelineItem = {
 };
 
 export const roles: TimelineItem[] = [
-  { period: "2025.10 —", title: "字节跳动", detail: "产品 Owner" },
-  { period: "2024.07 — 2025.10", title: "腾讯", detail: "产品 Owner" },
-  { period: "2023.07 — 2024.02", title: "腾讯 PCG · 实习", detail: "智能体方向，留用答辩第一名" },
-  { period: "2023.01 — 2023.04", title: "腾讯 PCG · 实习", detail: "大模型评测与观测平台（Owner）" },
+  { period: "2025.10 — Now", title: "字节跳动", detail: "研发" },
+  { period: "2021.07 — 2025.10", title: "腾讯", detail: "研发" },
   {
     period: "2022.09 — 2023.06",
     title: "SCNU 软件协会 · 会长",
