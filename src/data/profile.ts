@@ -11,8 +11,8 @@ export type TimelineItem = {
 };
 
 export const roles: TimelineItem[] = [
-  { period: "2025.10 — 至今", title: "字节跳动", detail: "AI 生视频与创意特效玩法工作流" },
-  { period: "2024.07 — 2025.10", title: "腾讯", detail: "智能体平台与多智能体工作流（Owner）" },
+  { period: "2025.10 —", title: "字节跳动", detail: "产品 Owner" },
+  { period: "2024.07 — 2025.10", title: "腾讯", detail: "产品 Owner" },
   { period: "2023.07 — 2024.02", title: "腾讯 PCG · 实习", detail: "智能体方向，留用答辩第一名" },
   { period: "2023.01 — 2023.04", title: "腾讯 PCG · 实习", detail: "大模型评测与观测平台（Owner）" },
   {
