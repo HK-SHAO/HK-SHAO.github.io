@@ -5,7 +5,7 @@ import Contacts from "../components/Contacts.astro";
 import Masthead from "../components/Masthead.astro";
 import Prose from "../components/Prose.astro";
 import Reading from "../components/Reading.astro";
-import { profile } from "../data/profile";
+import { site } from "../site.config";
 import Page from "../layouts/Page.astro";
 
 const entry = await getEntry("entries", "about");
@@ -13,13 +13,13 @@ if (!entry) throw new Error("缺少 about 条目");
 const { Content } = await render(entry);
 ---
 
-<Page title="关于" description="关于烧风（HK-SHAO）" contacts={false}>
+<Page title={entry.data.title} description={entry.data.description} contacts={false}>
   <Masthead cat poster tall>
     <h1 slot="title">
-      {profile.name}
-      <span class="alias">{profile.alias}</span>
+      {site.name}
+      <span class="alias">{site.alias}</span>
     </h1>
-    <p>{profile.introduction}</p>
+    <p>做平台和工具，也做游戏。</p>
   </Masthead>
   <Contacts />
   <Reading>

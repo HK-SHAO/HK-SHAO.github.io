@@ -14,6 +14,7 @@ const labels = {
 <button
   class="theme-toggle pressable"
   type="button"
+  aria-label={labels.light}
   data-theme-toggle
   data-label-dark={labels.dark}
   data-label-light={labels.light}
@@ -41,16 +42,14 @@ const labels = {
         toggle();
         return;
       }
-      const update = async () => {
+      const image = document.querySelector<HTMLImageElement>(`[data-sky="${night() ? "light" : "dark"}"] img`);
+      if (image && !image.naturalWidth) {
         toggle();
-        await Promise.all(
-          [...document.querySelectorAll<HTMLImageElement>("[data-sky] img")]
-            .filter((image) => image.checkVisibility())
-            .map((image) => image.decode().catch(() => {})),
-        );
-      };
+        return;
+      }
       try {
-        document.startViewTransition({ update, types: ["theme"] });
+        const transition = document.startViewTransition({ update: toggle, types: ["theme"] });
+        void transition.ready.catch(() => {});
       } catch {
         toggle();
       }
@@ -62,7 +61,7 @@ const labels = {
   .theme-toggle {
     display: grid;
     flex: none;
-    width: calc(var(--bar) - 0.5rem);
+    width: calc(var(--bar) - 8px);
     height: 100%;
     padding: 0;
     border: 0;

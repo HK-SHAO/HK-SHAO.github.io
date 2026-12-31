@@ -35,9 +35,9 @@ const { cat = false, stacked = false } = Astro.props;
     </svg>
   </div>
   {cat && (
-    <div class="figure">
+    <button class="figure" type="button" aria-label="让小猫跳一下" disabled>
       <Cat />
-    </div>
+    </button>
   )}
 </div>
 
@@ -77,10 +77,10 @@ const { cat = false, stacked = false } = Astro.props;
   }
   @media (max-width: 47.99rem) {
     .stacked {
-      --cat: 12rem;
+      --cat: min(12rem, 60vw);
     }
     .stacked .words {
-      padding-bottom: 12rem;
+      padding-bottom: var(--cat);
     }
   }
   .deck {
@@ -111,6 +111,14 @@ const { cat = false, stacked = false } = Astro.props;
   }
   .figure {
     bottom: calc(var(--water) + var(--ledge) + var(--top) * 0.22);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+  }
+  .figure:disabled {
+    cursor: default;
+    opacity: 1;
   }
   .reflection {
     top: calc(var(--ledge) * 0.8);

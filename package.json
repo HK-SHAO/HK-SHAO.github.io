@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && python3 scripts/verify-site.py",
     "preview": "astro preview",
     "check": "vp check && astro check",
     "release": "sh scripts/release.sh"

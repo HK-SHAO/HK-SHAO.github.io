@@ -11,7 +11,7 @@ export const isle = {
   paper: "/isle/whitepaper/",
 } as const;
 
-export const musicbox = { id: "musicbox", home: "/musicbox/" } as const;
+export const musicbox = { id: "musicbox", home: "/musicbox/", notes: "/musicbox/notes/" } as const;
 
 export const featuredWorks: string[] = [voxpool.id, isle.id, musicbox.id];
 

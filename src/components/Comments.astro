@@ -22,6 +22,12 @@ const { term } = Astro.props;
   data-lang={site.language}
 >
   <h2 id="comments-title">评论</h2>
+  <div>
+    <button type="button" hidden>
+      加载评论
+    </button>
+    <p role="status"></p>
+  </div>
   <div class="giscus" data-giscus-mount></div>
   <noscript>
     <p>评论需要启用 JavaScript。</p>
@@ -37,6 +43,15 @@ const { term } = Astro.props;
     max-width: var(--reading);
     margin-inline: auto;
   }
+  button {
+    min-height: var(--tap);
+    border: 0;
+    border-radius: var(--radius-inner);
+    padding: 0.5rem 1.25rem;
+    background: var(--button);
+    color: var(--on-button);
+    font-weight: 600;
+  }
   :is(p, .giscus) {
     color: var(--muted);
   }
@@ -51,7 +66,10 @@ const { term } = Astro.props;
   const host = document.querySelector<HTMLElement>("[data-giscus]");
   const mount = host?.querySelector<HTMLElement>("[data-giscus-mount]");
 
-  if (host && mount) {
+  const button = host?.querySelector("button");
+  const status = host?.querySelector<HTMLElement>("[role=status]");
+
+  if (host && mount && button && status) {
     const root = document.documentElement;
     const theme = () => (root.dataset.themeResolved === "dark" ? "dark" : "light");
 
@@ -70,23 +88,24 @@ const { term } = Astro.props;
     };
     if (host.dataset.term) attrs["data-term"] = host.dataset.term;
 
-    const script = document.createElement("script");
-    for (const [key, value] of Object.entries(attrs)) script.setAttribute(key, value);
-    script.crossOrigin = "anonymous";
-    script.onerror = () => {
-      script.remove();
-      mount.textContent = "评论暂时连不上，稍后刷新再试。";
+    const load = () => {
+      button.hidden = true;
+      status.textContent = "正在加载评论…";
+      const script = document.createElement("script");
+      for (const [key, value] of Object.entries(attrs)) script.setAttribute(key, value);
+      script.dataset.theme = theme();
+      script.crossOrigin = "anonymous";
+      script.onerror = () => {
+        script.remove();
+        status.textContent = "评论暂时连不上，请稍后重试。";
+        button.hidden = false;
+      };
+      script.onload = () => status.replaceChildren();
+      mount.append(script);
     };
-    script.async = true;
-    new IntersectionObserver(
-      ([entry], observer) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        script.setAttribute("data-theme", theme());
-        mount.append(script);
-      },
-      { rootMargin: "800px" },
-    ).observe(host);
+    button.hidden = false;
+    button.addEventListener("click", load);
+    if (new URLSearchParams(location.search).has("giscus") || location.hash.startsWith("#discussion")) load();
 
     const sync = () =>
       mount

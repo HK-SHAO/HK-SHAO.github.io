@@ -1,12 +1,8 @@
 ---
-interface Item {
-  period: string;
-  title: string;
-  detail?: string;
-}
+import type { TimelineItem } from "../../data/profile";
 
 interface Props {
-  items: Item[];
+  items: TimelineItem[];
 }
 
 const { items } = Astro.props;
@@ -15,7 +11,7 @@ const { items } = Astro.props;
 <ol class="timeline">
   {items.map(({ period, title, detail }) => (
     <li>
-      <time>{period}</time>
+      <span>{period}</span>
       <div>
         <strong>{title}</strong>
         {detail && <p>{detail}</p>}
@@ -38,7 +34,7 @@ const { items } = Astro.props;
   li + li {
     margin-top: 0;
   }
-  time {
+  span {
     color: var(--muted);
     font-size: var(--text-meta);
     font-variant-numeric: tabular-nums;
@@ -56,7 +52,7 @@ const { items } = Astro.props;
       grid-template-columns: 10.5rem 1fr;
       gap: 1.5rem;
     }
-    time {
+    span {
       line-height: calc(1.6 * var(--text-body));
     }
   }

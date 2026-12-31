@@ -30,7 +30,8 @@ const {
 } = Astro.props;
 const render = (src: ImageMetadata, sources: number[], format: keyof typeof FORMATS) => {
   const fitting = sources.filter((width) => width <= src.width);
-  return getImage({ src, widths: fitting, width: fitting.at(-1) ?? src.width, format, quality: FORMATS[format] });
+  if (!fitting.length) fitting.push(src.width);
+  return getImage({ src, widths: fitting, width: Math.max(...fitting), format, quality: FORMATS[format] });
 };
 const [avif, webp, tallAvif, tallWebp] = await Promise.all([
   render(image, widths, "avif"),

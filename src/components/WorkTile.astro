@@ -15,8 +15,8 @@ const { title, description, cover } = work.data;
 if (!cover) throw new Error(`${work.id} 缺少封面`);
 const layout = {
   lead: {
-    ratio: "4 / 5",
-    widths: [780, 1200, 1800, 2400],
+    ratio: "1",
+    widths: [420, 780, 1200, 1800, 2400],
     sizes: "(min-width: 100rem) 1060px, (min-width: 48rem) 66vw, 100vw",
   },
   side: {
@@ -44,10 +44,10 @@ const layout = {
 <style>
   @media (max-width: 47.99rem) {
     :global(.work.small .label) {
-      padding: 0.5rem 0.85rem;
+      padding: 0.5rem clamp(0.5rem, 2.5vw, 0.85rem);
     }
     :global(.work.small :is(h2, h3)) {
-      font-size: 1.0625rem;
+      font-size: clamp(0.875rem, 4.35vw, 1.0625rem);
     }
     :global(.work.small p) {
       display: none;

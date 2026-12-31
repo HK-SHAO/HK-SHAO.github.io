@@ -10,11 +10,11 @@ export async function GET(context: APIContext) {
     title: site.title,
     description: site.description,
     site: context.site ?? site.url,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.publishedAt ?? new Date(0),
-      link: `/blog/${post.id}/`,
+    items: posts.map(({ title, description, publishedAt, href }) => ({
+      title,
+      description,
+      pubDate: publishedAt,
+      link: href,
     })),
   });
 }

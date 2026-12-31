@@ -36,7 +36,7 @@ const {
   website,
   source,
 } = entry.data;
-const date = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long" });
+const date = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long", timeZone: "UTC" });
 const isWork = tags.includes(WORK_TAG);
 const isPage = tags.includes(PAGE_TAG);
 const visibleTags = tags.filter((tag) => !RESERVED_TAGS.has(tag));
@@ -87,7 +87,12 @@ const schema = isPage
   noindex={visibility !== "public"}
 >
   {hasMath && <link slot="head" rel="stylesheet" href={katex} />}
-  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
+  />
   <Masthead title={title}>
     <p class="lead">{description}</p>
     <p class="dates">

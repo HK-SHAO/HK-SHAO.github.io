@@ -1,4 +1,6 @@
 ---
+import Demo from "./Demo.astro";
+
 interface Props {
   bvid: string;
   page?: number;
@@ -9,22 +11,4 @@ const { bvid, page = 1, title = `Bilibili 视频 ${bvid}` } = Astro.props;
 const src = `https://player.bilibili.com/player.html?bvid=${bvid}&p=${page}&high_quality=1&danmaku=0&autoplay=0`;
 ---
 
-<div class="bilibili-embed">
-  <iframe src={src} title={title} allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
-</div>
-
-<style>
-  .bilibili-embed {
-    overflow: clip;
-    margin-block: 2rem;
-    border-radius: var(--radius-inner);
-    aspect-ratio: 16 / 9;
-    background: var(--well);
-  }
-  iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-</style>
+<Demo {src} {title} href={`https://www.bilibili.com/video/${bvid}/?p=${page}`} label="加载 B 站视频" />

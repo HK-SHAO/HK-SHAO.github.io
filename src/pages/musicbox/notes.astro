@@ -1,4 +1,5 @@
 ---
+import { musicboxNotes } from "../../data/articles";
 import comb from "../../assets/musicbox/comb.webp";
 import { musicboxBrand, musicboxLinks as links, musicboxSocial } from "../../brands/musicbox";
 import Cover from "../../components/Cover.astro";
@@ -38,6 +39,7 @@ const headings = [
   title="机芯与声音 · 音乐盒"
   description="从发条上弦到钢制梳齿振动，细看一首曲子怎样装进滚筒，再由浏览器奏响。"
   type="article"
+  publishedAt={musicboxNotes.publishedAt}
   image={musicboxSocial}
 >
   <Masthead title="机芯与声音">
@@ -71,7 +73,8 @@ const headings = [
             <a href={sources.reuge}>Reuge 的机械音乐机芯工艺</a>
           </p>
           <p>
-            网页版的发条上满后能演奏约七分钟。接近末尾时，滚筒会慢下来，两次拨击之间的间隔也会拉长。梳齿的振动频率保持不变，所以音高也不变。
+            上满一次发条，滚筒能转约 22
+            圈。每圈对应一首曲子，曲子越长，发条用得越久。接近末尾时，滚筒会慢下来，两次拨击之间的间隔也会拉长。梳齿的振动频率保持不变，所以音高也不变。
           </p>
           <p>
             选定另一首曲子后，滚筒会停转，玻璃罩会抬起。传动套退出后，抽屉就会送来新筒。传动套重新咬合后，如果发条有余量且拨杆在「开始」位置，机芯就会继续演奏。玻璃罩下的拨杆切到「换曲」时，机芯会在曲终自动换筒。
@@ -110,7 +113,9 @@ const headings = [
 
         <section id="editions" aria-labelledby="editions-title">
           <h2 id="editions-title">浏览器与 B 站</h2>
-          <p>网页版会记住曲目和播放位置。每次打开页面时，发条都要重新上弦。</p>
+          <p>
+            每次打开音乐盒都要重新上弦。轻点播放，空发条会自动上弦半圈。制曲工坊的草稿和已保存曲目分开存放，关闭页面前记得点「保存曲目」。
+          </p>
           <p>
             B 站 Toy
             的曲目卡可以打开榜单。点「计入聆听簿」就能提交本次的完整曲数和实际播放时长。只有从头播到尾的曲子才计入完整曲数，榜单会分别保留两项的单次最佳成绩。

@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { islePaper, musicboxNotes, voxpoolPaper } from "../data/articles";
 import { PAGE_TAG, WORK_TAG } from "./tags";
-import { featuredWorks, workPath, workRedirects } from "./work-routes";
+import { featuredWorks, workHref, workPath, workRedirects } from "./work-routes";
 
 type Entry = CollectionEntry<"entries">;
 
@@ -31,14 +32,31 @@ export async function getWorkRoutes() {
 }
 
 export async function getPosts() {
-  return (await getListedEntries()).filter(isPost);
+  const articles = (await getListedEntries()).filter(isPost).map(({ id, data }) => {
+    if (!data.publishedAt) throw new Error(`${id} 缺少发布日期`);
+    return {
+      href: `/blog/${id}/`,
+      title: data.title,
+      description: data.description,
+      publishedAt: data.publishedAt,
+      thumbnail: data.thumbnail ?? data.cover,
+    };
+  });
+  return [...articles, musicboxNotes, islePaper, voxpoolPaper].sort((a, b) => +b.publishedAt - +a.publishedAt);
 }
 
 export async function getWorks() {
   return (await getListedEntries()).filter(isWork).sort(byWorkDate);
 }
 
-export async function getFeatured() {
-  const works = await getWorks();
-  return featuredWorks.flatMap((id) => works.find((work) => work.id === id) ?? []);
+export function workSummary({ id, data }: Entry) {
+  return { href: workHref(id), title: data.title, description: data.description, publishedAt: data.publishedAt };
+}
+
+export function getFeatured(works: Entry[]) {
+  return featuredWorks.map((id) => {
+    const work = works.find((entry) => entry.id === id);
+    if (!work) throw new Error(`精选作品缺失或未公开：${id}`);
+    return work;
+  });
 }

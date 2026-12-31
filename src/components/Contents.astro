@@ -29,32 +29,38 @@ const { headings, label } = Astro.props;
       ))}
     </ol>
   </details>
-  <script is:inline>
-    {
-      const nav = document.currentScript.parentElement;
-      const details = nav.querySelector("details");
+  <script>
+    for (const nav of document.querySelectorAll("[data-contents]")) {
+      const details = nav.querySelector("details")!;
       const wide = matchMedia("(min-width: 72rem)");
       const sync = () => (details.open = wide.matches);
       sync();
       wide.addEventListener("change", sync);
-      addEventListener("DOMContentLoaded", () => {
-        const links = new Map(
-          [...nav.querySelectorAll("a")].map((link) => [decodeURIComponent(link.hash.slice(1)), link]),
-        );
-        const targets = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
-        let marked;
-        const mark = () => {
-          const current = targets.findLast((target) => target.getBoundingClientRect().top < innerHeight / 3);
-          const link = current && links.get(current.id);
-          if (link === marked) return;
-          marked?.removeAttribute("aria-current");
-          link?.setAttribute("aria-current", "true");
-          if (wide.matches && link) details.scrollTop = link.offsetTop - details.clientHeight / 2;
-          marked = link;
-        };
-        const observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66%" });
+
+      const links = new Map(
+        [...nav.querySelectorAll("a")].map((link) => [decodeURIComponent(link.hash.slice(1)), link]),
+      );
+      const targets = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
+      let marked: HTMLAnchorElement | undefined;
+      const mark = () => {
+        const current = targets.findLast((target) => target.getBoundingClientRect().top < innerHeight / 3);
+        const link = current && links.get(current.id);
+        if (link === marked) return;
+        marked?.removeAttribute("aria-current");
+        link?.setAttribute("aria-current", "true");
+        if (wide.matches && link) details.scrollTop = link.offsetTop - details.clientHeight / 2;
+        marked = link;
+      };
+      let observer: IntersectionObserver;
+      const observe = () => {
+        observer?.disconnect();
+        observer = new IntersectionObserver(mark, { rootMargin: `0px 0px -${Math.floor((innerHeight * 2) / 3)}px` });
         for (const target of targets) observer.observe(target);
-      });
+        mark();
+      };
+      observe();
+      addEventListener("resize", observe);
+      addEventListener("scrollend", mark);
     }
   </script>
 </nav>

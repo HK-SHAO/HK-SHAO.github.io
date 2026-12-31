@@ -63,7 +63,7 @@ export const en = {
   },
   sky: {
     title: "Day and night in Aeropolis",
-    body: "From the canal, watch the sun, moon, stars and clouds move in real time. To see the Milky Way, open Sky under Scene, set the time to midnight and turn down cloud cover.",
+    body: "From the canal, watch the sun, moon, stars and clouds move in real time. To see the Milky Way, in Creative mode, open Sky under Scene, set the time to midnight and turn down cloud cover.",
     daylight: "Blue sky and billowing clouds reflected in a canal in Aeropolis",
     stars: "The Milky Way stretches across two beams above the canal at night",
     enlarge: (time: string) => `Enlarge the ${time} sky`,
@@ -71,7 +71,7 @@ export const en = {
   },
   backrooms: {
     title: "Into the Backrooms",
-    body: "Drop down the shaft and look closely at the far end of the hall. In Survival mode, slimes chase you. Shine your flashlight on one and it backs away.",
+    body: "Drop down the shaft and look for a pool. In Survival mode, slimes chase you in packs. Drive them back with your flashlight or jump in. Slimes dissolve in water.",
     alt: "The flashlight reveals a slime blocking the hall. In the dark, only its silhouette and the yellow glow from a doorway on the right remain.",
     flashlight: "Flashlight",
   },

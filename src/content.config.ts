@@ -17,8 +17,8 @@ const entries = defineCollection({
       visibility: z.enum(["public", "unlisted", "excluded"]).default("public"),
       comment: z.boolean().default(true),
       commentTerm: z.string().optional(),
-      website: z.url().optional(),
-      source: z.url().optional(),
+      website: z.url({ protocol: /^https$/ }).optional(),
+      source: z.url({ protocol: /^https$/ }).optional(),
       license: z
         .object({
           content: z.string().default("CC BY-SA 4.0"),

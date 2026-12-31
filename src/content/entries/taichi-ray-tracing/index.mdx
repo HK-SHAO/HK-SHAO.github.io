@@ -2,7 +2,7 @@
 title: Taichi：从零开始的光线追踪
 description: 用并行计算框架 Taichi 从零实现一个基于物理的光线追踪渲染器。
 publishedAt: 2022-11-30
-updatedAt: 2023-04-02
+updatedAt: 2026-12-31
 tags: [Taichi, Python, Ray Tracing]
 commentTerm: blog/w/taichi-ray-tracing
 thumbnail: ./media/32.webp
@@ -46,7 +46,7 @@ Taichi 是一个并行计算框架。图像渲染、物理仿真和人工智能�
 <Center width={300}>
 <Invert>
 
-![](./media/02.svg)
+![输入数据分给多组并行处理单元，分别产生输出](./media/02.svg)
 
 </Invert>
 
@@ -59,7 +59,7 @@ GPU 拥有大量处理单元，可以同时处理大量任务[^tbos]
 
 我高三和大一的时候曾构想过一个专门进行数值计算和可视化的工具 Plotter，它将循环和分支结构视为对矩阵的处理，并且当时使用 JavaScript 实现了这个工具的原型，创作了一些简单的数学可视化效果。
 
-|![](./media/28.webp)|![](./media/01.webp)|
+|![早期 Plotter 原型中的三原色叠加和矩阵运算](./media/28.webp)|![用程序绘制的蓝绿色分形图案](./media/01.webp)|
 |:-:|:-:|
 |高中和大学的时候做的一些数学绘图小玩具|用我自己写的小工具画的 Julia 集|
 
@@ -82,7 +82,7 @@ GPU 拥有大量处理单元，可以同时处理大量任务[^tbos]
 
 并不远！并行计算时时刻刻都在发生，包括我们每天在看的视频、玩的游戏都需要经过大量并行计算。而多媒体创作本身，例如我们在使用相机拍下照片的瞬间、用剪辑软件或特效软件处理视频、影视特效对物体的仿真和渲染、AI 模型的训练和使用（相信不少人已经了解了由 Novel AI 和 niji·journey 等 AI 模型创作的不少令人惊人的画作）等等也需要大量并行计算的任务。
 
-|![](./media/29.webp)|![](./media/30.webp)|
+|![插画中人物与恐龙隔着玻璃相望](./media/29.webp)|![阳光照在树木和草地上的户外场景](./media/30.webp)|
 |:-:|:-:|
 |你能一眼分辨出这是 AI 画的吗？|你能一眼分辨出这是游戏渲染的吗？[^pbrbook]|
 
@@ -133,7 +133,7 @@ ti gallery
 [^rgbmod]: RGB color model. https://en.wikipedia.org/wiki/RGB_color_model
 
 <Center width={300}>
-![](./media/RGB_pixels_on_a_CRT_monitor.webp)
+![放大屏幕文字后可见红、绿、蓝三色子像素](./media/RGB_pixels_on_a_CRT_monitor.webp)
 
 放大看显示器，实际上是由 RGB 像素构成的[^rgbmod]
 </Center>
@@ -172,7 +172,7 @@ while window.running:
 在当前路径下，使用终端命令 `ti 00.py` 运行这个 Taichi 程序，你便可以看到一个紫色的窗口。
 
 <Center>
-![](./media/03.webp)
+![所有像素都输出相同的品红色](./media/03.webp)
 
 你的第一个 Taichi 图形程序：紫色的窗口
 </Center>
@@ -195,7 +195,7 @@ while window.running:
 之后，我们将红色强度设置为 u，绿色强度设置为 v，蓝色强度设置为 0，这样我们就可以看到一个渐变的彩色图像，并且沿着 u 轴从左到右红色强度上升，沿着 v 轴从下到上绿色强度上升。
 
 <Center>
-![](./media/04.webp)
+![红色分量随横坐标增加，绿色分量随纵坐标增加](./media/04.webp)
 
 彩色的画布，沿着 u 轴从左到右红色强度上升，沿着 v 轴从下到上绿色强度上升
 </Center>
@@ -280,7 +280,7 @@ while window.running:
 在当前路径下，使用终端命令 `ti 02.py` 运行这个 Taichi 程序，可以看到一个不断变化色彩的窗口。
 
 <Center>
-![](./media/05.webp)
+![两个窗口对比不同坐标映射下的颜色渐变](./media/05.webp)
 
 这幅画面的色调会随着时间周期性变化
 </Center>
@@ -301,7 +301,7 @@ while window.running:
 <Center width={400}>
 <Invert>
 
-![](./media/33.svg)
+![从起点出发，沿方向向量延伸的射线](./media/33.svg)
 
 </Invert>
 
@@ -329,7 +329,7 @@ class Ray:  # 光线类
 因此，画布落在 $z$ 的负半轴上。我们将视点（好比眼睛的位置）放在原点 $(0,0,0)$，画布（相当于你的屏幕）的中心位置设置为 $(0,0,-1)$，然后从视点向画布中每个像素发射一条光线。
 
 <Center>
-![](./media/06.webp)
+![从相机原点发出的光线穿过成像平面上的像素](./media/06.webp)
 
 建立右手系，将画布放到 z 负半轴方向
 </Center>
@@ -375,7 +375,7 @@ ray.color.rgb = sky_color(ray, time)    # 获取天空颜色
 image_pixels[i, j] = ray.color.rgb  # 设置像素颜色
 ```
 <Center>
-![](./media/07.webp)
+![两种天空渐变的渲染结果](./media/07.webp)
 
 一片渐变的蓝天，随时间改变颜色
 </Center>
@@ -414,7 +414,7 @@ def sd_sphere(p: vec3, r: float) -> float:  # SDF 球体
 使用 SDF 表示物体的好处是，我们可以很方便地计算出物体的表面法线，这在后面的光照计算中会用到。此外，SDF 函数不仅能够表达简单的几何物体，也可以表达复杂的物体，还可以使用简单的运算对多个物体进行变换、组合和重复等操作[^boxsdf]，这使得我们可以很方便地创建出复杂的场景，如下图所示
 
 <Center>
-|![](./media/gfx16.webp)|![](./media/gfx18.webp)|![](./media/gfx45.webp)|
+|![圆环与扭曲后的螺旋曲面](./media/gfx16.webp)|![分层排列的立方体阵列](./media/gfx18.webp)|![方块与球体做布尔运算得到凸面、凹槽和相交部分](./media/gfx45.webp)|
 |:--:|:--:|:--:|
 |扭曲物体|重复物体|并集、差集、交集|
 
@@ -434,7 +434,7 @@ def sd_sphere(p: vec3, r: float) -> float:  # SDF 球体
 下面是三维空间的一个二维切面，可视化这个算法中光线步进和与物体求交的过程。
 
 <Center>
-|![](./media/08.webp)|![](./media/09.webp)|
+|![以起点到最近表面的距离为半径画圆，得到第一步安全距离](./media/08.webp)|![沿射线连续推进，每一步的圆都与最近的表面相切](./media/09.webp)|
 |:-:|:-:|
 |较好的情况下很快到达物体表面|没有交点的情况很快就发散|
 
@@ -444,7 +444,7 @@ def sd_sphere(p: vec3, r: float) -> float:  # SDF 球体
 一种比较差的情况是，光线刚好与物体擦肩而过，这个时候步进次数会急剧上升，不过好在光线总会离开物体表面附近，我们可以设置一个最大步进次数，当步进次数超过这个值时，也认为这条光线没有击中任何物体。
 
 <Center width={400}>
-![](./media/10.webp)
+![射线逼近曲面时，步长逐渐缩短](./media/10.webp)
 
 图片截取自 https://www.shadertoy.com/view/lslXD8
 </Center>
@@ -502,7 +502,7 @@ else:
 好的！运行你的代码，你会看到我们成功地在屏幕上渲染出了一个形状。但似乎有点奇怪？为什么我们看到的球体不是圆形的，而是椭圆形的？
 
 <Center>
-![](./media/11.webp)
+![渐变天空前出现一个没有明暗变化的红色球体轮廓](./media/11.webp)
 
 我们看到场景中的球并不是一个标准的圆
 </Center>
@@ -536,7 +536,7 @@ origin = vec3(0, 0, 0)      # 视点
 由于我们的窗口可以调整长宽比，因此横向视野 `hfov` 可以取决于窗口长宽比和 `vfov`，我们只需要设置 `vfov` 即可。
 
 <Center width={500}>
-![](./media/13.webp)
+![以人眼为顶点标出上下视野的角度范围](./media/13.webp)
 
 人眼纵向的视野，出处见图片左下角
 </Center>
@@ -554,7 +554,7 @@ origin = vec3(0, 0, 0)      # 视点
 <Center width={200}>
 <Invert>
 
-![](./media/14.svg)
+![单位圆中由半径和夹角确定的扇形](./media/14.svg)
 
 </Invert>
 
@@ -578,7 +578,7 @@ $$
 <Center width={200}>
 <Invert>
 
-![](./media/15.webp)
+![直接对半径均匀采样时，点在圆心附近聚集](./media/15.webp)
 
 </Invert>
 
@@ -606,7 +606,7 @@ $$
 $$
 
 <Center width={200}>
-![](./media/16.webp)
+![修正采样后，点在整个圆盘内分布均匀](./media/16.webp)
 
 现在，豆子均匀的分布在单位圆内
 </Center>
@@ -628,7 +628,7 @@ def random_in_unit_disk():  # 单位圆内随机取一点
 <Center>
 <Invert>
 
-![](./media/12.webp)
+![从镜头不同位置出发的光线汇聚到焦平面上的同一点](./media/12.webp)
 
 </Invert>
 
@@ -701,7 +701,7 @@ ray = camera.get_ray(uv, vec4(1.0)) # 生成光线
 运行一下，一个完美的圆
 
 <Center>
-![](./media/17.webp)
+![调整相机后，红色球体位于画面左侧](./media/17.webp)
 
 一个完美的圆（实际上是球在平面上的投影）
 </Center>
@@ -799,7 +799,7 @@ ray.color.rgb = 0.5 + 0.5 * normal  # 设置为法线颜色
 一个五彩斑斓的球体
 
 <Center>
-![](./media/18.webp)
+![用颜色显示球面法线的三个分量](./media/18.webp)
 
 将法线映射为球表面的颜色
 </Center>
@@ -986,7 +986,7 @@ def sd_box(p: vec3, b: vec3) -> float:  # SDF 盒子
 如果使用 $P'=T^{-1}(P-P_0)$ 的方式，将点 $P$ 从世界空间变换到物体空间，并左乘变换矩阵的逆，确实对 SDF 函数进行了正确的变换，但是这带来的问题是光线步进求交时，SDF 值并不是世界空间下的 SDF 值，因此求交的结果可能不正确。如下图所示，经过缩放变换的物体，在“窄”的那一侧会裂开，因为光线没能跟物体正确求交。
 
 <Center>
-![](./media/27.webp)
+![金属与玻璃材质的渲染画面和场景编辑窗口](./media/27.webp)
 
 光线直接穿过了物体，没能跟物体表面相交，因此物体看起来裂开了
 左图：物体没有进行缩放变换，正常求交
@@ -1063,7 +1063,7 @@ def nearest_object(p: vec3) -> Object:  # 求最近的物体
 到这一步，我们就可以运行程序，然后自由移动摄像机看看场景中的两个颜色不同的物体。
 
 <Center>
-![](./media/22.webp)
+![红色球体遮住绿色长方体的左端](./media/22.webp)
 
 两个不同的物体，一个红色球和一个绿色的盒子
 </Center>
@@ -1071,7 +1071,7 @@ def nearest_object(p: vec3) -> Object:  # 求最近的物体
 只进行一次光线追踪，没有多次反弹的间接光和光强损耗，物体看起来很平，也没有影子。后面的章节会逐步补上。先继续测试法线
 
 <Center>
-![](./media/19.webp)
+![两种视角下用颜色显示的球体和长方体表面法线](./media/19.webp)
 
 左：由于摄像机光圈和对焦距离的存在，产生了散景模糊
 右：从另一个角度查看场景中的球和盒子
@@ -1082,7 +1082,7 @@ def nearest_object(p: vec3) -> Object:  # 求最近的物体
 如果物体是空心的（物体只有薄薄的一层表面），那物体内部的法线是怎样的呢？如何判断某点是在物体内部还是外部？我们控制摄像机进入盒子看看
 
 <Center>
-![](./media/20.webp)
+![不同朝向的房间内壁呈现不同的纯色](./media/20.webp)
 
 盒子内部，将梯度当作法线，内表面法线仍然是朝向物体外面的
 </Center>
@@ -1103,7 +1103,7 @@ def nearest_object(p: vec3) -> Object:  # 求最近的物体
 <Center width={400}>
 <Invert>
 
-![](./media/21.svg)
+![射线穿过球体，入口和出口的法线分别指向球外](./media/21.svg)
 
 </Invert>
 
@@ -1179,7 +1179,7 @@ def raytrace(ray, time: float) -> Ray:
 实现最基本的材质：漫反射。表面粗糙的石头就是漫反射，光线在物体表面随机反射，没有明显的镜面方向。思路是半球采样：在物体表面某点，以法线为 z 轴，在表面外的单位半球上随机取一点作为出射光方向。
 
 <Center>
-![](./media/23.webp)
+![平面上的两个方向向量与垂直于平面的法线](./media/23.webp)
 
 切线空间与法线贴图[^lnm]
 </Center>
@@ -1214,7 +1214,7 @@ def TBN(N: vec3) -> mat3:   # 用世界坐标下的法线计算 TBN 矩阵
 <Center width={300}>
 <Invert>
 
-![](./media/24.svg)
+![单位球面上的采样点及其在坐标平面上的投影](./media/24.svg)
 
 </Invert>
 
@@ -1285,7 +1285,7 @@ def raytrace(ray, time: float) -> Ray:
 这个方法能表现完全粗糙的表面，但画面噪点很多，放大还能看到边缘锯齿。下一章介绍简单的降噪和抗锯齿。
 
 <Center>
-![](./media/25.webp)
+![低采样数下，红球和绿方块的阴影里可见颗粒噪声](./media/25.webp)
 
 漫反射材质光线追踪效果（有大量噪点）
 </Center>
@@ -1345,7 +1345,7 @@ uv += vec2(ti.random(), ti.random()) * SCREEN_PIXEL_SIZE    # 超采样
 累积之后画面干净了很多，边缘的过渡也平滑了
 
 <Center>
-![](./media/26.webp)
+![增加采样后，地面与物体表面的明暗过渡更平滑](./media/26.webp)
 
 累积帧降噪和抗锯齿，地面看出自然的阴影和间接光染色
 </Center>
@@ -1564,7 +1564,7 @@ def pow5(x: float): # 快速计算 x 的 5 次方
 菲涅尔现象是自然环境中很常见的光学现象，例如从更倾斜的角观察水面或者玻璃、光滑大理石会看到倒影，这是因为视角的不同会影响我们看到的反射的光的量。而菲涅尔方程描述了光线中被反射的部分与被折射的部分的占比，这个比率会随着我们观察的角度不同而改变。
 
 <Center>
-![](./media/31.webp)
+![水面倒影的照片与白色立柱的渲染对照](./media/31.webp)
 
 菲涅尔反射
 图片来自 https://zhuanlan.zhihu.com/p/357190332
@@ -1719,7 +1719,7 @@ if intensity < visible or visible < VISIBILITY: break
 ```
 
 <Center>
-![](./media/32.webp)
+![发光球照亮周围的玻璃球，桌面上出现聚光斑](./media/32.webp)
 
 玻璃球和自发光带来的简单焦散
 </Center>
@@ -1729,12 +1729,12 @@ if intensity < visible or visible < VISIBILITY: break
 基于图像的照明是将图片作为环境光源，这样可以大幅度提高光线追踪程序的真实感。之前的章节，我们一直使用一个简单的函数映射天空，接下来，我们将使用 taichi 读取像下面一样的一张图片作为天空光源。
 
 <Center>
-![](./media/Tokyo_BigSight_3k.webp)
+![东京国际展览中心夜景的全景环境贴图](./media/Tokyo_BigSight_3k.webp)
 
 东京国际展览中心的 IBL 图片[^sibl]
 </Center>
 
-[^sibl]: sIBL Archive. http://www.hdrlabs.com/sibl/archive.html
+[^sibl]: HDR Labs，sIBL Archive（原下载页已下线）。
 
 ### 读取图片
 
@@ -1783,7 +1783,7 @@ def sky_color(ray) -> vec3:
 
 大多数显示器能够显示的色彩范围是 $[0,1]$，当 RGB 的某个分量大于 1 时，会被直接截断为 1，这带来的后果是大量高光信息丢失。自然世界中的光强取值是 $[0,+\infty)$，为了能够让更广的动态范围被显示设备显示，需要一条曲线映射原本的光强，在保证阴影和高光细节的同时，呈现更真实的色彩。
 
-|![](./media/clamp.webp)|![](./media/aces.webp)|
+|![直接截断高光后，室内穹顶的明亮区域接近纯白](./media/clamp.webp)|![使用 ACES 色调映射后的穹顶与室内暗部](./media/aces.webp)|
 |:-:|:-:|
 |直接截断颜色|ACES 色调映射|
 
@@ -1830,7 +1830,7 @@ color  = ACESFitted(color) # ACES 色调映射
 
 ## AI 降噪
 
-针对路径追踪的 AI 降噪是一项很重要的研究，这项研究 Nvidia, Intel, AMD 等企业都在研究，其中目前最新的一篇 (2023 年 1 月 11 日) 是 AMD 的。
+NVIDIA、Intel 和 AMD 都研究过路径追踪降噪。下面选取截至 2023 年初的几种方法。
 
 <Callout>
 

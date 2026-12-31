@@ -1,8 +1,8 @@
 ---
 title: RayTracingPBR
-description: 简洁的 PBR 路径追踪渲染器。
+description: 用 Taichi 实现路径追踪和实时降噪。
 publishedAt: 2022-11-14
-updatedAt: 2023-03-01
+updatedAt: 2026-12-31
 cover: ../../assets/works/ray-tracing.webp
 tags: [Work, Taichi, Python, Ray Tracing]
 website: https://www.bilibili.com/toy/rt/index.html
@@ -11,4 +11,4 @@ source: https://github.com/HK-SHAO/RayTracingPBR
 
 用 Taichi 写的路径追踪渲染器，支持基于物理的渲染与 SDF 场景，实时出图并带降噪。目标是留下一个足够短、能一晚上读完的实现，把蒙特卡洛采样、BRDF、光线步进与色调映射之间的因果关系摊开。
 
-先用 GLSL 搭原型，再迁到 Taichi 重构与调优。四天时间做出来的东西拿去参加了 Taichi Hackathon 2022，拿了第一名，同时参赛的还有不少 985 院校的研究生。渲染原理写在[这篇文章](/blog/taichi-ray-tracing/)里。
+先用 GLSL 搭原型，再迁到 Taichi 重构与调优。我们用四天完成了参赛版本，获得 Taichi Hackathon 2022 第一名。实现过程见[《Taichi：从零开始的光线追踪》](/blog/taichi-ray-tracing/)。

@@ -1,0 +1,51 @@
+---
+import Masthead from "../components/Masthead.astro";
+import Prose from "../components/Prose.astro";
+import Reading from "../components/Reading.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page title="隐私" description="本站如何保存偏好、加载评论与第三方内容。">
+  <Masthead title="隐私" poster />
+  <Reading>
+    <Prose>
+      <h2>浏览本站</h2>
+      <p>
+        页面、图片和字体由本站提供。托管和分发服务会收到 IP
+        地址、请求路径和浏览器信息。明暗主题和统计偏好保存在当前浏览器，清除站点数据即可重置。
+      </p>
+      <h2>访问统计</h2>
+      <p>
+        统计默认关闭。开启后，主站会通过 Google Analytics 了解页面访问量。Google
+        会收到页面地址、设备信息等数据，并可能使用 Cookie 区分访问。可随时取消勾选，关闭后续统计。
+      </p>
+      <label>
+        <input type="checkbox" data-analytics disabled />
+        允许访问统计
+      </label>
+      <p role="status" data-feedback></p>
+      <h2>评论与试玩</h2>
+      <p>
+        点击加载评论后，浏览器会连接 Giscus，评论公开保存在 GitHub
+        Discussions。播放视频或试玩时，对应平台或作品会收到请求，并可能在浏览器里保存进度。各作品的存档和权限由作品单独管理。
+      </p>
+      <p>
+        如有疑问，可<a href="mailto:m@shao.fun">写信给烧风</a>。
+      </p>
+    </Prose>
+  </Reading>
+</Page>
+
+<style>
+  label {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 600;
+  }
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+</style>

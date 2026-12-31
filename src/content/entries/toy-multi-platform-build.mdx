@@ -2,6 +2,7 @@
 title: Bilibili Toy 与小红书小工具
 description: 同一份源码产出四种包，从相对路径到单文件内联，限制各有各的来由。
 publishedAt: 2026-09-15
+updatedAt: 2026-12-31
 tags: [Web Audio, Canvas, Build, Toy]
 visibility: unlisted
 ---
@@ -14,8 +15,8 @@ visibility: unlisted
 | --- | --- | --- |
 | `build:web` | 多文件 `dist/` | 任意静态服务器，也直接兼容 B站 Toy |
 | `build:toy` | `dist/` 压成 `toy.zip` | B站 Toy 上传 |
-| `build:html` | 单个 `dist/index.html`，约 3.6 MB | 双击离线打开，或塞进 iframe、webview |
-| `build:xhs` | `dist/` 压成 `xhs.zip`，约 1.6 MB | 小红书小工具 |
+| `build:html` | 单个 `dist/index.html` | 双击离线打开，或塞进 iframe、webview |
+| `build:xhs` | `dist/` 压成 `xhs.zip` | 小红书小工具 |
 
 四种产物共用一份 `dist/`，跑完只剩一种。
 
@@ -23,13 +24,9 @@ B站 Toy 把页面跑在 `/toy/<slug>/` 子路径下，所以 `build:web` 产出
 
 小红书的规范更硬：经典脚本，不许有 `type="module"` 或 `import`；不许任何外链字体；运行时不发请求；`index.html` 必须在 zip 根目录。设计上本来就没有外链，字体是自托管的资源圆体，四种产物都不发外部请求，这一条反而不难满足。
 
-## 声音不落盘
+## 划过哪些格子
 
-12 个音是 C 大调音阶，从 C4 到 G5，与背景的《睡衣派对》同调。声音由 Web Audio 现场合成，仓库里没有音频素材，只有合成本身的参数。
-
-音阶同调带来一个好处：怎么敲都在调上。玩家不需要懂音乐，胡乱划拉也出不了难听的组合。
-
-画面切 12 个分区，3 行乘 4 档音高，横向纵向滑过去会连奏。点一下对齐到 8 分音符，也可以在设置里关掉吸附，要的就是那种不齐的手感。键盘 24 键，`QWER` `ASDF` `ZXCV` 是本音，上排高一个八度。
+画面分成 4 列、6 行，每格对应一段固定采样。快速划过屏幕时，浏览器可能只上报起点和终点。把两个点连成线段，依次找出它穿过的格子，才能让中间的声音也跟着响起。
 
 ## 让它自己动
 

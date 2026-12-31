@@ -1,16 +1,21 @@
 ---
 import Picture from "./Picture.astro";
-import type { CollectionEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
 
 interface Props {
-  items: CollectionEntry<"entries">[];
-  href: (id: string) => string;
+  items: {
+    href: string;
+    title: string;
+    description: string;
+    publishedAt: Date | undefined;
+    thumbnail?: ImageMetadata | undefined;
+  }[];
   heading?: "h2" | "h3";
   dense?: boolean;
 }
 
-const { items, href, heading: Heading = "h2", dense = false } = Astro.props;
-const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
+const { items, heading: Heading = "h2", dense = false } = Astro.props;
+const years = Map.groupBy(items, ({ publishedAt }) => publishedAt?.getUTCFullYear());
 ---
 
 <div class:list={["tile", "years", { dense }]}>
@@ -20,24 +25,26 @@ const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
         {year}
       </span>
       <ul class="entries">
-        {entries.map(({ id, data }) => {
-          const picture = dense ? undefined : (data.thumbnail ?? data.cover);
-          return (
-            <li>
-              <a href={href(id)}>
-                <div>
-                  <Heading class="display">{data.title}</Heading>
-                  <p>{data.description}</p>
-                </div>
-                {picture && (
-                  <span class="picture" style={`view-transition-name: cover-${id}`}>
-                    <Picture image={picture} alt="" widths={[220, 440, 660]} sizes="(min-width: 48rem) 224px, 96px" />
-                  </span>
-                )}
-              </a>
-            </li>
-          );
-        })}
+        {entries.map(({ href, title, description, thumbnail }) => (
+          <li>
+            <a href={href}>
+              <div>
+                <Heading class="display">{title}</Heading>
+                <p>{description}</p>
+              </div>
+              {thumbnail && (
+                <span class="picture">
+                  <Picture
+                    image={thumbnail}
+                    alt=""
+                    widths={[120, 224, 320, 448, 672]}
+                    sizes="(min-width: 48rem) 224px, 96px"
+                  />
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   ))}
@@ -65,7 +72,7 @@ const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: var(--pad);
     padding: 1rem var(--inset);
     border-radius: calc(var(--radius) - 0.5rem);
     text-decoration: none;
@@ -77,7 +84,7 @@ const years = Map.groupBy(items, ({ data }) => data.publishedAt?.getFullYear());
   .picture {
     flex: none;
     overflow: clip;
-    width: 6rem;
+    width: min(6rem, 26vw);
     aspect-ratio: 1;
     border-radius: var(--radius-inner);
   }

@@ -1,4 +1,5 @@
 ---
+import { islePaper } from "../../data/articles";
 import { getImage } from "astro:assets";
 import Picture from "../../components/Picture.astro";
 import harbor from "../../assets/isle/dawn.webp";
@@ -42,10 +43,11 @@ const scene = "俯瞰汐港，路面、台阶、木栈桥和水面分处不同�
   title={`${isleName} · 技术白皮书`}
   description="从一句英文点单看美丽岛如何模拟居民、核对报价、记录练习，并在浏览器中渲染体素世界、保存进度和支持离线游玩。"
   type="article"
+  publishedAt={islePaper.publishedAt}
   updatedAt={updatedAt}
   image={{ src: social.src, width: 1200, height: 630, alt: "从上空看清晨的汐港与码头" }}
 >
-  <Masthead title="美丽岛的运行原理">
+  <Masthead title={islePaper.title}>
     <p class="edition">
       技术白皮书 <time datetime={date}>{date.replaceAll("-", " / ")}</time>
     </p>

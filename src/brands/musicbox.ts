@@ -6,7 +6,7 @@ import type { Brand } from "./brand";
 
 export const musicboxLinks = {
   home: musicbox.home,
-  notes: `${musicbox.home}notes/`,
+  notes: musicbox.notes,
   toy: "https://www.bilibili.com/toy/mb/index.html",
   scoreCredits: "/musicbox/credits.txt",
   web: import.meta.env.PUBLIC_MUSICBOX_WEB_READY === "false" ? undefined : "https://musicbox.shao.fun/",
@@ -36,7 +36,7 @@ export const musicboxBrand: Brand = {
   themeColor: "#0b0604",
   nav: [
     { href: `${musicboxLinks.home}#listen`, label: "试听", minor: true },
-    { href: `${musicboxLinks.home}#controls`, label: "操作", minor: true },
+    { href: `${musicboxLinks.home}#workshop`, label: "制曲", minor: true },
     { href: musicboxLinks.notes, label: "机芯与声音" },
     { href: "/", label: "shao.fun" },
   ],

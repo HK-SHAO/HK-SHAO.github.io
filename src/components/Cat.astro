@@ -60,7 +60,7 @@ const { reflected = false } = Astro.props;
         <stop stop-color="#eedfbf" />
         <stop offset="1" stop-color="#f6ebd0" />
       </linearGradient>
-      <linearGradient id="cat-tail" x2="0" y1="0" y2="1">
+      <linearGradient id="cat-tail-fur" x2="0" y1="0" y2="1">
         <stop stop-color="#f8efd6" />
         <stop offset="1" stop-color="#e4d5b0" />
       </linearGradient>
@@ -96,7 +96,7 @@ const { reflected = false } = Astro.props;
               <path
                 id="cat-tail"
                 d="M163.2 61.8C169.6 46.7 169.4 28.9 178.8 15.6C185.3 6.3 194.6 0 207 0C228 0 245 17 245 38C245 61.4 238.8 84.2 227.4 104.8C216 125.4 201.5 143.9 182 158.5C162.5 173.1 144.5 182 115.5 188C88 190.5 63.9 192.5 38 192.5C17 192.5 0 185.5 0 164.5C0 143.5 17 126.5 38 126.5C56.5 124 71.3 121.7 88 116.5C104.8 111.3 123.1 109.4 135 100.5C146.9 91.6 153.4 80.6 159 70.5C160.5 67.8 162 64.8 163.2 61.8Z"
-                fill="url(#cat-tail)"
+                fill="url(#cat-tail-fur)"
               />
             </g>
           </g>
@@ -185,12 +185,20 @@ const { reflected = false } = Astro.props;
 <script>
   for (const cat of document.querySelectorAll<SVGElement>("[data-cat]")) {
     const pool = cat.closest<HTMLElement>(".poolside");
-    if (!pool) continue;
+    const button = cat.closest("button");
+    if (!pool || !button) continue;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const reset = () => {
+      button.disabled = reduced.matches;
+      pool.classList.remove("hopping");
+    };
+    reset();
+    reduced.addEventListener("change", reset);
     let frame = 0;
     addEventListener(
       "pointermove",
       ({ clientX, clientY }) => {
-        if (pool.classList.contains("away")) return;
+        if (button.disabled || pool.classList.contains("away")) return;
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
           const { left, top, width, height } = cat.getBoundingClientRect();
@@ -204,7 +212,7 @@ const { reflected = false } = Astro.props;
       { passive: true },
     );
     const rings = pool.querySelectorAll(".ring");
-    cat.addEventListener("click", () => pool.classList.add("hopping"));
+    button.addEventListener("click", () => pool.classList.add("hopping"));
     rings[rings.length - 1]?.addEventListener("animationend", () => pool.classList.remove("hopping"));
   }
 </script>
@@ -215,11 +223,8 @@ const { reflected = false } = Astro.props;
     width: 100%;
     height: auto;
     overflow: visible;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
   .reflected {
-    cursor: auto;
     transform: scaleY(-1);
   }
   .surface {

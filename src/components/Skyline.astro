@@ -21,23 +21,21 @@ const skies = [
       <Picture
         image={wide}
         portrait={tall}
-        portraitWidths={[780, 1080, 1440]}
-        widths={[1440, 2160, 2880]}
-        sizes="100vw"
+        portraitWidths={[400, 640, 780, 1080, 1440]}
+        widths={[960, 1440, 2160, 2880]}
+        sizes="(min-width: 100rem) 1600px, 100vw"
         alt=""
         loading="lazy"
         fetchpriority="high"
       />
     </div>
   ))}
-  <script is:inline>
-    document
-      .querySelector(`[data-sky="${document.documentElement.dataset.themeResolved}"] img`)
-      ?.setAttribute("loading", "eager");
-  </script>
 </div>
 
 <script>
+  document
+    .querySelector(`[data-sky="${document.documentElement.dataset.themeResolved}"] img`)
+    ?.setAttribute("loading", "eager");
   const load = () => {
     for (const image of document.querySelectorAll<HTMLImageElement>("[data-sky] img")) image.loading = "eager";
   };
@@ -48,7 +46,7 @@ const skies = [
 <style>
   .skyline {
     aspect-ratio: 4 / 5;
-    max-height: calc(100svh - 7rem);
+    max-height: max(22rem, 100svh - 7rem);
     width: 100%;
   }
   .sky {
@@ -81,10 +79,10 @@ const skies = [
   @media (min-width: 48rem) {
     .skyline {
       aspect-ratio: 2;
-      max-height: calc(100svh - 9rem);
+      max-height: max(min(46vw, 46rem), 100svh - 9rem);
     }
     img {
-      object-position: 50% 32%;
+      object-position: 50% 65%;
     }
   }
   @media (prefers-reduced-motion: no-preference) {

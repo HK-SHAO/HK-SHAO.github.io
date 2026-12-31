@@ -17,6 +17,7 @@ export const siteBrand: Brand = {
   footer: {
     links: [
       { href: "/links/", label: "友链" },
+      { href: "/privacy/", label: "隐私" },
       { href: "/license/", label: "版权" },
       { href: "/rss.xml", label: "RSS" },
     ],

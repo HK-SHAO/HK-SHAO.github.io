@@ -4,47 +4,58 @@ import Icon from "../Icon.astro";
 
 interface Props {
   src: string;
+  href?: string;
   title: string;
   label: string;
-  open?: boolean;
-  ratio?: string;
   scale?: number;
 }
 
-const { src, title, label, open = false, ratio = "16 / 9", scale = 1 } = Astro.props;
+const { src, href = src, title, label, scale = 1 } = Astro.props;
 ---
 
-<details class="demo" {...(open ? { open: true } : {})} style={`--ratio: ${ratio}; --scale: ${scale}`}>
-  <summary>
-    <Caret />
-    <span>{label}</span>
-    <a
-      class="open pressable"
-      href={src}
-      target="_blank"
-      rel="noreferrer"
-      title="新窗口打开"
-      aria-label={`${title}，新窗口打开`}
-      data-demo-open
-    >
-      <Icon name="external" />
-    </a>
-  </summary>
-  <div class="stage">
-    <iframe src={src} title={title} loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe>
-  </div>
-</details>
+<div class="demo" style={`--scale: ${scale}`}>
+  <details>
+    <summary>
+      <Caret />
+      {label}
+    </summary>
+    <div class="stage">
+      <template>
+        <iframe src={src} title={title} allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </template>
+      <noscript>
+        <a href={href}>打开{title}</a>
+      </noscript>
+    </div>
+  </details>
+  <a
+    class="open pressable"
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    title="新窗口打开"
+    aria-label={`${title}，新窗口打开`}
+  >
+    <Icon name="external" />
+  </a>
+</div>
 
 <script>
-  for (const link of document.querySelectorAll("a[data-demo-open]")) {
-    const stop = (event: Event) => event.stopPropagation();
-    link.addEventListener("pointerdown", stop);
-    link.addEventListener("click", stop);
+  for (const demo of document.querySelectorAll<HTMLDetailsElement>(".demo details")) {
+    const stage = demo.querySelector(".stage")!;
+    const frame = stage.querySelector("template")!;
+    const sync = () => {
+      if (!demo.open) stage.querySelector("iframe")?.remove();
+      else if (!stage.querySelector("iframe")) stage.append(frame.content.cloneNode(true));
+    };
+    demo.addEventListener("toggle", sync);
+    if (demo.open) sync();
   }
 </script>
 
 <style>
   .demo {
+    position: relative;
     overflow: clip;
     margin-block: 2rem;
     border-radius: var(--radius-inner);
@@ -55,23 +66,26 @@ const { src, title, label, open = false, ratio = "16 / 9", scale = 1 } = Astro.p
     align-items: center;
     gap: 0.6em;
     min-height: 3.5rem;
-    padding-inline: 1.25rem 0.35rem;
+    margin-inline-end: calc(var(--tap) + 0.5rem);
+    padding-inline: 1.25rem 0.5rem;
     font-size: var(--text-ui);
     font-weight: 650;
   }
-  summary > span {
-    flex: 1;
+  summary:focus-visible {
+    outline-offset: -0.1875rem;
   }
   .open {
+    position: absolute;
+    top: calc((3.5rem - var(--tap)) / 2);
+    right: 0.35rem;
     display: grid;
     place-items: center;
-    flex: none;
     width: var(--tap);
     height: var(--tap);
     color: var(--muted);
   }
   .stage {
-    aspect-ratio: var(--ratio);
+    aspect-ratio: 16 / 9;
     overflow: hidden;
   }
   iframe {

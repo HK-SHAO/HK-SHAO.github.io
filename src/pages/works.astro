@@ -4,11 +4,12 @@ import Masthead from "../components/Masthead.astro";
 import WorkTile from "../components/WorkTile.astro";
 import YearList from "../components/YearList.astro";
 import Page from "../layouts/Page.astro";
-import { getFeatured, getWorks } from "../utils/content";
-import { featuredWorks, workHref } from "../utils/work-routes";
+import { getFeatured, getWorks, workSummary } from "../utils/content";
+import { featuredWorks } from "../utils/work-routes";
 
-const featured = await getFeatured();
-const rest = (await getWorks()).filter(({ id }) => !featuredWorks.includes(id));
+const works = await getWorks();
+const featured = getFeatured(works);
+const rest = works.filter(({ id }) => !featuredWorks.includes(id));
 const pictured = rest.filter(({ data }) => data.cover);
 const listed = rest
   .filter(({ data }) => !data.cover)
@@ -23,7 +24,7 @@ const listed = rest
       <WorkTile work={work} heading="h2" size="small" />
     ))}
   </div>
-  <YearList items={listed} href={workHref} dense />
+  <YearList items={listed.map(workSummary)} dense />
 </Page>
 
 <style>

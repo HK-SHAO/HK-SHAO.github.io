@@ -45,11 +45,23 @@ export function graphMatrix({ nodes, edges }: Graph) {
 function isGraph(value: unknown): value is Graph {
   if (!value || typeof value !== "object") return false;
   const { version, revision, nodes, edges } = value as Record<string, unknown>;
-  if (typeof version !== "string" || typeof revision !== "string" || !Array.isArray(nodes) || !Array.isArray(edges))
+  if (
+    typeof version !== "string" ||
+    !version ||
+    typeof revision !== "string" ||
+    !revision ||
+    !Array.isArray(nodes) ||
+    !nodes.length ||
+    !Array.isArray(edges)
+  )
     return false;
   const kinds = ["source", "build", "asset", "package", "test"];
-  if (!nodes.every((node: GraphNode | null) => node && typeof node.id === "string" && kinds.includes(node.kind)))
-    return false;
+  const ids = new Set<string>();
+  for (const node of nodes) {
+    if (!node || typeof node.id !== "string" || !node.id || ids.has(node.id) || !kinds.includes(node.kind))
+      return false;
+    ids.add(node.id);
+  }
   const isIndex = (index: unknown) =>
     typeof index === "number" && Number.isInteger(index) && index >= 0 && index < nodes.length;
   return edges.every(
@@ -58,6 +70,7 @@ function isGraph(value: unknown): value is Graph {
       edge.length === 3 &&
       isIndex(edge[0]) &&
       isIndex(edge[1]) &&
+      typeof edge[2] === "string" &&
       Object.hasOwn(edgeLabels, edge[2]),
   );
 }

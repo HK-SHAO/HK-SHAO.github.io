@@ -7,7 +7,7 @@ import { getPosts } from "../../utils/content";
 const posts = await getPosts();
 ---
 
-<Page title="文章" description="烧风的文章">
+<Page title="文章" description="烧风的技术文章与项目白皮书，记录实时渲染、声音合成、游戏模拟和机器学习。">
   <Masthead title="文章" poster />
-  <YearList items={posts} href={(id) => `/blog/${id}/`} />
+  <YearList items={posts} />
 </Page>

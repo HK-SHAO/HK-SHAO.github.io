@@ -33,7 +33,7 @@ interface Props {
 }
 
 const AVATAR = { src: "/icon-512.png", width: 512, height: 512, alt: "烧风（HK-SHAO）" };
-const canonical = new URL(Astro.url.pathname, site.url);
+const canonical = new URL(Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname, site.url);
 const {
   brand = siteBrand,
   title = site.title,
@@ -44,13 +44,13 @@ const {
   updatedAt,
   tags = [],
   noindex = false,
-  alternates = brand.id === "site" ? [{ lang: site.language, href: canonical.pathname }] : [],
+  alternates = brand.id === "site" && !noindex ? [{ lang: site.language, href: canonical.pathname }] : [],
   alternateLocale,
   contacts = true,
 } = Astro.props;
 const social = image ?? AVATAR;
 const socialUrl = new URL(social.src, site.url);
-const socialAlt = social.alt ?? `${title}封面`;
+const socialAlt = social.alt ?? title;
 const pageTitle = brand.id !== "site" || title === site.title ? title : `${title} · ${site.name}`;
 const themed = followsTheme(brand);
 const font = brand.id === "isle" || brand.id === "musicbox" ? serif : sans;
@@ -72,7 +72,7 @@ const font = brand.id === "isle" || brand.id === "musicbox" ? serif : sans;
     )}
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     {brand.id === "site" && <Analytics />}
-    <meta name="generator" content={Astro.generator} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="author" content={site.author} />
     <meta name="description" content={description} />
     <meta

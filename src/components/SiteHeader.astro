@@ -67,6 +67,7 @@ const current = (href: string) => {
 
 <style>
   .site-header {
+    container-type: inline-size;
     position: absolute;
     z-index: 10;
     inset-inline: 0;
@@ -94,14 +95,14 @@ const current = (href: string) => {
   }
   .brand {
     flex: none;
-    gap: 0.5rem;
-    padding-inline: 0.5rem;
+    gap: 0.5em;
+    padding-inline: 0.5em;
     text-decoration: none;
     white-space: nowrap;
   }
   .brand:has(span),
   .brand:has(img + img) {
-    padding-inline-end: 0.9rem;
+    padding-inline-end: 0.9em;
   }
   .brand span {
     font-weight: 700;
@@ -112,7 +113,7 @@ const current = (href: string) => {
   }
   nav {
     min-width: 0;
-    padding: 0.25rem;
+    padding: 4px;
   }
   nav a {
     display: flex;
@@ -145,35 +146,35 @@ const current = (href: string) => {
   }
   @media (max-width: 47.99rem) {
     .site-header {
-      font-size: 0.875rem;
+      font-size: min(0.875rem, 4.5vw);
     }
     nav a {
-      padding-inline: 0.6rem;
+      padding-inline: 0.68em;
     }
   }
-  @media (max-width: 26rem) {
+  @container (max-width: 25rem) {
     .site-header :is(.minor, small) {
       display: none;
     }
   }
-  @media (max-width: 23rem) {
+  @container (max-width: 22rem) {
     nav a {
-      padding-inline: 0.45rem;
+      padding-inline: 0.5em;
     }
     nav a :global(svg),
     .brand img + img {
       display: none;
     }
     .site-header .brand:has(img + img) {
-      padding-inline-end: 0.5rem;
+      padding-inline-end: 0.5em;
     }
   }
-  @media (max-width: 30rem) {
+  @container (max-width: 29rem) {
     .site-header .brand:not(:has(img + img)) span {
       display: none;
     }
     .site-header .brand:not(:has(img + img)) {
-      padding-inline: 0.5rem;
+      padding-inline: 0.5em;
     }
   }
   @media (min-width: 48rem) {

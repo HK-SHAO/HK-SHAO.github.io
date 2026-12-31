@@ -13,7 +13,7 @@ const { image, alt = "", caption, morph } = Astro.props;
 ---
 
 <figure class="tile cover" style={morph && `view-transition-name: cover-${morph}`}>
-  <Picture image={image} alt={alt} widths={[780, 1200, 1600]} sizes="(min-width: 48rem) 42vw, 100vw" priority />
+  <Picture image={image} alt={alt} widths={[420, 780, 1200, 1600]} sizes="(min-width: 48rem) 42vw, 100vw" priority />
   {caption && <figcaption class="chip">{caption}</figcaption>}
 </figure>
 

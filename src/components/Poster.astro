@@ -49,23 +49,25 @@ const Tag = href ? "a" : "div";
       style={position && `object-position: ${position}`}
     />
   </span>
-  <span class:list={["label", "chip", { raised }]}>
+  <div class:list={["label", "chip", { raised }]}>
     <Heading class="display">
       <slot name="prefix" />
       {title}
     </Heading>
     {text && <p>{text}</p>}
-  </span>
+  </div>
 </Tag>
 
 <style>
   .poster {
+    container-type: inline-size;
     display: grid;
     aspect-ratio: var(--ratio);
     text-decoration: none;
   }
   .poster > * {
     grid-area: 1 / 1;
+    min-width: 0;
     min-height: 0;
   }
   .picture {
@@ -94,6 +96,11 @@ const Tag = href ? "a" : "div";
     margin-top: 0.2rem;
     font-size: var(--text-ui);
     line-height: 1.55;
+  }
+  @container (max-width: 15rem) {
+    .label p {
+      display: none;
+    }
   }
   a:focus-visible {
     outline-offset: -0.1875rem;

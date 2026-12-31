@@ -2,6 +2,19 @@
   <slot />
 </div>
 
+<script>
+  const scrollers = document.querySelectorAll<HTMLElement>(".prose :is(.katex-display, table, pre)");
+  if (scrollers.length) {
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+        else target.removeAttribute("tabindex");
+      }
+    });
+    for (const element of scrollers) observer.observe(element);
+  }
+</script>
+
 <style is:global>
   .prose {
     width: 100%;
@@ -92,7 +105,7 @@
     background: var(--surface);
     box-shadow: inset 0.2rem 0 var(--water-2);
   }
-  .prose pre:focus-visible {
+  .prose :is(pre, table, .katex-display):focus-visible {
     outline-offset: -0.1875rem;
   }
   .prose img {

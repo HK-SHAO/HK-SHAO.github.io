@@ -11,21 +11,36 @@ interface Props {
 const { src, alt = "", title } = Astro.props;
 ---
 
-{typeof src === "string" || src.format === "svg" || src.format === "gif" ? (
-  <img
-    src={typeof src === "string" ? src : src.src}
-    alt={alt}
-    title={title}
-    loading="lazy"
-    decoding="async"
-    {...(typeof src === "string" ? {} : { width: src.width, height: src.height })}
-  />
+{typeof src === "string" ? (
+  <img {src} {alt} {title} loading="lazy" decoding="async" />
 ) : (
-  <Picture
-    image={src}
-    alt={alt}
-    title={title}
-    widths={[480, 800, 1300, src.width]}
-    sizes="(min-width: 48rem) 40.5rem, 100vw"
-  />
+  <a href={src.src} aria-label={`查看原图，${alt}`}>
+    {src.format === "svg" || src.format === "gif" ? (
+      <img
+        src={src.src}
+        alt={alt}
+        title={title}
+        loading="lazy"
+        decoding="async"
+        width={src.width}
+        height={src.height}
+      />
+    ) : (
+      <Picture
+        image={src}
+        alt={alt}
+        title={title}
+        widths={[400, 720, 1000, 1300]}
+        sizes="(min-width: 48rem) 40.5rem, 100vw"
+      />
+    )}
+  </a>
 )}
+
+<style>
+  a {
+    display: block;
+    cursor: zoom-in;
+    border-radius: var(--radius-inner);
+  }
+</style>

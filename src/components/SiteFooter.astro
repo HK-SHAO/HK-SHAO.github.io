@@ -9,34 +9,25 @@ interface Props {
 }
 
 const { brand, contacts } = Astro.props;
+const year = new Date().getFullYear();
 ---
 
 <footer>
   {contacts && <Contacts />}
   <div class="tile meta">
-    <p>
-      {brand.footer.note ? (
-        <span>{brand.footer.note}</span>
-      ) : (
-        brand.id === "site" && (
-          <>
-            <span>
-              © {new Date().getFullYear()} {site.name} {site.alias}
-            </span>
-            <a href={`https://icp.gov.moe/?keyword=${site.icp}`} target="_blank" rel="noreferrer">
-              萌ICP备{site.icp}号
-            </a>
-          </>
-        )
-      )}
-    </p>
-    <p>
+    <span>
+      © {year} {brand.siteName} {site.alias}
+    </span>
+    <a class="filing" lang="zh-CN" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+      {site.icp}
+    </a>
+    <div class="links">
       {brand.footer.links.map(({ href, label, hreflang }) => (
         <a href={href} hreflang={hreflang}>
           {label}
         </a>
       ))}
-    </p>
+    </div>
   </div>
 </footer>
 
@@ -50,31 +41,45 @@ const { brand, contacts } = Astro.props;
     padding: var(--grout) var(--edge) calc(var(--grout) + var(--safe-bottom));
   }
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1.5rem;
+    display: grid;
+    justify-items: center;
     padding: 0.75rem var(--pad);
     color: var(--muted);
     font-size: var(--text-meta);
   }
-  p {
+  .links {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0 1.25rem;
-  }
-  p:empty {
-    display: none;
   }
   :is(a, span) {
     display: inline-flex;
     align-items: center;
-    min-height: var(--tap);
   }
   a {
-    min-width: 1.75rem;
+    min-height: var(--tap);
     text-decoration: none;
     transition: color var(--quick) var(--ease);
+  }
+  .filing {
+    grid-row: 3;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 48rem) {
+    .meta {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+    }
+    span {
+      justify-self: start;
+    }
+    .filing {
+      grid-row: auto;
+    }
+    .links {
+      justify-self: end;
+    }
   }
   @media (hover: hover) and (pointer: fine) {
     a:hover {

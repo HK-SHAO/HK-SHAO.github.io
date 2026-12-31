@@ -1,4 +1,5 @@
 ---
+import { voxpoolPaper } from "../../data/articles";
 import Picture from "../../components/Picture.astro";
 import backrooms from "../../assets/voxpool/maps/backrooms.webp";
 import light from "../../assets/voxpool/maps/cornell.webp";
@@ -100,6 +101,7 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
   title={title}
   description={description}
   type="article"
+  publishedAt={voxpoolPaper.publishedAt}
   image={{
     src: share.src,
     width: share.width,
@@ -108,7 +110,7 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
   }}
   contacts={false}
 >
-  <Masthead title="泳池里的光">
+  <Masthead title={voxpoolPaper.title}>
     <p class="lead">池边多了一座红色跳台，池底就多了一道阴影。阳光照到台面上，为什么连背光的白瓷砖也会泛红？</p>
     <Cover slot="media" image={metal} alt="红色金属球映出池壁和周围的彩球" />
   </Masthead>
@@ -232,6 +234,10 @@ const description = "在天光水院搭起一座跳台，观察 VOXPOOL 怎样�
           <p>
             浏览器会分别协商 HDR 和 Display P3，并实际提交画面验证配置。开启 VHS 滤镜后，渲染器先生成 4∶3
             的信号，再模拟色度延迟和画面畸变。准星和截图都以最终画面为准。
+          </p>
+          <p>
+            主页的泳池短片由独立场景实时渲染。切换世界时，画面过渡保留 HDR
+            亮度。世界列表里的缩略图则单独生成，换一块屏幕打开存档时，预览不会带上旧屏幕的输出设置。
           </p>
         </section>
         <section id="interaction">

@@ -1,6 +1,7 @@
 ---
 import Picture from "../../components/Picture.astro";
 import audition from "../../assets/musicbox/audition.mp3?url";
+import workshop from "../../assets/musicbox/workshop.webp";
 import closed from "../../assets/musicbox/closed.webp";
 import heroTall from "../../assets/musicbox/hero-tall.webp";
 import hero from "../../assets/musicbox/hero.webp";
@@ -14,11 +15,11 @@ import { musicbox } from "../../utils/work-routes";
 const controls = [
   {
     name: "上弦",
-    instruction: "按住盒身右侧钥匙的一端，拖动钥匙上弦。拨杆在「开始」位置时，发条就会带动滚筒。",
+    instruction: "拖动盒身右侧的钥匙上弦。也可以轻点钥匙按钮，一次上半圈。",
     key: "W",
   },
   { name: "开盒", instruction: "轻点木盖就能看见机芯。点玻璃罩可以将它抬起，露出控制演奏的拨杆。", key: "L" },
-  { name: "选曲", instruction: "点抽屉拉手或盒盖内侧的曲目卡。选定曲目后，机芯就会换上对应的滚筒。", key: "T" },
+  { name: "选曲", instruction: "点曲名、抽屉拉手或盒盖里的曲目卡。选好曲子，机芯就会换上对应的滚筒。", key: "T" },
 ];
 
 const selections = [
@@ -32,15 +33,15 @@ const selections = [
 <Page
   brand={musicboxBrand}
   title="音乐盒 Music Box · 烧风 HK-SHAO"
-  description="一只可以在浏览器里上弦的音乐盒。转动钥匙，听黄铜滚筒拨响钢制音梳，也可以从曲目卡选一首，看机芯换上另一只滚筒。"
+  description="上弦，听黄铜滚筒拨响钢制音梳。从 30 首曲目中挑一首，或在制曲工坊为自己做一只滚筒。"
   image={musicboxSocial}
 >
-  <section class="tile stage" aria-labelledby="musicbox-title" data-musicbox-preview>
+  <section class="tile stage" aria-labelledby="musicbox-title" data-musicbox-preview={Astro.site?.origin}>
     <div class="cover" style={`view-transition-name: cover-${musicbox.id}`}>
       <Picture
         image={hero}
         portrait={heroTall}
-        portraitWidths={[780, 1110, 1440]}
+        portraitWidths={[420, 780, 1110, 1440]}
         alt="深红木盒的盒盖已经打开，盖内是曲目卡，黄铜滚筒和钢制音梳在玻璃罩下。"
         widths={[1200, 1800, 2700]}
         sizes="100vw"
@@ -76,7 +77,7 @@ const selections = [
         全屏打开
       </a>
       <a class="quiet-link" href={links.toy}>
-        去 B 站，把听过的曲子记入榜单
+        在 B 站打开聆听簿
       </a>
     </p>
   )}
@@ -93,6 +94,7 @@ const selections = [
     <div>
       <h2 id="listen-title">友谊地久天长</h2>
       <p>苏格兰传统曲调，17 秒</p>
+      <p role="status" data-audition-status></p>
     </div>
     <audio controls preload="none" src={audition}></audio>
   </section>
@@ -139,8 +141,27 @@ const selections = [
           </div>
         ))}
       </dl>
-      <p>拖动桌面可以换个角度观察。滚动滚轮或用双指捏合就能拉近看机芯。</p>
+      <p>拖动桌面旋转视角，双指捏合或滚动滚轮缩放，双击回到原位。</p>
     </div>
+  </section>
+
+  <section class="duo workshop" id="workshop" aria-labelledby="workshop-title">
+    <div class="tile padded">
+      <h2 id="workshop-title">制曲工坊</h2>
+      <p>从曲目卡进入工坊。横着看时间，竖着找音高。点一下格子，钉上一枚音钉。同一列的音会一起响。</p>
+      <p>
+        点「循环播放」边听边改。满意了就选「装入八音盒」，看自己的滚筒转起来。关掉页面前，记得把曲目保存在这台设备上。
+      </p>
+      <Button href={links.web ?? links.toy}>{links.web ? "打开完整版" : "在 B 站打开"}</Button>
+    </div>
+    <a class="tile" href={workshop.src}>
+      <Picture
+        image={workshop}
+        alt="放大制曲工坊的音钉谱，第一拍上放着三枚音钉"
+        widths={[480, 780, 1200, 1560]}
+        sizes="(min-width: 48rem) 56vw, 100vw"
+      />
+    </a>
   </section>
 
   <section class="tile padded repertoire" aria-labelledby="repertoire-title">
@@ -170,8 +191,10 @@ const selections = [
   const status = stage?.querySelector<HTMLElement>("[data-preview-status]");
   const exit = stage?.querySelector<HTMLButtonElement>("[data-preview-exit]");
 
-  if (stage && start && status && exit) mountPreview(stage, start, status, exit);
-  if (button && audio) mountAudition(button, audio);
+  if (stage?.dataset.musicboxPreview === location.origin && start && status && exit)
+    mountPreview(stage, start, status, exit);
+  const feedback = audition?.querySelector<HTMLElement>("[data-audition-status]");
+  if (button && audio && feedback) mountAudition(button, audio, feedback);
 
   function mountPreview(stage: HTMLElement, start: HTMLAnchorElement, status: HTMLElement, exit: HTMLButtonElement) {
     const url = new URL(start.href);
@@ -239,7 +262,7 @@ const selections = [
     });
   }
 
-  function mountAudition(button: HTMLButtonElement, audio: HTMLAudioElement) {
+  function mountAudition(button: HTMLButtonElement, audio: HTMLAudioElement, feedback: HTMLElement) {
     let frame = 0;
     button.hidden = false;
     audio.controls = false;
@@ -253,7 +276,19 @@ const selections = [
       button.setAttribute("aria-label", audio.paused ? "试听《友谊地久天长》" : "暂停");
       draw();
     };
-    button.addEventListener("click", () => (audio.paused ? void audio.play().catch(sync) : audio.pause()));
+    button.addEventListener("click", async () => {
+      if (!audio.paused) return audio.pause();
+      feedback.textContent = "";
+      if (audio.error) audio.load();
+      try {
+        await audio.play();
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          feedback.textContent = "试听暂时无法播放，请重试。";
+        }
+        sync();
+      }
+    });
     audio.addEventListener("play", sync);
     audio.addEventListener("pause", sync);
     audio.addEventListener("ended", () => {
@@ -288,6 +323,27 @@ const selections = [
     font-size: var(--text-poster);
     line-height: 1;
     margin-inline-start: -0.04em;
+  }
+  @media (max-width: 47.99rem) {
+    .stage:not([data-playing]) {
+      min-height: clamp(34rem, 150vw, 48rem);
+    }
+    .stage .cover {
+      position: absolute;
+      inset: 12% 0 7%;
+    }
+    .opening {
+      background: linear-gradient(var(--ground) 12%, transparent 44% 58%, var(--ground) 93%);
+    }
+    h1 {
+      font-size: min(26vw, clamp(4rem, 20vw, 7rem));
+    }
+    .player button {
+      width: clamp(3.75rem, 20vw, 5.5rem);
+    }
+    .player h2 {
+      font-size: clamp(1.5rem, 7.5vw, 2rem);
+    }
   }
   .opening p.display {
     margin-bottom: 1.25rem;
@@ -353,9 +409,15 @@ const selections = [
     align-items: center;
     gap: var(--pad);
   }
-  .player p {
+  .player p:not(:empty) {
     margin-top: 0.35rem;
     color: var(--muted);
+  }
+  audio[controls] {
+    max-width: 100%;
+  }
+  .player:has(audio[controls]) {
+    flex-wrap: wrap;
   }
   .player button {
     flex: none;
@@ -394,6 +456,27 @@ const selections = [
 
   .controls {
     --duo: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .workshop {
+    --duo: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .workshop > div {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 1.25rem;
+  }
+  .workshop p {
+    max-width: 26em;
+    color: var(--muted);
+  }
+  .workshop a {
+    display: grid;
+    align-items: center;
+    background: #f3e7ce;
+  }
+  .workshop img {
+    width: 100%;
   }
   .movement {
     display: grid;

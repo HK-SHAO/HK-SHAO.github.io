@@ -2,12 +2,12 @@
 title: 这个站点的构建
 description: 静态生成的个人站：内容一套 MDX，主题与构建脚本分开。
 publishedAt: 2026-09-15
-updatedAt: 2026-12-30
+updatedAt: 2026-12-31
 tags: [Astro, Vite+, Static Site]
 visibility: unlisted
 ---
 
-页面在构建时生成 HTML。没有服务端接口，没有数据库。运行时只有主题切换，以及按需加载的评论与统计。
+页面在构建时生成 HTML。没有服务端接口，没有数据库。主题切换、图集、试听等交互在浏览器里完成。
 
 ## 为什么是静态
 
@@ -27,7 +27,7 @@ visibility: public
 ---
 ```
 
-`visibility`：`public` 出现在列表、RSS 与 sitemap；`unlisted` 可直链、不列出；`excluded` 不编译。日期手写，不从 git 推断。
+公开条目进入对应列表和站点地图。`unlisted` 只保留直链，`excluded` 不生成条目页。文章列表和 RSS 共用一份数据，包含公开博文和三个项目的技术文章。
 
 标签只有两个保留键：`Work` 归作品页，`Page` 归独立页面，其余都是纯展示标签。保留键在加载期归一化，trim、忽略大小写去重、折叠成规范写法。语义只在 `tags.ts` 一处定义。
 
@@ -47,8 +47,8 @@ visibility: public
 
 ## 运行时第三方
 
-评论用 Giscus，进了视口再加载脚本。生产环境有 Google Analytics。B 站视频用官方 iframe，不另包播放器。
+点「加载评论」才会连接 Giscus。访问统计默认关闭，可在[隐私设置](/privacy/)里开启。B 站视频用官方播放器。
 
 ## 取舍
 
-主题与内容分开：改令牌不动 MDX，写文章不碰构建脚本。经历、奖项写在 `src/data/profile.ts`，关于与简历引用同一份。
+改主题只需改样式，写文章无需改构建脚本。经历、奖项写在 `src/data/profile.ts`，关于与简历引用同一份。

@@ -25,7 +25,7 @@ export interface Brand {
   appTitle?: string;
   themeColor: { light: string; dark: string } | string;
   nav: BrandLink[];
-  footer: { note?: string; links: BrandLink[] };
+  footer: { links: BrandLink[] };
 }
 
 export const followsTheme = ({ themeColor }: Brand) => typeof themeColor !== "string";

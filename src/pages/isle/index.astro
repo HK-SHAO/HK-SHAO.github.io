@@ -74,7 +74,7 @@ const original = (alt: string) => `查看原图，${alt}`;
       <p>用英语过日子的小镇游戏</p>
     </div>
     <div class="play">
-      <Button tone="bright" href={islePlayUrl}>登岛</Button>
+      <Button tone="bright" href={islePlayUrl}>去 B 站登岛</Button>
       <Button tone="glass" href="#film" aria-label={`看视频，${isleFilm.spoken}`}><Icon name="play" />看视频</Button>
     </div>
   </Hero>
@@ -86,9 +86,9 @@ const original = (alt: string) => `查看原图，${alt}`;
     <Film />
     <div class="tile padded after">
       <Actions>
-        <Button href={islePlayUrl}>轮到你了，登岛</Button>
+        <Button href={islePlayUrl}>去 B 站登岛</Button>
         <a class="quiet-link" href={isleFilm.href}>
-          去 B 站点赞、投币
+          在 B 站看视频
         </a>
       </Actions>
     </div>
@@ -187,23 +187,19 @@ const original = (alt: string) => `查看原图，${alt}`;
     />
     <div class="padded">
       <h2 id="hardware-title">
-        美丽岛
+        美丽岛的
         <br />
-        要上岸了
+        专属硬件
       </h2>
-      <p>
-        一款专属硬件，即将在 B 站众筹。
-        <br />
-        先关注烧风，开始时就能看到。
-      </p>
-      <Button tone="bright" href={site.profiles.bilibili}>去 B 站关注</Button>
+      <p>硬件设计和众筹进度会在 B 站更新。</p>
+      <Button tone="bright" href={site.profiles.bilibili}>查看烧风的动态</Button>
     </div>
   </section>
 
   <section id="guide" class="duo guide" aria-labelledby="guide-title">
     <div class="tile padded entry">
       <h2 id="guide-title">游玩指南</h2>
-      <Button href={islePlayUrl}>登岛</Button>
+      <Button href={islePlayUrl}>去 B 站登岛</Button>
     </div>
     <div class="tile padded">
       <Rows>
@@ -231,15 +227,15 @@ const original = (alt: string) => `查看原图，${alt}`;
         <div>
           <dt>自由对话</dt>
           <dd>
-            点自己的角色打开手账，在 <span lang="en">Settings → AI conversations</span> 填入自己的 DeepSeek 密钥。打开{" "}
-            <span lang="en">Play offline</span> 可暂停联网服务，继续本地对话。口述需要设备支持和麦克风权限。
+            登录 B 站即可使用平台提供的
+            AI，无需密钥。每日共享额度用完后，游戏切换到本地对话，北京时间零点恢复。口述需要设备支持和麦克风权限。
           </dd>
         </div>
         <div>
           <dt>保存和换设备</dt>
           <dd>
-            进度保存在本机。换设备前，在 <span lang="en">Settings</span> 里选 <span lang="en">Export backup</span>{" "}
-            导出文件，再用 <span lang="en">Restore backup</span> 恢复。游戏大版本更新后，旧存档和旧备份可能无法读取。
+            进度默认保存在当前设备。换设备或清理数据前，点自己的角色打开手账，在 <span lang="en">Settings</span>{" "}
+            里将岛屿备份到 B 站账号。
           </dd>
         </div>
       </Rows>
@@ -260,12 +256,14 @@ const original = (alt: string) => `查看原图，${alt}`;
   .invitation {
     position: relative;
     justify-self: center;
-    width: 46vw;
+    width: min(90%, max(46vw, 11em));
     margin-top: calc(var(--bar-clear) + 0.75rem);
     text-align: center;
   }
   h1 span {
     display: block;
+    max-width: 46vw;
+    margin-inline: auto;
     aspect-ratio: 304 / 90;
     font-size: 0;
     background: var(--ink);
@@ -274,12 +272,14 @@ const original = (alt: string) => `查看原图，${alt}`;
   .invitation p {
     margin-top: 0.35rem;
     font-weight: 650;
-    white-space: nowrap;
+    text-wrap: balance;
   }
   .play {
     position: relative;
     place-self: end center;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--grout);
     margin-bottom: var(--pad);
   }

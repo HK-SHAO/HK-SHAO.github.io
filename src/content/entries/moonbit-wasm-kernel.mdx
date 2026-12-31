@@ -2,6 +2,7 @@
 title: MoonBit 内核接入浏览器：ABI 与内存
 description: 把数值内核编译成 WASM 之后，宿主和内核之间要先谈好数据怎么走、内存什么时候失效。
 publishedAt: 2026-09-15
+updatedAt: 2026-12-31
 tags: [MoonBit, WASM, DSP, Engineering]
 visibility: unlisted
 ---
@@ -41,7 +42,7 @@ if (abi !== KERNEL_ABI) throw new Error("stale kernel module");
 
 ## 门禁
 
-内核和 TypeScript 参照实现跑同一份输入，比较整条数值链的输出，并要求总耗时低于实时的 `0.05×`。当前四档实测约 `0.007 / 0.006 / 0.005 / 0.002×` 实时。绝对时间随机器变，所以判定看同一轮里的比值。
+内核和 TypeScript 参照实现跑同一份输入，比较整条数值链的输出，并要求总耗时低于实时的 `0.05×`。2026 年 9 月的四档实测约 `0.007 / 0.006 / 0.005 / 0.002×` 实时。绝对时间随机器变，所以判定看同一轮里的比值。
 
 白盒测试覆盖 FFT 往返、Parseval 关系、计划尺寸和池生命周期。这些是能证的；不能证的靠门禁卡住。
 

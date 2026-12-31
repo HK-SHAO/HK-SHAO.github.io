@@ -2,7 +2,8 @@
 title: 扩散模型是如何工作的
 description: 从数学原理出发，推一遍去噪扩散概率模型的前向与反向过程。
 publishedAt: 2022-10-28
-updatedAt: 2022-12-12
+updatedAt: 2026-12-31
+thumbnail: ./media/score-based-sde-overview.webp
 tags: [Diffusion, Machine Learning, Math]
 commentTerm: blog/w/how-diffusion-models-work
 ---
@@ -13,31 +14,27 @@ import Invert from "../../../components/mdx/Invert.astro";
 
 <Callout>
 
-本文翻译自 AI Summer 的工作人员 Sergios Karagiannakos, Nikolas Adaloglou 等几人发布的一篇文章，原文是 [How diffusion models work: the math from scratch | AI Summer (theaisummer.com)](https://theaisummer.com/diffusion-models/)
+本文译自 Sergios Karagiannakos 和 Nikolas Adaloglou 在 AI Summer 发表的 [How diffusion models work: the math from scratch](https://theaisummer.com/diffusion-models/)。文中的模型与实验以 2022 年的原文为准，原文及引用插图的权利归各自作者所有。
 
 </Callout>
 
-![diffusion-models.png](./media/diffusion-models.webp)
+![扩散模型概览，包含加噪与去噪、潜空间网络和采样轨迹](./media/diffusion-models.webp)
 
 ## 译者前言
 
-基于生成对抗网络 GANs 的 AI 生成图像往年在互联网不温不热，但就在最近这几个月， Open AI 于 2022 年 4 月初发布的 DALL-E 2 (基于 GPT Model)，以及 stability.ai 于 2022 年 8 月底发布的 Stable Diffusion (基于 Diffusion Models)，其生成的照片、画作的效果让人乍舌，随即引发了一股新的互联网 AI 创作热潮。
+2022 年，DALL·E 2 和 Stable Diffusion 让越来越多人开始用文字生成图像。最吸引我的问题是，给一张图片不断加噪，直到只剩一片雪花，模型还能从中学到什么？
 
-引发这一系列热潮的便是 [Novel AI](https://novelai.net/) 于 2022 年 10 月初发布的，能够画各种精致二次元风格图片的 NovelAI Diffusion (基于 Stable Diffusion) 一下子把 AI 绘画推向风口浪尖。无数乐子人蜂拥而至，甚至有黑客把 Novel AI 的官网源码和模型全部扒了下来。 AI 创作数量极快，乍一看都很精致，而这些 “AI Based” 作品正在以一种极快的速度挤压创作者的空间，随即引发的便是关于伦理道德和法律的一系列疑问。
-
-但是本文暂不讨论伦理道德等方面的问题（也许之后会写一篇文章讨论），仅仅先从技术角度和数学原理上简要介绍效果出众、“秒杀” GANs 且改变了人们对原本 AI 绘画认知的 Diffusion Models 的数学原理。
+下面从加噪的概率分布出发，推导模型如何学习反向去噪，再看采样时怎样一步步生成图像。
 
 ## 扩散模型是什么？
 
-扩散模型 (Diffusion Models) 是一种新型的、先进的生成模型，可以生成各种高分辨率图像。在 OpenAI, Nvidia 和 Google 成功地训练了大规模的模型后，扩散模型已经吸引了很多人的注意。基于扩散模型的架构有 GLIDE, DALLE-2, Imagen 和 完全开源的 Stable Diffusion。
+扩散模型通过学习逆转加噪过程来生成数据。GLIDE、DALL·E 2、Imagen 和 Stable Diffusion 都用到了这类模型。
 
-其背后的原理是什么？
-
-在这篇文章，我们将从基本原理开始挖掘。目前已经有许多不同的基于扩散模型的架构，我们将重点讨论其中最突出的一个，即由 [Sohl-Dickstein et al](https://arxiv.org/abs/1503.03585) 和 [Ho. et al 2020](https://arxiv.org/abs/2006.11239) 提出的去噪扩散概率模型 (DDPM, denoising diffusion probabilistic model)。其它各种方法将不会具体讨论，如 Stable Diffusion 和 score-based models。
+本文以 [Sohl-Dickstein 等人](https://arxiv.org/abs/1503.03585) 和 [Ho 等人](https://arxiv.org/abs/2006.11239) 的工作为基础，重点推导去噪扩散概率模型（DDPM），再简要介绍潜空间扩散和基于得分的方法。
 
 <Callout>
 
-扩散模型与之前所有的生成方法有着本质的区别。直观地说，它们旨在将图像生成过程（采样）分解为许多小的“去噪”步骤
+直观地说，扩散模型把生成图像的过程（采样）分解成许多小的去噪步骤。
 
 </Callout>
 
@@ -63,7 +60,7 @@ $$
 q(\mathbf{x}_t \vert \mathbf{x}_{t-1}) = \mathcal{N}(\mathbf{x}_t; \boldsymbol{\mu}_t=\sqrt{1 - \beta_t} \mathbf{x}_{t-1}, \boldsymbol{\Sigma}_t = \beta_t\mathbf{I})
 $$
 
-![forward-diffusion.png](./media/forward-diffusion.webp)
+![正向扩散中，清晰人像逐步混入噪声，最后接近纯噪声](./media/forward-diffusion.webp)
 
 <Center>
 前向扩散过程
@@ -121,7 +118,7 @@ $$
 
 方差参数 $\beta_t$ 可以固定为一个常数，也可以选择作为 $T$ 时间段的一个时间表。事实上，人们可以定义一个方差表，它可以是线性的、二次的、余弦的等等。最初的 DDPM 作者利用了一个从 $\beta_1= 10^{-4}$ 到 $\beta_T = 0.02$ 增加的线性时间表。 [Nichol et al. 2021](https://arxiv.org/abs/2102.09672) 的研究表明，采用余弦时间表效果更好。
 
-![variance-schedule.png](./media/variance-schedule.webp)
+![两种方差调度下，相同步数的图像保留了不同程度的细节](./media/variance-schedule.webp)
 
 <Center>
 分别来自线性（上面）和余弦时间表（下面）的潜伏样本
@@ -144,7 +141,7 @@ $$
 p_\theta(\mathbf{x}_{t-1} \vert \mathbf{x}_t) = \mathcal{N}(\mathbf{x}_{t-1}; \boldsymbol{\mu}_\theta(\mathbf{x}_t, t), \boldsymbol{\Sigma}_\theta(\mathbf{x}_t, t))
 $$
 
-![reverse-diffusion.png](./media/reverse-diffusion.webp)
+![反向扩散从噪声出发，逐步得到清晰人像](./media/reverse-diffusion.webp)
 
 <Center>
 反向扩散过程
@@ -177,13 +174,13 @@ $$
 \end{aligned}
 $$
 
-我们来分析一下这些内容：
+上式分成三部分。
 
-1. $\mathbb{E}_{q(x_1 \vert x_0)} [\log p_{\theta} (\mathbf{x}_0 \vert \mathbf{x}_1)]$ 可以当作是一个重建项 (reconstruction term)，类似于变量自动编码器 ELBO 中的那个。在 [Ho et al 2020](https://arxiv.org/abs/2006.11239) 的研究中，这一项是用一个单独的解码器学习的。
-2. $D_{KL}(q(\mathbf{x}_T \vert \mathbf{x}_0) \vert\vert p(\mathbf{x}_T))$ 显示了 $\mathbf{x}_T$ 与标准高斯是多么的相似。注意到，整个项都没有可训练的参数，因此，训练过程这个项会被忽略。
-3. 最后的第三项 $\sum_{t=2}^T L_{t-1}$ 也表示为 $L_t$，描述了期望的去噪步骤 $p_{\theta}(\mathbf{x}_{t-1} \vert \mathbf{x}_t)$ 与近似项 $q(\mathbf{x}_{t-1} \vert \mathbf{x}_t, \mathbf{x}_0)$ 之间的差异。
+1. $L_0$ 是重建项，类似于变分自编码器中的重建目标。[Ho 等人](https://arxiv.org/abs/2006.11239) 用离散解码器建模这一步。
+2. $L_T$ 衡量最后一步的加噪分布与标准高斯分布之间的差异。固定噪声调度后，这一项没有可训练参数，可以在优化时略去。
+3. 其余各项 $L_{t-1}$ 衡量模型学习的去噪分布 $p_{\theta}(\mathbf{x}_{t-1} \vert \mathbf{x}_t)$ 与真实后验 $q(\mathbf{x}_{t-1} \vert \mathbf{x}_t, \mathbf{x}_0)$ 之间的差异。
 
-很明显，通过 ELBO，最大化的可能性可以归结为学习去噪步骤 $L_t$。
+因此，优化这个下界的关键在于学习每一步如何去噪。
 
 <Callout>
 
@@ -259,7 +256,7 @@ $$
 
 <Invert>
 
-![training-sampling-ddpm.png](./media/training-sampling-ddpm.webp)
+![DDPM 训练与采样的伪代码对照](./media/training-sampling-ddpm.webp)
 
 </Invert>
 
@@ -280,7 +277,7 @@ DDPMs 的训练和采样算法
 
 <Invert>
 
-![unet.png](./media/unet.webp)
+![U-Net 的下采样、上采样和同尺度跳跃连接](./media/unet.webp)
 
 </Invert>
 
@@ -347,7 +344,7 @@ $$
 
 <Invert>
 
-![classifier-guidance.png](./media/classifier-guidance.webp)
+![在每一步采样中加入分类器梯度的算法](./media/classifier-guidance.webp)
 
 </Invert>
 
@@ -397,7 +394,7 @@ $$
 
 [Ho et al. 2021](https://arxiv.org/abs/2106.15282) 引入了级联扩散模型，以努力产生高保真的图像。级联扩散模型包括一个由许多连续扩散模型组成的管道，生成分辨率越来越高的图像。每个模型通过连续地对图像进行上采样并增加更高分辨率的细节，生成一个比前一个质量更好的样本。为了生成一个图像，我们从每个扩散模型中依次取样。
 
-![cascade-diffusion.png](./media/cascade-diffusion.webp)
+![低分辨率图像经多级超分辨率模型逐步放大](./media/cascade-diffusion.webp)
 
 <Center>
 级联扩散模型管道
@@ -428,7 +425,7 @@ $$
 
 <Invert>
 
-![stable-diffusion.png](./media/stable-diffusion.webp)
+![编码器将图像压入潜空间，条件信息引导 U-Net 去噪，解码器还原图像](./media/stable-diffusion.webp)
 
 </Invert>
 
@@ -482,7 +479,7 @@ $$
 
 因此，添加噪声是使 DDPM 和基于评分的模型都能工作的关键。
 
-![score-based.png](./media/score-based.webp)
+![从数据样本学习得分向量场，再通过朗之万动力学采样](./media/score-based.webp)
 
 <Center>
 基于评分的生成模型与评分匹配以及 Langevin 动力学
@@ -507,7 +504,7 @@ $$
 
 我们不使用有限数量的噪声分布来扰动数据，而是使用连续的分布，这些分布根据扩散过程随时间演变。这个过程由一个规定的随机微分方程 (SDE) 来模拟，它不依赖于数据，也没有可训练的参数。通过逆转这个过程，我们可以生成新的样本。
 
-![score-sde.png](./media/score-sde.webp)
+![正向随机微分方程将猫的照片变成噪声，反向方程从噪声生成照片](./media/score-sde.webp)
 
 <Center>
 通过随机微分方程 (SDE) 进行基于评分的生成性建模
@@ -550,7 +547,7 @@ $$
 
 </Callout>
 
-![score-based-sde-overview.png](./media/score-based-sde-overview.webp)
+![正向扩散与反向生成时，样本轨迹和概率密度随时间变化](./media/score-based-sde-overview.webp)
 
 <Center>
 通过 SDEs 进行基于评分的生成性建模的概述

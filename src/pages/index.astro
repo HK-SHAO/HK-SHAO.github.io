@@ -1,5 +1,6 @@
 ---
-import Contacts from "../components/Contacts.astro";
+import { getImage } from "astro:assets";
+import wall from "../assets/home/wall-day.webp";
 import FeaturedWorks from "../components/FeaturedWorks.astro";
 import Icon from "../components/Icon.astro";
 import Poolside from "../components/Poolside.astro";
@@ -8,10 +9,10 @@ import Skyline from "../components/Skyline.astro";
 import YearList from "../components/YearList.astro";
 import Page from "../layouts/Page.astro";
 import { site } from "../site.config";
-import { getFeatured, getPosts } from "../utils/content";
+import { getFeatured, getPosts, getWorks } from "../utils/content";
 
-const works = await getFeatured();
-const featured = [...works.slice(1), ...works.slice(0, 1)];
+const cover = await getImage({ src: wall, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 88 });
+const featured = getFeatured(await getWorks());
 const posts = (await getPosts()).slice(0, 3);
 const personSchema = {
   "@context": "https://schema.org",
@@ -24,23 +25,22 @@ const personSchema = {
 };
 ---
 
-<Page contacts={false}>
+<Page image={{ src: cover.src, width: 1200, height: 630, alt: "泳池里的红墙上，阳光穿过「烧风」两个字" }}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   <Skyline />
   <Poolside cat stacked>
     <div class="padded statement">
       <h1>
-        <span class="visually-hidden">烧风，</span>在浏览器里造泳池、音乐盒，
+        <span class="visually-hidden">我是烧风。</span>我在浏览器里搭泳池，
         <br />
-        和一座说英语的小岛。
+        做音乐盒，也造了一座岛。
       </h1>
-      <a class="news pressable" href="/isle/#hardware">
-        美丽岛的专属硬件，即将在 B 站众筹
+      <a class="explore pressable" href="#works-title">
+        看看作品
         <Icon name="arrow" />
       </a>
     </div>
   </Poolside>
-  <Contacts />
   <section aria-labelledby="works-title">
     <SectionHead id="works-title">作品<a class="quiet-link" slot="aside" href="/works/">
         全部作品
@@ -53,7 +53,7 @@ const personSchema = {
         全部文章
       </a>
     </SectionHead>
-    <YearList items={posts} href={(id) => `/blog/${id}/`} heading="h3" />
+    <YearList items={posts} heading="h3" />
   </section>
 </Page>
 
@@ -63,19 +63,19 @@ const personSchema = {
     flex-direction: column;
     align-items: start;
     justify-content: space-between;
-    gap: 2.5rem;
+    gap: 1.5rem;
     position: relative;
   }
   h1 {
-    font-size: min(var(--text-page), (100vw - 2 * var(--edge) - 2 * var(--pad)) / 13.2);
+    font-size: min(var(--text-page), (100vw - 2 * var(--edge) - 2 * var(--pad)) / 11.5);
     line-height: 1.4;
-    white-space: nowrap;
+    text-wrap: pretty;
   }
-  .news {
+  .explore {
     display: inline-flex;
     align-items: center;
     gap: 0.6em;
-    min-height: var(--tap);
+    min-height: 3rem;
     padding: 0.6rem 1.1rem;
     border-radius: var(--radius-inner);
     background: var(--coral);
@@ -86,7 +86,7 @@ const personSchema = {
     text-decoration: none;
   }
   @media (hover: hover) and (pointer: fine) {
-    .news:hover {
+    .explore:hover {
       background: #ff8069;
     }
   }
@@ -95,9 +95,9 @@ const personSchema = {
       min-height: clamp(20rem, 32vw, 34rem);
     }
     h1 {
-      font-size: min(var(--text-page), 4.55vw);
+      font-size: min(var(--text-page), 4.7vw);
     }
-    .news {
+    .explore {
       font-size: 1rem;
     }
   }

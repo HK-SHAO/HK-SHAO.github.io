@@ -49,7 +49,6 @@ export function voxpoolBrand(locale: Locale, paper = false): Brand {
           },
         ],
     footer: {
-      note: "VOXPOOL © 2026 HK-SHAO",
       links: [{ href: "/", label: `${t.author} · shao.fun`, hreflang: site.language }],
     },
   };

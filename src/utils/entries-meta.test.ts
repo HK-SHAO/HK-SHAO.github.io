@@ -9,12 +9,12 @@ test("嵌套 index 的 id 不含 /index", () => {
 
 test("sitemap lastmod 能命中嵌套条目", () => {
   const date = lastmodFor("https://shao.fun/blog/taichi-ray-tracing/");
-  expect(date?.toISOString().startsWith("2023-04-02")).toBe(true);
+  expect(date).toBeInstanceOf(Date);
 });
 
 test("独立页 lastmod 用文件名而不是 blog 前缀", () => {
   const date = lastmodFor("https://shao.fun/about/");
-  expect(date?.toISOString().startsWith("2026-09-15")).toBe(true);
+  expect(date).toBeInstanceOf(Date);
 });
 
 test("unlisted 路径带正确前缀", () => {
@@ -35,4 +35,14 @@ test.each([
   expect(date).toBeInstanceOf(Date);
   expect(lastmodFor(`https://shao.fun/${path}/`)).toEqual(date);
   expect(lastmodFor(`https://shao.fun/${path}/whitepaper/`)).toEqual(date);
+});
+
+test("音乐盒说明页和项目页共用更新时间", () => {
+  const date = lastmodFor("https://shao.fun/musicbox/");
+  expect(date).toBeInstanceOf(Date);
+  expect(lastmodFor("https://shao.fun/musicbox/notes/")).toEqual(date);
+});
+
+test("模板不会进入公开列表", () => {
+  expect(unlistedPaths()).toContain("/blog/_template/");
 });

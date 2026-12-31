@@ -8,7 +8,6 @@
 }
 html {
   container-type: scroll-state;
-  min-width: 20rem;
   background: var(--ground);
   color: var(--ink);
   accent-color: var(--accent);
@@ -29,7 +28,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-autospace: normal;
   text-spacing-trim: trim-start;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 main {
   display: grid;

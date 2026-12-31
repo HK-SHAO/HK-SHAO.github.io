@@ -1,11 +1,14 @@
 ---
 title: 频谱图能存回多少声音
-description: 紧凑模式丢掉的相位靠重建，可逆模式把相位写进 PNG，两种模式各有各的边界。
+description: 比较紧凑图与保留相位的 PNG，看看转发、压缩和编辑会损失多少细节。
 publishedAt: 2026-09-15
+updatedAt: 2026-12-31
 tags: [DSP, FFT, STFT, Audio]
 visibility: unlisted
 cover: ../../assets/works/atools.webp
 ---
+
+以下实验使用 2026 年 9 月的编码器。新版留声已支持 16 位幅度和相位，窗口最大为 4096 个采样点。参数见[图像格式规范](https://github.com/HK-SHAO/atools/blob/main/docs/format-spec.md)。
 
 Spectrogram 常被当成一张图看。它其实是一份采样矩阵：横轴是帧，纵轴是频点，每个像素是一次 STFT 之后的某个频率分量。看得懂这张图，就能把它变回声音。问题只剩一个：存多少才够。
 
@@ -53,7 +56,7 @@ Spectrogram 常被当成一张图看。它其实是一份采样矩阵：横轴�
 
 MoonBit 内核接手高频、形状稳定、能在同一块线性内存里连续跑完的部分：FFT、STFT 帧操作、PGHI、RTISI-LA 与元数据位流。图片 DOM、Web Audio、格式路由和低频控制留在 TypeScript。这条线避免为了几毫秒收益引入跨线程复制、对象生命周期或第二套业务规则。
 
-格式本身冻结了：图片元数据数组的第一个元素是版本号，字段只增不改、永不重排。今天做出来的图，以后任何版本都还能读出来。
+图片元数据数组的第一个元素是版本号。解码器先读取版本，再选择对应的处理路径。
 
-- 作品：[留声 · 频谱](/works/atools/)
+- 作品：[留声 Spectrum](/works/atools/)
 - 源码：[HK-SHAO/atools](https://github.com/HK-SHAO/atools)

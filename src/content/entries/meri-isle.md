@@ -1,7 +1,8 @@
 ---
 title: 美丽岛 Meri Isle
-description: 一款用英语生活的体素模拟游戏。在汐港认识 30 位岛民，试着点单、找工作，聊完再练一遍没说顺的话。
-updatedAt: 2026-12-26
+description: 在汐港用英语点单、面试，和岛上的居民交朋友。
+publishedAt: 2026-11-26
+updatedAt: 2026-12-31
 cover: ../../assets/isle/harbor.webp
 tags: [Work, Game, Language Learning]
 website: https://isle.shao.fun

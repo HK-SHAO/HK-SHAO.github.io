@@ -2,19 +2,62 @@
 import { site } from "../site.config";
 ---
 
-{import.meta.env.PROD && (
-  <script is:inline define:vars={{ id: site.analytics }}>
+<script is:inline define:vars={{ id: site.analytics, production: import.meta.env.PROD }}>
+  function enabled() {
+    try {
+      return localStorage.getItem("analytics") === "yes";
+    } catch {
+      return false;
+    }
+  }
+
+  const analyticsActive = production && enabled() && !new URLSearchParams(location.search).has("giscus");
+  if (analyticsActive) {
     window.dataLayer = [];
     window.gtag = function () {
       dataLayer.push(arguments);
     };
     gtag("js", new Date());
-    gtag("config", id);
-    const load = () => {
-      const script = document.createElement("script");
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-      document.head.append(script);
-    };
-    addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(load), { once: true });
-  </script>
-)}
+    gtag("config", id, {
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer.split(/[?#]/)[0],
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const script = document.createElement("script");
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    document.head.append(script);
+  }
+
+  function syncPreference() {
+    const allowed = enabled();
+    if (analyticsActive) window[`ga-disable-${id}`] = !allowed;
+    const input = document.querySelector("[data-analytics]");
+    if (input) input.checked = allowed;
+  }
+
+  addEventListener("storage", ({ key }) => {
+    if (key === "analytics" || key === null) syncPreference();
+  });
+  addEventListener("pageshow", ({ persisted }) => {
+    if (persisted) syncPreference();
+  });
+
+  addEventListener("DOMContentLoaded", () => {
+    const input = document.querySelector("[data-analytics]");
+    if (!input) return;
+    input.checked = enabled();
+    input.disabled = false;
+    input.addEventListener("change", () => {
+      try {
+        if (input.checked) localStorage.setItem("analytics", "yes");
+        else localStorage.removeItem("analytics");
+        syncPreference();
+        location.reload();
+      } catch {
+        input.checked = enabled();
+        document.querySelector("[data-feedback]").textContent = "浏览器禁用了本地存储，无法保存选择。";
+      }
+    });
+  });
+</script>
