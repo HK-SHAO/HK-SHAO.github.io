@@ -1,0 +1,131 @@
+---
+import "./lab.css";
+import { outline } from "./corners";
+const shape = outline(Math.log2(3), 100, 100, 50)
+  .map(([x, y]) => [x.toFixed(2), y.toFixed(2)].join(","))
+  .join(" ");
+---
+
+<figure class="continuity" id="superellipse-demo" aria-label="小米标志外形的几何示意">
+  <div class="silhouettes">
+    <div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" />
+      </svg>
+      旧版方形
+    </div>
+    <div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points={shape} />
+      </svg>
+      <output for="exponent">新版 · n = 3</output>
+    </div>
+    <div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="50" />
+      </svg>
+      圆形 · n = 2
+    </div>
+  </div>
+  <div class="tools" hidden>
+    <label>
+      指数 n<input id="exponent" type="range" min="2" max="8" step=".1" value="3" />
+    </label>
+    <button class="primary">回到 n = 3</button>
+  </div>
+  <svg class="graph" role="img" aria-label="中央轮廓顶部的曲率，横轴从顶点左侧到右侧"></svg>
+  <small>只比较外轮廓。蓝线表示中央图形顶部的曲率，红点对应正上方。</small>
+</figure>
+<script>
+  import { curvature, outline } from "./corners";
+  import { dot, label, path, plot, sample } from "./plot";
+  const root = document.getElementById("superellipse-demo")!;
+  const input = root.querySelector("input")!;
+  root.querySelector<HTMLElement>(".tools")!.hidden = false;
+  const paint = plot(root, (w, h) => {
+    const n = input.valueAsNumber;
+    const Y = (k: number) => h - 23 - (h - 46) * k;
+    const line = sample(200, (t) => {
+      const x = Math.abs(t - 0.5) * 0.8;
+      const y = (1 - x ** n) ** (1 / n);
+      return [18 + (w - 24) * t, Y(curvature(n, x, y))] as const;
+    });
+    const x = w / 2 + 6;
+    return (
+      label(0, 11, "曲率", "start") +
+      label(x, h - 3, "顶点") +
+      [0, 1]
+        .map(
+          (v) =>
+            label(8, Y(v) + 4, v) +
+            path(
+              [
+                [18, Y(v)],
+                [w - 6, Y(v)],
+              ],
+              "var(--line)",
+              1,
+            ),
+        )
+        .join("") +
+      path(
+        [
+          [x, 14],
+          [x, Y(0)],
+        ],
+        "var(--teeth)",
+        1,
+        true,
+      ) +
+      path(line) +
+      dot(x, Y(curvature(n, 0, 1)))
+    );
+  });
+  function update() {
+    paint();
+    const n = input.valueAsNumber;
+    root.querySelector("polygon")!.setAttribute("points", outline(Math.log2(n), 100, 100, 50).join(" "));
+    root.querySelector("output")!.value = (n === 3 ? "新版 · " : "") + "n = " + n;
+  }
+  input.oninput = update;
+  root.querySelector("button")!.onclick = () => {
+    input.value = "3";
+    update();
+  };
+</script>
+<style>
+  .graph {
+    height: 7.75rem;
+  }
+  .silhouettes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    font-size: var(--text-meta);
+  }
+  .silhouettes svg {
+    width: 100%;
+    max-width: 8.4rem;
+    margin: 1rem auto;
+    fill: #ff6900;
+  }
+  .tools[hidden] {
+    display: none;
+  }
+  label {
+    flex: 1;
+    white-space: nowrap;
+  }
+  small {
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+  @media (max-width: 26rem) {
+    .silhouettes {
+      gap: 0.65rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>

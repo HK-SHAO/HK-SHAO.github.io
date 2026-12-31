@@ -1,0 +1,125 @@
+---
+import "./lab.css";
+---
+
+<figure class="continuity" id="corner-demo" aria-label="圆弧和不同超椭圆的曲率" hidden>
+  <div class="choices" role="group" aria-label="圆角形状参数">
+    {["圆弧", "按钮", "面板", "图标"].map((name, i) => (
+      <button>
+        {name}
+        <small>{["1.00", "1.15", "1.30", "2.00"][i]}</small>
+      </button>
+    ))}
+  </div>
+  <div class="tools">
+    <span>红点是直边与圆角的接缝</span>
+    <label>
+      <input type="checkbox" checked />
+      叠加圆弧
+    </label>
+  </div>
+  <svg role="img" aria-label="左图放大右上角，右图是从入弯到出弯的曲率大小，灰色虚线对应同尺寸圆弧"></svg>
+  <div class="result" aria-live="polite"></div>
+</figure>
+<script>
+  import { profile } from "./corners";
+  import { choices, dot, ink, label, muted, path, plot, type Point } from "./plot";
+  const root = document.getElementById("corner-demo")!;
+  const reference = root.querySelector("input")!;
+  const notes = [
+    "G¹ · 刚一入弯，曲率就从 0 跳到 1/R，直到出弯才跳回 0。",
+    "G² · 按钮的曲率从零迅速升起，出弯时回到零。两端的台阶都消失了。",
+    "G² · 面板的轮廓更贴近直边，转弯集中在中间。曲率图两端没有台阶，斜率却很陡。",
+    "G³ · 图标的曲率图在两端几乎贴着横轴起落。中间的峰值超过了圆弧的两倍。",
+  ];
+  const circle = profile(1);
+  let selected = circle;
+  const paint = plot(root, (w, h) => {
+    const ref = reference.checked && selected !== circle;
+    const size = Math.min(w * 0.406, h - 47),
+      r = size * 0.72;
+    const l = (w * 0.43 - size) / 2,
+      top = (h - size) / 2 + 9,
+      cx = l + size - r,
+      cy = top + r;
+    function outline(data: typeof circle): Point[] {
+      return [[l, top], ...data.map(({ x, y }): Point => [cx + r * x, cy - r * y]), [cx + r, top + size]];
+    }
+    const line = outline(selected);
+    let html =
+      label(w * 0.215, 14, "右上角放大") +
+      `<polygon points="${[...line, [l, top + size]].join(" ")}" fill="var(--tint)"/>` +
+      path(
+        [
+          [cx, top],
+          [cx + r, top],
+          [cx + r, cy],
+          [cx, cy],
+          [cx, top],
+        ],
+        "var(--teeth)",
+        1,
+        true,
+      );
+    if (ref) html += path(outline(circle), muted, 1.7, true);
+    html += path(line, ink, 3.2) + dot(cx, top) + dot(cx + r, cy);
+    const start = w * 0.5 + 5,
+      end = w - 5;
+    const X = (s: number) => start + (end - start) * (0.15 + 0.7 * s);
+    const Y = (k: number) => h - 32 - ((h - 64) * k) / 2.65;
+    html += label((start + end) / 2, 14, "曲率大小 × R");
+    for (const v of [0, 1, 2])
+      html +=
+        path(
+          [
+            [start, Y(v)],
+            [end, Y(v)],
+          ],
+          "var(--line)",
+          1,
+        ) + label(start - 5, Y(v) + 4, v, "end");
+    if (ref)
+      html += path(
+        [
+          [X(0), Y(0)],
+          [X(0), Y(1)],
+          [X(1), Y(1)],
+          [X(1), Y(0)],
+        ],
+        muted,
+        1.5,
+        true,
+      );
+    html += path(
+      selected.map((p) => [X(p.s), Y(p.curvature)]),
+      ink,
+      2.6,
+    );
+    for (const t of [0, 1]) {
+      html +=
+        path([
+          [t ? end : start, Y(0)],
+          [X(t), Y(0)],
+        ]) +
+        dot(X(t), Y(0)) +
+        label(X(t), h - 10, t ? "出弯" : "入弯");
+      if (selected === circle) html += dot(X(t), Y(1));
+    }
+    return html;
+  });
+  choices(root.querySelector(".choices")!, 2, (i) => {
+    selected = i === 0 ? circle : profile([1, 1.15, 1.3, 2][i]!);
+    reference.disabled = i === 0;
+    root.querySelector(".result")!.textContent = notes[i]!;
+    paint();
+  });
+  reference.onchange = paint;
+</script>
+<style>
+  svg {
+    height: clamp(11rem, 44vw, 16.5rem);
+  }
+  label:has(:disabled) {
+    visibility: hidden;
+  }
+</style>

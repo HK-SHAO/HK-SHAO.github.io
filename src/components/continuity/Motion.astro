@@ -1,0 +1,280 @@
+---
+import "./lab.css";
+interface Props {
+  duck: ImageMetadata;
+}
+const { duck } = Astro.props;
+---
+
+<figure class="continuity" id="motion-demo" aria-label="同一时间内四种动效的起步与停止" hidden>
+  <div class="tools">
+    <div class="choices subject" role="group" aria-label="动效示例">
+      <button>小黄鸭</button>
+      <button>开关</button>
+    </div>
+    <span class="phase"></span>
+  </div>
+  <div class="tracks">
+    {["循环截段", "三次", "五次", "七次"].map((name, i) => (
+      <div class="track" style={`--series:var(--c${i})`}>
+        <span>
+          <b>C{["⁰", "¹", "²", "³"][i]}</b> {name}
+        </span>
+        <div class="rail">
+          <img alt="" width={duck.width} height={duck.height} src={duck.src} />
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="transport">
+    <button class="primary">播放</button>
+    <input type="range" min="0" max="1400" value="520" aria-label="时间轴，单位毫秒" />
+    <select aria-label="播放速度">
+      <option value="1">1×</option>
+      <option value=".5">0.5×</option>
+      <option value=".25" selected>
+        0.25×
+      </option>
+    </select>
+  </div>
+  <div class="choices derivative" role="group" aria-label="观察的物理量">
+    {["位置", "速度", "加速度", "加加速度"].map((item) => (
+      <button>{item}</button>
+    ))}
+  </div>
+  <svg role="img" aria-label="四条动效曲线，竖虚线标出出发和到达，空心圆标出本阶新出现的跳变"></svg>
+  <div class="result" aria-live="polite"></div>
+</figure>
+<script>
+  import { choices, dot, label, muted, path, plot, sample, seam } from "./plot";
+  const notes = [
+    "位置都接上了。灰线在起步前是水平的，起步时突然倾斜，折角意味着速度跳变。",
+    "灰线一出发就有速度。其余三条都从零出发，最后回到零。紫线在起步处还有一个折角。",
+    "紫线起步时加速度从 0 跳到 6。蓝线和绿线从零升起，刹停时也回到零。",
+    "蓝线在起步时从 0 跳到 60。绿线在两端都接回零，起步和停止时连加速度的变化率也连续。",
+  ];
+  function value(i: number, t: number, d: number) {
+    const a = 2 * Math.PI;
+    if (i === 0)
+      return [
+        t + 0.042 * Math.sin(a * t),
+        1 + 0.042 * a * Math.cos(a * t),
+        -0.042 * a * a * Math.sin(a * t),
+        -0.042 * a ** 3 * Math.cos(a * t),
+      ][d]!;
+    const u = t * (1 - t);
+    if (i === 1) return [t * t * (3 - 2 * t), 6 * u, 6 - 12 * t, -12][d]!;
+    if (i === 2) return [t ** 3 * (10 + t * (6 * t - 15)), 30 * u * u, 60 * u * (1 - 2 * t), 60 * (1 - 6 * u)][d]!;
+    return [
+      t ** 4 * (35 + t * (-84 + t * (70 - 20 * t))),
+      140 * u ** 3,
+      420 * u * u * (1 - 2 * t),
+      840 * u * (1 - 5 * u),
+    ][d]!;
+  }
+  const root = document.getElementById("motion-demo")!;
+  const rails = root.querySelectorAll<HTMLElement>(".rail");
+  const time = root.querySelector("input")!;
+  const rate = root.querySelector("select")!;
+  const play = root.querySelector<HTMLButtonElement>(".primary")!;
+  const phase = root.querySelector<HTMLElement>(".phase")!;
+  const svg = root.querySelector("svg")!;
+  let derivative = 2,
+    elapsed = time.valueAsNumber,
+    frame = 0,
+    last = 0,
+    initial = true;
+  const x = (t: number, w: number) => 31 + ((w - 40) * (t + 0.2)) / 1.4;
+  function position() {
+    const t = (elapsed - 200) / 1000;
+    const u = Math.max(0, Math.min(1, t));
+    time.valueAsNumber = elapsed;
+    phase.textContent = t < 0 ? "出发前" : t > 1 ? "已停稳" : t.toFixed(2) + " 秒";
+    rails.forEach((rail, i) => rail.style.setProperty("--position", String(value(i, u, 0))));
+    svg.querySelector("g")!.setAttribute("transform", `translate(${x(t, svg.clientWidth)} 0)`);
+  }
+  const paint = plot(root, (w, h) => {
+    const d = derivative,
+      step = [0.5, 1, 4, 30][d]!,
+      low = d > 1 ? -step * 2 : 0,
+      high = [1, 2.5, 8, 60][d]!;
+    const X = (t: number) => x(t, w);
+    const Y = (v: number) => h - 25 - ((h - 39) * (v - low)) / (high - low);
+    let out = "";
+    for (let v = low; v <= high; v += step)
+      out +=
+        label(24, Y(v) + 4, v, "end") +
+        path(
+          [
+            [X(-0.2), Y(v)],
+            [X(1.2), Y(v)],
+          ],
+          "var(--line)",
+          1,
+        );
+    for (const t of [0, 1])
+      out +=
+        path(
+          [
+            [X(t), 7],
+            [X(t), h - 22],
+          ],
+          muted,
+          1,
+          true,
+        ) + label(X(t), h - 4, t ? "到达" : "起步");
+    rails.forEach(
+      (_, i) =>
+        (out += path(
+          sample(150, (t) => [X(t), Y(value(i, t, d))]),
+          `var(--c${i})`,
+          2.2,
+        )),
+    );
+    for (const t of [0, 1]) {
+      const base = Y(d === 0 ? t : 0);
+      out += path(
+        [
+          [X(t), base],
+          [X(t ? 1.2 : -0.2), base],
+        ],
+        muted,
+      );
+      if (d) {
+        const color = `var(--c${d - 1})`;
+        out += dot(X(t), Y(value(d - 1, t, d)), 3.6, "var(--well)", color) + dot(X(t), Y(0), 3.6, "var(--well)", color);
+      }
+    }
+    return (
+      out +
+      `<g transform="translate(${X((elapsed - 200) / 1000)} 0)">${
+        path(
+          [
+            [0, 5],
+            [0, h - 20],
+          ],
+          seam,
+          1.6,
+        ) + dot(0, 5, 3.2, seam, "none")
+      }</g>`
+    );
+  });
+  choices(root.querySelector(".subject")!, 0, (i) => root.classList.toggle("switches", i === 1));
+  choices(root.querySelector(".derivative")!, derivative, (i) => {
+    derivative = i;
+    root.querySelector(".result")!.textContent = notes[i]!;
+    paint();
+  });
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = elapsed >= 1400 ? "重播" : "播放";
+  }
+  function tick(now: number) {
+    elapsed = Math.min(1400, elapsed + (now - last) * Number(rate.value));
+    last = now;
+    position();
+    if (elapsed >= 1400) pause();
+    else frame = requestAnimationFrame(tick);
+  }
+  play.onclick = () => {
+    if (frame) return pause();
+    if (initial || elapsed >= 1400) elapsed = 0;
+    initial = false;
+    last = performance.now();
+    play.textContent = "暂停";
+    frame = requestAnimationFrame(tick);
+  };
+  time.oninput = () => {
+    initial = false;
+    elapsed = time.valueAsNumber;
+    pause();
+    position();
+  };
+  position();
+</script>
+<style>
+  #motion-demo {
+    --c0: light-dark(#526979, #adbfcb);
+    --c1: light-dark(#95449f, #e0a2ea);
+    --c2: var(--plot);
+    --c3: light-dark(#007565, #5bdec6);
+  }
+  .subject {
+    min-width: 9.5rem;
+  }
+  .track {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: center;
+    gap: 0.4rem;
+    height: 3.2rem;
+    font-size: var(--text-meta);
+  }
+  b {
+    font: 650 1rem var(--font-mono);
+    color: var(--series);
+  }
+  .rail {
+    height: 0.18rem;
+    margin-inline: 1.25rem;
+    position: relative;
+    background: linear-gradient(to right, var(--series) calc(var(--position) * 100%), var(--line) 0);
+  }
+  .track .rail img {
+    position: absolute;
+    left: calc(var(--position) * 100%);
+    top: 50%;
+    transform: translate(-50%, -76%);
+    width: 3rem;
+    border-radius: 0;
+    background: none;
+  }
+  .switches .rail {
+    width: 3.2rem;
+    height: 1.4rem;
+    margin: auto;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--series) calc(var(--position) * 100%), var(--tint-deep));
+    corner-shape: round;
+  }
+  .switches img {
+    display: none;
+  }
+  .switches .rail::before {
+    content: "";
+    position: absolute;
+    height: 1.19rem;
+    width: 1.89rem;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 0.06rem 0.19rem #15325140;
+    left: calc(0.105rem + var(--position) * 1.1rem);
+    top: 50%;
+    transform: translateY(-50%);
+    corner-shape: round;
+  }
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .transport select {
+    background: var(--surface);
+  }
+  .primary {
+    min-width: 4.25rem;
+  }
+  svg {
+    height: 12rem;
+  }
+  @media (max-width: 24rem) {
+    .transport {
+      gap: 0.4rem;
+      font-size: 0.84rem;
+    }
+    .track {
+      grid-template-columns: 5.4rem 1fr;
+    }
+  }
+</style>

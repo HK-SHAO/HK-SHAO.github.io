@@ -1,0 +1,177 @@
+---
+import "./lab.css";
+---
+
+<figure class="continuity" id="curve-demo" aria-label="两条曲线在接缝处的几何连续性" hidden>
+  <div class="choices" role="group" aria-label="几何连续阶数">
+    {["位置", "切向", "曲率", "曲率变化率"].map((name, i) => (
+      <button>
+        G{["⁰", "¹", "²", "³"][i]}
+        <small>{name}</small>
+      </button>
+    ))}
+  </div>
+  <div class="tools">
+    <span>从左向右，红点是接缝</span>
+    <label>
+      <input type="checkbox" checked />
+      曲率梳
+    </label>
+  </div>
+  <svg role="img" aria-label="上图是两段蓝线和曲率梳，下图是沿弧长展开的有符号曲率"></svg>
+  <label class="strength">
+    弯曲强度
+    <input type="range" min="55" max="125" value="100" />
+    <output>1.00×</output>
+  </label>
+  <div class="result" aria-live="polite"></div>
+</figure>
+<script>
+  import { choices, dot, ink, label, muted, path, plot, sample, type Point } from "./plot";
+  const root = document.getElementById("curve-demo")!;
+  const bend = root.querySelector<HTMLInputElement>('input[type="range"]')!;
+  const teeth = root.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+  const notes = [
+    "两段线相遇，车头却得在红点突然改变方向。尖角处没有唯一的切线，曲率也没有定义。",
+    "车头方向接上了，车把却得从左转一下拧到右转。看曲率图，两点之间隔着一级台阶。",
+    "车把转角接上了，拧车把的快慢却突然变了。曲率图的两段在同一高度相遇，留下一个折角。",
+    "车把转角和转动车把的快慢都接上了。曲率图在接缝两侧斜率相同，折角消失了。",
+  ];
+  let order = 1;
+  function arc(s: number): Point {
+    if (s < 0) return [0.64 + 1.45 * s, 1.45];
+    if (order === 0) return [-0.64 + 1.45 * s, 1.45];
+    if (order === 1) return [0.64 - 1.45 * s, -1.45];
+    const q = 1 - s;
+    if (order === 2) return [0.64 - 2 * s + (3.45 * (1 - q ** 5)) / 5, -2 + 3.45 * q ** 4];
+    return [0.64 - 2 * s + 3.45 * (0.25 - q ** 7 + 0.75 * q ** 8), -2 + 3.45 * q ** 6 * (1 + 6 * s)];
+  }
+  const paint = plot(root, (w, h) => {
+    const strength = bend.valueAsNumber / 100;
+    const upper = h - 100;
+    const steps = 120;
+    const left: Point = [0.64, 1.45];
+    function half(sign: number) {
+      let x = 0,
+        y = 0;
+      return sample(steps, (t, i) => {
+        if (i) {
+          const a = strength * arc(sign * (t - 0.5 / steps))[0];
+          x += (sign * Math.cos(a)) / steps;
+          y -= (sign * Math.sin(a)) / steps;
+        }
+        const [angle, k] = !i && sign < 0 ? left : arc(t * sign);
+        return { x, y, a: angle * strength, k: k * strength, s: t * sign };
+      });
+    }
+    const halves = [half(-1), half(1)];
+    const points = halves.flat();
+    const length = Math.min((w - 34) / 2 / Math.max(...points.map((p) => Math.abs(p.x))), upper * 1.3);
+    const tooth = Math.min(upper * 0.082, w * 0.045);
+    const base = (p: (typeof points)[number]): Point => [p.x * length, p.y * length];
+    const tip = (p: (typeof points)[number]): Point => [
+      p.x * length + Math.sin(p.a) * p.k * tooth,
+      p.y * length + Math.cos(p.a) * p.k * tooth,
+    ];
+    const bounds = points.flatMap((p) => [base(p), tip(p)]);
+    const ys = bounds.map((p) => p[1]);
+    const fit = Math.min(
+      1,
+      (upper - 12) / (Math.max(...ys) - Math.min(...ys)),
+      (w / 2 - 5) / Math.max(...bounds.map((p) => Math.abs(p[0]))),
+    );
+    const cy = (upper - fit * (Math.max(...ys) + Math.min(...ys))) / 2;
+    const y = (k: number) => h - 47 - 13 * k;
+    let curve = "",
+      graph = "";
+    for (const segment of halves) {
+      if (teeth.checked) {
+        const color = "var(--teeth)";
+        for (let i = 0; i <= steps; i += w < 400 ? 6 : 4) {
+          const p = segment[i]!;
+          curve += path([base(p), tip(p)], color, 1);
+        }
+        curve += path(segment.map(tip), color, 1.2);
+      }
+      const end = base(segment.at(-1)!);
+      curve += path(segment.map(base), ink, 3.5) + dot(...end, 4, "var(--well)", ink);
+      const arm = Math.sign(end[0]) * Math.min(w * 0.13, 70),
+        a = segment[0]!.a;
+      curve += path(
+        [
+          [0, 0],
+          [arm * Math.cos(a), -arm * Math.sin(a)],
+        ],
+        muted,
+        1.3,
+        true,
+      );
+      graph += path(segment.map((p) => [w / 2 + p.s * (w / 2 - 8), y(p.k)]));
+    }
+    const join = y(1.45 * strength);
+    if (!order)
+      graph += dot(w / 2, join, 4, "var(--well)", "var(--accent)") + label(w / 2 + 9, join - 7, "无定义", "start");
+    else graph += dot(w / 2, join) + (order === 1 ? dot(w / 2, y(-1.45 * strength)) : "");
+    return (
+      path(
+        [
+          [w / 2, 0],
+          [w / 2, h - 10],
+        ],
+        "var(--teeth)",
+        1,
+        true,
+      ) +
+      `<g transform="translate(${w / 2} ${cy}) scale(${fit})">${curve + dot(0, 0, 6)}</g>` +
+      label(0, h - 84, "曲率", "start") +
+      label(w, h, "弧长 →", "end") +
+      path(
+        [
+          [0, y(0)],
+          [w, y(0)],
+        ],
+        "var(--line)",
+        1,
+      ) +
+      graph
+    );
+  });
+  choices(root.querySelector(".choices")!, order, (i) => {
+    order = i;
+    root.querySelector(".result")!.textContent = notes[i]!;
+    paint();
+  });
+  function adjust() {
+    root.querySelector("output")!.value = (bend.valueAsNumber / 100).toFixed(2) + "×";
+    paint();
+  }
+  bend.oninput = adjust;
+  teeth.onchange = paint;
+  const svg = root.querySelector("svg")!;
+  svg.onpointerdown = (e) => {
+    const start = e.clientY,
+      value = bend.valueAsNumber;
+    svg.setPointerCapture(e.pointerId);
+    svg.onpointermove = (move) => {
+      bend.valueAsNumber = value + (start - move.clientY) * 0.55;
+      adjust();
+    };
+    svg.onlostpointercapture = () => (svg.onpointermove = null);
+  };
+</script>
+<style>
+  svg {
+    height: clamp(16rem, 58vw, 21rem);
+    cursor: ns-resize;
+    touch-action: none;
+    background: radial-gradient(circle, var(--line) 0.05rem, transparent 0.065rem) center/1.125rem 1.125rem;
+  }
+  .strength {
+    font-size: var(--text-meta);
+  }
+  output {
+    width: 3.5rem;
+    text-align: end;
+    color: var(--plot);
+  }
+</style>
