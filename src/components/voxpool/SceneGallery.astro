@@ -114,8 +114,11 @@ const wide = { widths: [640, 1080, 1600, 2560], sizes: "(min-width: 100rem) 1584
   }
   input {
     appearance: none;
+    flex: none;
     width: 3.25rem;
-    padding: 0.2rem;
+    height: 1.75rem;
+    padding: 0.1875rem;
+    border: 0;
     border-radius: 1rem;
     corner-shape: round;
     background: #66727a;
@@ -125,7 +128,7 @@ const wide = { widths: [640, 1080, 1600, 2560], sizes: "(min-width: 100rem) 1584
   input::before {
     content: "";
     display: block;
-    width: 1.4rem;
+    height: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
     corner-shape: round;
@@ -137,7 +140,7 @@ const wide = { widths: [640, 1080, 1600, 2560], sizes: "(min-width: 100rem) 1584
   }
   input:checked::before {
     background: #101316;
-    translate: 1.45rem;
+    translate: 1.5rem;
   }
   input:focus-visible {
     outline-color: white;
