@@ -20,8 +20,8 @@ export const islePaper = {
 };
 
 export const voxpoolPaper = {
-  title: "泳池里的光",
-  description: "给泳池搭一座红色跳台，为什么背光的白瓷砖也会泛红？",
+  title: "VOXPOOL 技术白皮书",
+  description: "在池边砌一道墙，VOXPOOL 怎样更新光照、碰撞、回声和存档？",
   publishedAt: new Date("2026-11-04"),
   thumbnail: light,
   href: voxpool.paper,

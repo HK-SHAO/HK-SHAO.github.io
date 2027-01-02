@@ -40,9 +40,6 @@ const { image, alt, label, widths, sizes, ratio, class: name } = Astro.props;
   a:focus-visible {
     outline-offset: -0.1875rem;
   }
-  .shot > :global(:is(figcaption, .caption)) {
-    padding: 1.1rem var(--pad) 1.35rem;
-  }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     a:hover img {
       scale: 1.02;

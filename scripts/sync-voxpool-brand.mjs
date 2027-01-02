@@ -7,18 +7,24 @@ const [source] = process.argv.slice(2);
 if (!source) throw new Error("用法：vp node scripts/sync-voxpool-brand.mjs /path/to/voxpool");
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const docs = resolve(source, "docs");
 const assets = join(root, "src/assets/voxpool");
+const published = join(root, "public/voxpool");
+const sync = (file, target) => copyFile(resolve(source, file), target);
 
 await Promise.all([
-  copyFile(join(docs, "icon.svg"), join(root, "public/voxpool/mark.svg")),
-  copyFile(join(docs, "logo.svg"), join(root, "public/voxpool/wordmark.svg")),
-  copyFile(join(docs, "logo-dark.svg"), join(assets, "logo-dark.svg")),
+  sync("docs/icon.svg", join(published, "mark.svg")),
+  sync("docs/logo.svg", join(published, "wordmark.svg")),
+  sync("public/favicon.svg", join(published, "favicon.svg")),
+  sync("public/apple-touch-icon.png", join(published, "apple-touch-icon.png")),
+  sync("design/posters/dive.vpool", join(published, "dive.vpool")),
+  ...["home-logo.css", "home-logo-pool.svg", "home-logo-name.svg", "home-logo-tail.svg", "home-logo-ring.svg"].map(
+    (name) => sync(`src/ui/${name}`, join(assets, name)),
+  ),
 ]);
 
 const WIDTH = 1200;
 const LOGO = 516;
-const logo = await sharp(await readFile(join(docs, "logo-dark.svg")), { density: 400 })
+const logo = await sharp(await readFile(resolve(source, "docs/logo-dark.svg")), { density: 400 })
   .resize({ width: LOGO })
   .png()
   .toBuffer({ resolveWithObject: true });

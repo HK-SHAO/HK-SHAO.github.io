@@ -1,6 +1,4 @@
 ---
-import Caret from "./Caret.astro";
-
 export interface Heading {
   depth: number;
   slug: string;
@@ -17,10 +15,7 @@ const { headings, label } = Astro.props;
 
 <nav aria-label={label} data-contents>
   <details>
-    <summary>
-      <Caret />
-      目录
-    </summary>
+    <summary>{label}</summary>
     <ol class="entries">
       {headings.map(({ depth, slug, text }) => (
         <li data-depth={depth}>
@@ -72,12 +67,7 @@ const { headings, label } = Astro.props;
     line-height: 1.5;
   }
   summary {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
     width: fit-content;
-    min-height: var(--tap);
-    font-weight: 650;
   }
   [data-depth="3"] {
     padding-inline-start: 1.1em;

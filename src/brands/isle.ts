@@ -41,10 +41,5 @@ export const isleBrand = (paper = false): Brand => ({
     { href: `${isle.home}#guide`, label: "游玩指南" },
     paper ? { href: islePlayUrl, label: "去 B 站登岛", icon: "external" } : { href: isle.paper, label: "技术白皮书" },
   ],
-  footer: {
-    links: [
-      { href: "/", label: "烧风 shao.fun" },
-      paper ? { href: isle.home, label: "返回美丽岛" } : { href: isle.paper, label: "技术白皮书" },
-    ],
-  },
+  footer: [paper ? { href: isle.home, label: "返回美丽岛" } : { href: isle.paper, label: "技术白皮书" }],
 });

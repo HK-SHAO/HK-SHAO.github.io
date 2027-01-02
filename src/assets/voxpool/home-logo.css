@@ -1,0 +1,12 @@
+.home-title {
+  --logo-ratio: 188.2 / 32;
+  --icon-width: 17.003%;
+  --icon-center: 41.498%;
+  --name-open: 82.492%;
+  --name-full: 121.224%;
+  --name-cover: 86.957%;
+  --name-hold: 71.732%;
+  --ring-center: 85.228% 50%;
+  --ring-pool: -73.007% 21.875%;
+  --ring-pool-scale: 0.534;
+}

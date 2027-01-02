@@ -61,7 +61,7 @@ const wide = { widths: [640, 1080, 1600, 2560], sizes: "(min-width: 100rem) 1584
   <label class="tile torch">
     <Picture image={dark} alt="" {...wide} />
     <Picture image={lit} alt={backrooms.alt} {...wide} />
-    <span class="float">
+    <span class="chip">
       {backrooms.flashlight}
       <input type="checkbox" role="switch" aria-label={backrooms.flashlight} checked />
     </span>
@@ -108,14 +108,9 @@ const wide = { widths: [640, 1080, 1600, 2560], sizes: "(min-width: 100rem) 1584
     place-self: end;
     align-items: center;
     gap: 0.9rem;
-    margin: var(--grout);
-    padding: 0.75rem 1.1rem;
-    border-radius: calc(var(--radius) - var(--grout));
-    background: rgb(8 12 14 / 72%);
+    --chip: rgb(8 12 14 / 72%);
     color: white;
     font-weight: 650;
-    -webkit-backdrop-filter: blur(0.75rem);
-    backdrop-filter: blur(0.75rem);
   }
   input {
     appearance: none;

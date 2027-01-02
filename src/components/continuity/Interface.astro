@@ -6,7 +6,7 @@ import "./lab.css";
   {["圆弧", "VOXPOOL"].map((heading, index) => (
     <div class="sample" data-custom={index === 1 ? "" : undefined}>
       <strong>{heading}</strong>
-      <div class="mark" data-shape="2" aria-hidden="true"></div>
+      <div class="mark" aria-hidden="true"></div>
       <div class="panel" data-shape="1.3">
         <label>
           纯色轮廓
@@ -28,7 +28,7 @@ import "./lab.css";
   function mask(el: HTMLElement) {
     const { width: w, height: h } = el.getBoundingClientRect();
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const r = el.classList.contains("mark") ? w * 0.36 : Math.min(w / 2, h / 2, rem * 2.4);
+    const r = Math.min(w / 2, h / 2, rem * 2.4);
     function clip(k: number) {
       const vertices = outline(k, w, h, r).map(([x, y]) => x.toFixed(2) + "px " + y.toFixed(2) + "px");
       return "polygon(" + vertices.join(",") + ")";
@@ -66,32 +66,39 @@ import "./lab.css";
     justify-items: center;
     filter: drop-shadow(0 0.25rem 0.5rem var(--line));
   }
+  .mark,
   [data-shape] {
     --custom: var(--round);
     position: relative;
     isolation: isolate;
-    background: var(--coral);
     clip-path: var(--custom);
-    corner-shape: squircle;
   }
+  .mark::before,
   [data-shape]::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     background: var(--surface);
-    clip-path: var(--custom);
   }
-  .overlay [data-custom] [data-shape]::before {
+  .overlay [data-custom] :is(.mark, [data-shape]) {
+    background: var(--coral);
+  }
+  .overlay [data-custom] :is(.mark, [data-shape])::before {
     clip-path: var(--round);
   }
   .mark {
     width: 5.75rem;
     aspect-ratio: 1;
-    border-radius: 0;
+    --round: inset(0 round 34.375%);
+    --mark: url("/voxpool/mark.svg") center / contain no-repeat;
+  }
+  [data-custom] .mark {
+    --custom: none;
+    mask: var(--mark);
   }
   .mark::before {
-    background: url("/voxpool/mark.svg") center/104% no-repeat;
+    background: var(--mark);
   }
   .flat .mark::before {
     background: var(--ink);

@@ -7,7 +7,7 @@ import Analytics from "../components/Analytics.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ThemeHead from "../components/ThemeHead.astro";
-import { site } from "../site.config";
+import { site, type Contact } from "../site.config";
 import "../styles/base.css";
 
 export interface SocialImage {
@@ -29,7 +29,7 @@ interface Props {
   noindex?: boolean;
   alternates?: { lang: string; href: string }[];
   alternateLocale?: string;
-  contacts?: boolean;
+  contacts?: boolean | Contact[];
 }
 
 const AVATAR = { src: "/icon-512.png", width: 512, height: 512, alt: "烧风（HK-SHAO）" };
@@ -82,11 +82,11 @@ const font = brand.id === "isle" || brand.id === "musicbox" ? serif : sans;
       }
     />
     {tags.length > 0 && <meta name="keywords" content={tags.join(", ")} />}
-    <meta name="apple-mobile-web-app-title" content={brand.appTitle ?? site.name} />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content={brand.app?.title ?? site.name} />
+    {!brand.app && <link rel="manifest" href="/manifest.webmanifest" />}
     <link rel="icon" href={brand.icon.href} type={brand.icon.type} sizes={brand.icon.sizes} />
     {brand.id === "site" && <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />}
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href={brand.app?.touchIcon ?? "/apple-touch-icon.png"} sizes="180x180" />
     <link rel="canonical" href={canonical} />
     {alternates.map(({ lang, href }) => (
       <link rel="alternate" hreflang={lang} href={new URL(href, site.url)} />
@@ -128,7 +128,7 @@ const font = brand.id === "isle" || brand.id === "musicbox" ? serif : sans;
       {brand.skip}
     </a>
     <SiteHeader brand={brand} themed={themed} />
-    <main id="content" tabindex="-1">
+    <main class="frame" id="content" tabindex="-1">
       <slot />
     </main>
     <SiteFooter brand={brand} contacts={contacts} />

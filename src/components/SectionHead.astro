@@ -16,22 +16,25 @@ const { id } = Astro.props;
 <style>
   .section-head {
     display: grid;
-    gap: 0.75rem 2rem;
-    padding: var(--space) var(--pad) calc(var(--pad) * 0.8);
+    gap: 0.75rem var(--grout);
+    padding-block: var(--space) var(--pad);
+  }
+  .section-head > :global(*) {
+    padding-inline: var(--pad);
   }
   .section-head > :global(p) {
-    max-width: 36em;
+    max-width: calc(36em + 2 * var(--pad));
     color: var(--muted);
   }
   .section-head:has(> :global(a)) {
     display: flex;
-    align-items: end;
+    align-items: last baseline;
     justify-content: space-between;
   }
   @media (min-width: 48rem) {
-    .section-head {
-      grid-template-columns: 1fr 1fr;
-      align-items: end;
+    .section-head:has(> :global(p)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: last baseline;
     }
   }
 </style>

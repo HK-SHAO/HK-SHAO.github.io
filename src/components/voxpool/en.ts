@@ -7,16 +7,15 @@ export const en = {
   name: "VOXPOOL",
   brand: "VOXPOOL",
   description:
-    "Build a voxel pool in your browser. Explore 12 maps, adjust the sunlight and photograph reflections on the water.",
+    "Build a pool in your browser, block by block. Lower the sun and watch ripples of light climb the walls.",
   cover: "VOXPOOL, a red and yellow glass marble suspended in a blue swimming pool",
   skip: "Skip to content",
   paper: "White paper",
-  author: "HK-SHAO",
   hero: {
     alt: "A red and yellow glass marble reflects the blue tiles underwater",
     intro: "Build a pool, block by block.",
-    launch: "Play in browser",
-    film: "My Pool",
+    launch: "Open in browser",
+    film: "Watch film",
     requires: "Requires WebGPU",
     toy: "Try Bilibili Toy",
   },
@@ -57,13 +56,13 @@ export const en = {
   },
   objects: {
     title: "Sink or float?",
-    body: "Drop both balls into the pool at once. The hollow metal ball floats. The glass marble sinks to the bottom.",
+    body: "The hollow metal ball floats. The glass marble sinks.",
     enlarge: "View the poolside objects at full size",
     alt: "A duck sits in a swim ring beside a red balloon. A soccer ball, a play ball, a hollow metal ball, a glass marble and a flashlight line the pool’s edge.",
   },
   sky: {
     title: "Day and night in Aeropolis",
-    body: "From the canal, watch the sun, moon, stars and clouds move in real time. To see the Milky Way, in Creative mode, open Sky under Scene, set the time to midnight and turn down cloud cover.",
+    body: "The sky changes in real time. To see the Milky Way, open Scene → Sky in Creative mode. Set the time to midnight and lower the cloud cover.",
     daylight: "Blue sky and billowing clouds reflected in a canal in Aeropolis",
     stars: "The Milky Way stretches across two beams above the canal at night",
     enlarge: (time: string) => `Enlarge the ${time} sky`,
@@ -77,14 +76,13 @@ export const en = {
   },
   snapshots: {
     title: "Poolside snapshots",
-    body: "A midnight wake-up call. Christmas lights at dusk. A slime in the doorway. Each scene was built and photographed in VOXPOOL, with no retouching.",
     flashlight: {
       title: "Lights off, please",
       alt: "A flashlight catches a flock of rubber ducks on the lawn at night, all staring into the camera",
     },
     christmas: {
       title: "Stay a little longer",
-      alt: "A duck floats at dusk as Christmas trees light up both sides of the pool and the hillside beyond",
+      alt: "Christmas trees light up the pool on a polar night as a duck floats by",
     },
     slime: {
       title: "Excuse me",
@@ -94,14 +92,13 @@ export const en = {
   poster: {
     title: "Plunge",
     enlarge: "View the Plunge poster at full size",
-    watch: "Watch the splash",
+    scene: "Download scene",
     alt: "VOXPOOL poster showing colorful metal balls rolling down white tile steps into the pool",
-    body: "108 hollow metal balls roll down the steps, hit the water and bob back up. From the waterline, you can see the skylight and the pool floor in a single reflection.",
-    render: "VOXPOOL rendered this image at 3,600 × 4,800 pixels with 64 samples per pixel.",
+    body: "Choose New World → Import file, then push the metal balls down the steps. From the waterline, can you spot the skylight and pool floor in one reflection?",
     save: "Save poster",
   },
   community: {
-    title: "Come say hello",
+    title: "Share your work",
     qq: "QQ group",
     copied: "Group ID copied. Search for it in QQ to join.",
   },

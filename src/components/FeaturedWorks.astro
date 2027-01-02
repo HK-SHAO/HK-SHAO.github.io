@@ -25,10 +25,7 @@ const { works, heading = "h3", priority = false } = Astro.props;
     .featured > :global(.lead) {
       grid-area: 1 / 1 / span 2;
       aspect-ratio: auto;
-    }
-    .featured :global(.lead h2),
-    .featured :global(.lead h3) {
-      font-size: var(--text-section);
+      --poster-title: var(--text-section);
     }
   }
 </style>

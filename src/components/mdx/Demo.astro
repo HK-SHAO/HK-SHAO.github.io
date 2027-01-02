@@ -1,5 +1,4 @@
 ---
-import Caret from "../Caret.astro";
 import Icon from "../Icon.astro";
 
 interface Props {
@@ -15,10 +14,7 @@ const { src, href = src, title, label, scale = 1 } = Astro.props;
 
 <div class="demo" style={`--scale: ${scale}`}>
   <details>
-    <summary>
-      <Caret />
-      {label}
-    </summary>
+    <summary>{label}</summary>
     <div class="stage">
       <template>
         <iframe src={src} title={title} allowfullscreen referrerpolicy="no-referrer"></iframe>
@@ -62,14 +58,10 @@ const { src, href = src, title, label, scale = 1 } = Astro.props;
     background: var(--well);
   }
   summary {
-    display: flex;
-    align-items: center;
-    gap: 0.6em;
     min-height: 3.5rem;
     margin-inline-end: calc(var(--tap) + 0.5rem);
     padding-inline: 1.25rem 0.5rem;
     font-size: var(--text-ui);
-    font-weight: 650;
   }
   summary:focus-visible {
     outline-offset: -0.1875rem;

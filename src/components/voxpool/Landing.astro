@@ -4,7 +4,6 @@ import christmas from "../../assets/voxpool/christmas.webp";
 import flashlight from "../../assets/voxpool/flashlight.webp";
 import hero from "../../assets/voxpool/hero.webp";
 import light from "../../assets/voxpool/light.webp";
-import logo from "../../assets/voxpool/logo-dark.svg";
 import metal from "../../assets/voxpool/metal.webp";
 import mobile from "../../assets/voxpool/mobile.webp";
 import dive from "../../assets/voxpool/poster-dive.webp";
@@ -18,13 +17,13 @@ import { contactsFor, type Contact } from "../../site.config";
 import { voxpool } from "../../utils/work-routes";
 import Actions from "../Actions.astro";
 import Button from "../Button.astro";
-import Contacts from "../Contacts.astro";
 import Hero from "../Hero.astro";
 import Icon from "../Icon.astro";
 import Poster from "../Poster.astro";
 import SectionHead from "../SectionHead.astro";
 import Split from "../Split.astro";
 import { copy, type Locale } from "./i18n";
+import Logo from "./Logo.astro";
 import MapGallery from "./MapGallery.astro";
 import SceneGallery from "./SceneGallery.astro";
 
@@ -65,13 +64,11 @@ const plate = {
     { lang: copy.en.lang, href: voxpoolHomes.en },
   ]}
   alternateLocale={copy[locale === "zh" ? "en" : "zh"].ogLocale}
-  contacts={false}
+  contacts={channels}
 >
   <Hero image={hero} portrait={mobile} alt={t.hero.alt} position="30% 52%" morph={voxpool.id} stacked>
     <div class="intro">
-      <h1>
-        <img src={logo.src} width="563" height="96" alt={t.name} />
-      </h1>
+      <Logo label={t.name} />
       <p>{t.hero.intro}</p>
       <Actions>
         <Button tone="bright" href={links.web}>
@@ -81,7 +78,6 @@ const plate = {
         <Button tone="glass" href={links.video}>
           <Icon name="play" />
           {t.hero.film}
-          <time datetime="PT94S">01:34</time>
         </Button>
       </Actions>
       <p class="needs">
@@ -117,10 +113,7 @@ const plate = {
   <SceneGallery locale={locale} />
 
   <section aria-labelledby="snapshots-title">
-    <SectionHead id="snapshots-title">
-      {t.snapshots.title}
-      <p slot="aside">{t.snapshots.body}</p>
-    </SectionHead>
+    <SectionHead id="snapshots-title">{t.snapshots.title}</SectionHead>
     <div class="wall">
       {snapshots.map(({ title, image, alt }) => (
         <Poster class="third" image={image} alt={alt} title={title} {...plate} />
@@ -131,15 +124,14 @@ const plate = {
   <Split id="poster" labelledby="poster-title">
     <h2 id="poster-title">{t.poster.title}</h2>
     <p>{t.poster.body}</p>
-    <p>{t.poster.render}</p>
     <Actions>
       <Button href={dive.src} download="VOXPOOL.webp">
         {t.poster.save}
         <Icon name="save" />
       </Button>
-      <a class="quiet-link" href={links.video + "?t=69"}>
-        {t.poster.watch}
-        <Icon name="external" />
+      <a class="quiet-link" href="/voxpool/dive.vpool" download>
+        {t.poster.scene}
+        <Icon name="save" />
       </a>
     </Actions>
     <div class="tile print" slot="media">
@@ -168,7 +160,6 @@ const plate = {
       )}
     </div>
   </section>
-  <Contacts items={channels} locale={locale} />
 </Page>
 
 <style>
@@ -189,20 +180,14 @@ const plate = {
     padding-top: 5rem;
     background: linear-gradient(transparent, #011838 6rem);
   }
-  h1 {
-    width: min(100%, 35rem);
-  }
-  h1 img {
-    width: 100%;
-    height: auto;
+  .intro :global(.button),
+  .join :global(.button) {
+    border-radius: 2em;
+    corner-shape: superellipse(1.15);
   }
   .intro p {
     font-size: clamp(1.125rem, 1.7vw, 1.6rem);
     font-weight: 600;
-  }
-  time {
-    font: 400 0.85em var(--font-mono);
-    opacity: 0.85;
   }
   .intro .needs {
     display: flex;
@@ -211,7 +196,6 @@ const plate = {
     gap: 0 1.25rem;
     font-size: var(--text-ui);
     font-weight: 400;
-    opacity: 0.9;
   }
   .needs a {
     display: inline-flex;
@@ -256,12 +240,13 @@ const plate = {
   .join p a {
     font-weight: 600;
   }
-  @media (max-width: 47.99rem) {
+  @media (max-width: 55rem) {
     .intro :global(.actions) {
       column-gap: 0.5rem;
     }
     .intro :global(.button) {
-      padding-inline: 1.1rem;
+      font-size: var(--text-ui);
+      padding-inline: 1em;
     }
   }
   @media (min-width: 48rem) {
@@ -279,7 +264,7 @@ const plate = {
       position: absolute;
       z-index: -1;
       inset: 0 0 0 -40%;
-      background: linear-gradient(90deg, transparent, rgb(1 26 79 / 62%) 55%);
+      background: linear-gradient(90deg, transparent, rgb(1 26 65 / 68%) 42%);
     }
     .end {
       min-height: 42rem;

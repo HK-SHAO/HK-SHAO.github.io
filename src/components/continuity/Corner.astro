@@ -4,7 +4,7 @@ import "./lab.css";
 
 <figure class="continuity" id="corner-demo" aria-label="圆弧和不同超椭圆的曲率" hidden>
   <div class="choices" role="group" aria-label="圆角形状参数">
-    {["圆弧", "按钮", "面板", "图标"].map((name, i) => (
+    {["圆弧", "按钮", "面板", "四次"].map((name, i) => (
       <button>
         {name}
         <small>{["1.00", "1.15", "1.30", "2.00"][i]}</small>
@@ -30,7 +30,7 @@ import "./lab.css";
     "G¹ · 刚一入弯，曲率就从 0 跳到 1/R，直到出弯才跳回 0。",
     "G² · 按钮的曲率从零迅速升起，出弯时回到零。两端的台阶都消失了。",
     "G² · 面板的轮廓更贴近直边，转弯集中在中间。曲率图两端没有台阶，斜率却很陡。",
-    "G³ · 图标的曲率图在两端几乎贴着横轴起落。中间的峰值超过了圆弧的两倍。",
+    "G³ · 四次超椭圆的曲率图在两端几乎贴着横轴起落。中间的峰值超过了圆弧的两倍。",
   ];
   const circle = profile(1);
   let selected = circle;

@@ -1,0 +1,68 @@
+---
+import "../../assets/voxpool/home-logo.css";
+import pool from "../../assets/voxpool/home-logo-pool.svg";
+import name from "../../assets/voxpool/home-logo-name.svg";
+import ring from "../../assets/voxpool/home-logo-ring.svg";
+import tail from "../../assets/voxpool/home-logo-tail.svg";
+
+interface Props {
+  label: string;
+}
+---
+
+<h1 class="home-title" aria-label={Astro.props.label}>
+  <img class="pool" src={pool.src} alt="" />
+  <img class="name" src={name.src} alt="" />
+  <img class="tail" src={tail.src} alt="" />
+  <img class="ring" src={ring.src} alt="" />
+</h1>
+
+<style>
+  .home-title {
+    --swim: 720ms var(--ease);
+    position: relative;
+    width: min(100%, 35rem);
+    aspect-ratio: var(--logo-ratio);
+    user-select: none;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .pool {
+    width: var(--icon-width);
+  }
+  .name {
+    clip-path: inset(0 calc(100% - var(--name-open)) 0 0);
+    transition: clip-path var(--swim);
+  }
+  .ring {
+    transform-origin: var(--ring-center);
+    transition:
+      translate var(--swim),
+      rotate var(--swim),
+      scale var(--swim);
+  }
+  .tail {
+    transition:
+      translate var(--swim),
+      opacity 260ms var(--ease) 320ms;
+  }
+  @starting-style {
+    .name {
+      clip-path: inset(0 calc(100% - var(--name-open) + var(--name-hold)) 0 0);
+    }
+    .ring {
+      translate: var(--ring-pool);
+      rotate: -720deg;
+      scale: var(--ring-pool-scale);
+    }
+    .tail {
+      translate: var(--ring-pool);
+      opacity: 0;
+    }
+  }
+</style>

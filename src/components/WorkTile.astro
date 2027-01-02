@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { isle, workHref } from "../utils/work-routes";
+import { workHref } from "../utils/work-routes";
 import Poster from "./Poster.astro";
 
 interface Props {
@@ -36,26 +36,6 @@ const layout = {
   heading={heading}
   href={workHref(work.id)}
   priority={priority}
-  raised={work.id === isle.id}
   morph={`cover-${work.id}`}
   {...layout}
 />
-
-<style>
-  @media (max-width: 47.99rem) {
-    :global(.work.small .label) {
-      padding: 0.5rem clamp(0.5rem, 2.5vw, 0.85rem);
-    }
-    :global(.work.small :is(h2, h3)) {
-      font-size: clamp(0.875rem, 4.35vw, 1.0625rem);
-    }
-    :global(.work.small p) {
-      display: none;
-    }
-  }
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
-    :global(.work:not(.lead) p) {
-      display: none;
-    }
-  }
-</style>

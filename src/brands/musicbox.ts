@@ -40,10 +40,5 @@ export const musicboxBrand: Brand = {
     { href: musicboxLinks.notes, label: "机芯与声音" },
     { href: "/", label: "shao.fun" },
   ],
-  footer: {
-    links: [
-      { href: "/", label: "烧风 shao.fun" },
-      { href: voxpool.home, label: "体素池核 VOXPOOL" },
-    ],
-  },
+  footer: [{ href: voxpool.home, label: "体素池核 VOXPOOL" }],
 };

@@ -60,13 +60,15 @@
   --grout: min(0.375rem, 2vw);
   --radius: 1.125rem;
   --radius-inner: 0.75rem;
+  --radius-inset: calc(var(--radius) - var(--grout));
   --pad: min(1.25rem, 6.25vw);
   --edge: max(var(--grout), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --space: 4rem;
   --tap: 2.75rem;
-  --bar: min(3.25rem, max(52px, 17vw));
+  --bar-inset: 0.25rem;
+  --bar: calc(var(--tap) + 2 * var(--bar-inset));
   --bar-clear: calc(var(--bar) + 2 * var(--grout) + var(--safe-top));
   --wall: 100rem;
   --reading: 40.5rem;

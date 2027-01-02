@@ -30,16 +30,19 @@ body {
   text-spacing-trim: trim-start;
   overflow-wrap: anywhere;
 }
+.frame {
+  width: 100%;
+  max-width: var(--wall);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
 main {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--grout);
-  width: 100%;
-  max-width: var(--wall);
-  margin-inline: auto;
-  padding: calc(var(--grout) + var(--safe-top)) var(--edge) 0;
+  padding-top: calc(var(--grout) + var(--safe-top));
 }
 :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
   margin: 0;
@@ -141,10 +144,13 @@ kbd {
   border-radius: var(--radius);
   background: var(--surface);
 }
+.tile > figcaption:not(.chip) {
+  padding: 1rem var(--pad) 1.25rem;
+}
 .chip {
   margin: var(--grout);
   padding: 0.75rem 1.1rem;
-  border-radius: calc(var(--radius) - var(--grout));
+  border-radius: var(--radius-inset);
   background: var(--chip);
   -webkit-backdrop-filter: blur(1rem) saturate(1.6);
   backdrop-filter: blur(1rem) saturate(1.6);
@@ -226,7 +232,25 @@ details {
   interpolate-size: allow-keywords;
 }
 summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--tap);
+  font-weight: 600;
+  line-height: 1.4;
   list-style: none;
+}
+summary::before {
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  flex: none;
+  background: currentColor;
+  clip-path: polygon(15% 20%, 85% 50%, 15% 80%);
+  transition: rotate var(--calm) var(--ease);
+}
+details[open] > summary::before {
+  rotate: 90deg;
 }
 summary::-webkit-details-marker {
   display: none;

@@ -61,11 +61,11 @@ const labels = {
   .theme-toggle {
     display: grid;
     flex: none;
-    width: calc(var(--bar) - 8px);
+    width: calc(var(--bar) - 2 * var(--bar-inset));
     height: 100%;
     padding: 0;
     border: 0;
-    border-radius: calc(var(--radius) - var(--grout) - 0.25rem);
+    border-radius: calc(var(--radius-inset) - var(--bar-inset));
     background: none;
     place-items: center;
   }

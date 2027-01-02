@@ -1,0 +1,46 @@
+<svg
+  id="dependencies"
+  viewBox="0 0 312 154"
+  font-size="15"
+  role="img"
+  aria-label="编辑操作更新世界状态。光照与渲染、碰撞与声音和本地存档都读取同一份世界状态。"
+>
+  <path d="M156 28V46 M152 42l4 4 4-4 M156 84V96 M48 96H264" />
+  <text x="156" y="19">
+    编辑操作
+  </text>
+  <rect class="world" x="108" y="50" width="96" height="34" rx="9" />
+  <text x="156" y="72">
+    世界状态
+  </text>
+  {["光照与渲染", "碰撞与声音", "本地存档"].map((label, i) => (
+    <g transform={`translate(${i * 108} 112)`}>
+      <path d="M48 -16V-4 M44 -8l4 4 4-4" />
+      <rect width="96" height="34" rx="9" />
+      <text x="48" y="22">
+        {label}
+      </text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    width: min(100%, 25rem);
+    margin: 1.5rem auto 2rem;
+    text-anchor: middle;
+    fill: currentColor;
+  }
+  path {
+    fill: none;
+    stroke: var(--muted);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  rect {
+    fill: var(--well);
+  }
+  .world {
+    fill: var(--tint);
+  }
+</style>

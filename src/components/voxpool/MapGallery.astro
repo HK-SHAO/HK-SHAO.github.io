@@ -83,7 +83,7 @@ const entries = (Object.keys(images) as (keyof typeof images)[]).map((id) => ({
   label {
     display: grid;
     aspect-ratio: 1;
-    border-radius: calc(var(--radius) * 0.7);
+    border-radius: var(--radius-inner);
     color: white;
   }
   label :is(input, img, span) {
@@ -151,7 +151,6 @@ const entries = (Object.keys(images) as (keyof typeof images)[]).map((id) => ({
   figcaption {
     display: grid;
     gap: 0.25rem;
-    padding: 1rem var(--pad) 1.25rem;
   }
   figcaption span {
     min-height: 2lh;

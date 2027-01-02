@@ -17,7 +17,7 @@ const current = (href: string) => {
 };
 ---
 
-<header class="site-header" style="view-transition-name: header">
+<header class="frame site-header" style="view-transition-name: header">
   <a
     class="glass float brand pressable"
     href={brand.home}
@@ -74,9 +74,6 @@ const current = (href: string) => {
     display: flex;
     justify-content: space-between;
     gap: var(--grout);
-    width: 100%;
-    max-width: var(--wall);
-    margin-inline: auto;
     padding: calc(2 * var(--grout) + var(--safe-top)) calc(var(--edge) + var(--grout)) 0;
     font-size: var(--text-ui);
     font-weight: 600;
@@ -87,7 +84,7 @@ const current = (href: string) => {
     display: flex;
     align-items: center;
     height: var(--bar);
-    border-radius: calc(var(--radius) - var(--grout));
+    border-radius: var(--radius-inset);
     background: var(--glass);
     -webkit-backdrop-filter: blur(1rem) saturate(1.6);
     backdrop-filter: blur(1rem) saturate(1.6);
@@ -113,7 +110,7 @@ const current = (href: string) => {
   }
   nav {
     min-width: 0;
-    padding: 4px;
+    padding: var(--bar-inset);
   }
   nav a {
     display: flex;
@@ -121,7 +118,7 @@ const current = (href: string) => {
     gap: 0.35em;
     height: 100%;
     padding-inline: 0.8rem;
-    border-radius: calc(var(--radius) - var(--grout) - 0.25rem);
+    border-radius: calc(var(--radius-inset) - var(--bar-inset));
     text-decoration: none;
     white-space: nowrap;
   }

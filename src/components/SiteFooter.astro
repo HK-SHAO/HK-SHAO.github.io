@@ -1,84 +1,108 @@
 ---
 import type { Brand } from "../brands/brand";
-import { site } from "../site.config";
+import { site, type Contact } from "../site.config";
 import Contacts from "./Contacts.astro";
 
 interface Props {
   brand: Brand;
-  contacts: boolean;
+  contacts: boolean | Contact[];
 }
 
 const { brand, contacts } = Astro.props;
+const english = brand.lang === "en";
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  {contacts && <Contacts />}
-  <div class="tile meta">
-    <span>
-      © {year} {brand.siteName} {site.alias}
-    </span>
+<footer class="frame">
+  {contacts && <Contacts items={contacts === true ? undefined : contacts} locale={english ? "en" : "zh"} />}
+  <div class="colophon">
+    <a class="author" href="/" hreflang={site.language}>
+      <img src="/icon.svg" width="24" height="24" alt="" />
+      <span>
+        © {year} {site.alias}
+        <span class="visually-hidden"> · {english ? "shao.fun" : site.name + " shao.fun"}</span>
+      </span>
+    </a>
+    {brand.footer && (
+      <nav aria-label={english ? "Footer" : "页脚"}>
+        {brand.footer.map(({ href, label, hreflang }) => (
+          <a href={href} hreflang={hreflang}>
+            {label}
+          </a>
+        ))}
+      </nav>
+    )}
     <a class="filing" lang="zh-CN" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
       {site.icp}
     </a>
-    <div class="links">
-      {brand.footer.links.map(({ href, label, hreflang }) => (
-        <a href={href} hreflang={hreflang}>
-          {label}
-        </a>
-      ))}
-    </div>
   </div>
 </footer>
 
 <style>
   footer {
-    display: grid;
-    gap: var(--grout);
-    width: 100%;
-    max-width: var(--wall);
-    margin-inline: auto;
-    padding: var(--grout) var(--edge) calc(var(--grout) + var(--safe-bottom));
+    padding-block: var(--grout) var(--safe-bottom);
   }
-  .meta {
+  .colophon {
+    container-type: inline-size;
     display: grid;
-    justify-items: center;
-    padding: 0.75rem var(--pad);
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: var(--grout) var(--pad) calc(2 * var(--grout));
     color: var(--muted);
     font-size: var(--text-meta);
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 1.25rem;
-  }
-  :is(a, span) {
-    display: inline-flex;
-    align-items: center;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
   }
   a {
+    display: inline-flex;
+    white-space: nowrap;
+    align-items: center;
     min-height: var(--tap);
     text-decoration: none;
     transition: color var(--quick) var(--ease);
   }
-  .filing {
-    grid-row: 3;
-    font-variant-numeric: tabular-nums;
+  .author {
+    justify-self: start;
+    gap: 0.55rem;
+    color: var(--ink);
+    font-weight: 600;
   }
-  @media (min-width: 48rem) {
-    .meta {
-      grid-template-columns: 1fr auto 1fr;
-      gap: 1rem;
+  img {
+    width: 1.5rem;
+    border-radius: 50%;
+    corner-shape: round;
+  }
+  .filing {
+    grid-column: -2;
+    justify-self: end;
+    text-autospace: no-autospace;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-weight: 500;
+  }
+  @container (max-width: 19.5rem) {
+    img {
+      display: none;
     }
-    span {
-      justify-self: start;
+  }
+  @media (max-width: 47.99rem) {
+    .colophon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      column-gap: 0.5rem;
     }
-    .filing {
-      grid-row: auto;
-    }
-    .links {
-      justify-self: end;
+    nav {
+      order: -1;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: var(--grout);
+      margin-bottom: var(--grout);
+      color: var(--ink);
+      font-size: var(--text-ui);
     }
   }
   @media (hover: hover) and (pointer: fine) {

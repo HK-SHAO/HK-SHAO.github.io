@@ -22,10 +22,10 @@ export interface Brand {
   marks: { src: ImageMetadata | string; width: number; height: number; round?: boolean }[];
   wordmark?: string;
   icon: { href: string; type: string; sizes?: string };
-  appTitle?: string;
+  app?: { title: string; touchIcon: string };
   themeColor: { light: string; dark: string } | string;
   nav: BrandLink[];
-  footer: { links: BrandLink[] };
+  footer?: BrandLink[];
 }
 
 export const followsTheme = ({ themeColor }: Brand) => typeof themeColor !== "string";

@@ -27,16 +27,16 @@ vp run build
 - 项目白皮书和技术笔记的标题、摘要、首发日与缩略图见 [articles.ts](src/data/articles.ts)。更新作品时核对实际入口、操作步骤、配图和 `updatedAt`。
 - 新增内容从 [条目模板](src/content/entries/_template.mdx) 开始，字段见 [内容模型](src/content.config.ts)。
 - 音乐盒网页版维护时，将构建变量 `PUBLIC_MUSICBOX_WEB_READY` 设为 `false`，只显示 B 站入口。
-- 从 VOXPOOL 源码重建依赖图。[当前快照](public/voxpool/dependencies.json)
-
-```sh
-vpx scripts/sync-voxpool-dependencies.mjs /path/to/voxpool HEAD
-```
-
-- 从 VOXPOOL 源码同步标志与分享图。
+- 从 VOXPOOL 源码同步标志、图标、分享图和《入水》场景。
 
 ```sh
 vp node scripts/sync-voxpool-brand.mjs /path/to/voxpool
+```
+
+- 标志或海报有改动时，按 VOXPOOL 的 `design/posters/README.md` 准备原图，重新导出《入水》。
+
+```sh
+uv run /path/to/voxpool/design/posters/press.py dive --preview src/assets/voxpool
 ```
 
 - 头像矢量图在 `public/icon.svg`，改动后重新导出各尺寸图标。

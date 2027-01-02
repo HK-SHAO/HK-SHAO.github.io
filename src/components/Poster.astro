@@ -13,7 +13,6 @@ interface Props {
   widths: number[];
   sizes: string;
   position?: string;
-  raised?: boolean;
   morph?: string;
   priority?: boolean | undefined;
   class?: string;
@@ -30,7 +29,6 @@ const {
   widths,
   sizes,
   position,
-  raised = false,
   morph,
   priority = false,
   class: name,
@@ -49,7 +47,7 @@ const Tag = href ? "a" : "div";
       style={position && `object-position: ${position}`}
     />
   </span>
-  <div class:list={["label", "chip", { raised }]}>
+  <div class="label chip">
     <Heading class="display">
       <slot name="prefix" />
       {title}
@@ -83,12 +81,10 @@ const Tag = href ? "a" : "div";
   .label {
     position: relative;
     place-self: end start;
-  }
-  .raised {
-    align-self: start;
+    padding: clamp(0.5rem, 3.5cqi, 1rem) clamp(0.5rem, 5cqi, 1.4rem);
   }
   :is(h2, h3) {
-    font-size: var(--text-title);
+    font-size: clamp(0.875rem, 8.75cqi, var(--poster-title, var(--text-title)));
     font-weight: 900;
   }
   p {
@@ -97,8 +93,8 @@ const Tag = href ? "a" : "div";
     font-size: var(--text-ui);
     line-height: 1.55;
   }
-  @container (max-width: 15rem) {
-    .label p {
+  @container (max-width: 26rem) {
+    .poster:not(.lead) .label p {
       display: none;
     }
   }
@@ -111,11 +107,6 @@ const Tag = href ? "a" : "div";
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     a.poster:hover img {
       scale: 1.035;
-    }
-  }
-  @media (min-width: 48rem) {
-    .label {
-      padding: 0.9rem 1.4rem 1rem;
     }
   }
 </style>

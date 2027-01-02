@@ -4,15 +4,12 @@ import { site } from "../site.config";
 import { voxpool } from "../utils/work-routes";
 import type { Brand } from "./brand";
 
-export const voxpoolVideo = "BV1bqC9zfEKC";
 export const voxpoolHomes = { zh: voxpool.home, en: voxpool.homeEn };
 export const voxpoolLinks = {
-  home: voxpool.home,
   paper: voxpool.paper,
-  video: `https://www.bilibili.com/video/${voxpoolVideo}/`,
+  video: "https://www.bilibili.com/video/BV1bqC9zfEKC/",
   web: voxpoolWeb,
   toy: "https://www.bilibili.com/toy/voxpool/index.html",
-  shadertoy: "https://github.com/HK-SHAO/VOXPOOL",
   support: "https://afdian.com/a/shaofun",
   email: "mailto:m@shao.fun",
   qqGroup: "1109927352",
@@ -33,8 +30,8 @@ export function voxpoolBrand(locale: Locale, paper = false): Brand {
     skip: t.skip,
     marks: [{ src: "/voxpool/mark.svg", width: 32, height: 32 }],
     wordmark: t.brand,
-    icon: { href: "/voxpool/mark.svg", type: "image/svg+xml" },
-    appTitle: t.author,
+    icon: { href: "/voxpool/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    app: { title: copy.en.name, touchIcon: "/voxpool/apple-touch-icon.png" },
     themeColor: site.themeColor,
     nav: paper
       ? [{ href: voxpoolLinks.web, label: t.hero.launch, icon: "external" }]
@@ -48,8 +45,5 @@ export function voxpoolBrand(locale: Locale, paper = false): Brand {
             icon: "globe",
           },
         ],
-    footer: {
-      links: [{ href: "/", label: `${t.author} · shao.fun`, hreflang: site.language }],
-    },
   };
 }
